@@ -294,6 +294,9 @@ body.no-scroll { overflow: hidden; }
 .rond:hover { background: var(--surface-2); }
 .rond:active { transform: scale(.92); }
 
+.detail-media { position: relative; }
+.neige-fiche { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.sans-media > .neige-fiche { height: 220px; }
 .detail-media > .frame { aspect-ratio: auto; height: min(46vh, 420px); }
 .detail-media > .frame.poster .main { object-fit: contain; }
 .detail-media .carousel { border-radius: 0; }
@@ -662,6 +665,7 @@ a.chip-info span { text-decoration: underline; text-decoration-color: var(--line
 .detail-panel.ev-couleur .detail-surtitre { color: var(--ev2); }
 :root[data-theme="light"] .detail-panel.ev-couleur .detail-surtitre { color: var(--ev); }
 .detail-panel.ev-couleur .chip-info svg { color: var(--ev); }
+:root:not([data-theme="light"]) .detail-panel.ev-couleur .chip-info svg { color: var(--ev2); }
 .detail-panel.ev-couleur .detail-action .btn-primary { background: var(--ev); color: #fff; box-shadow: 0 10px 30px color-mix(in srgb, var(--ev) 40%, transparent); }
 .detail-panel.ev-couleur .detail-plus summary { color: var(--ev); }
 :root:not([data-theme="light"]) .detail-panel.ev-couleur .detail-plus summary { color: var(--ev2); }
@@ -672,9 +676,6 @@ a.chip-info span { text-decoration: underline; text-decoration-color: var(--line
 .programme li::before { content: ""; position: absolute; left: -6px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
 .ev-couleur .programme li::before { border-color: var(--ev); }
 .programme b { min-width: 46px; font-variant-numeric: tabular-nums; }
-.bloc-danseurs { padding: 12px 14px; border-radius: 12px; background: var(--surface-2); color: var(--text); }
-.bloc-danseurs strong { display: block; margin-bottom: 4px; }
-.bloc-danseurs p { color: var(--muted); }
 
 /* ─── CARROUSEL PHOTOS (fiche événement) ───
    Toutes les photos dans un cadre de même taille, entières, sur fond flou. */

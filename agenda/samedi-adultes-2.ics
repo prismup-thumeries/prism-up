@@ -50,12 +50,10 @@ DTSTART;TZID=Europe/Paris:20261204T180000
 DTEND;TZID=Europe/Paris:20261205T180000
 SUMMARY:Prism Up · 24h sur la piste pour le Téléthon
 LOCATION:Piste du stade\, Thumeries
-DESCRIPTION:Vendredi 18h → samedi 18h\, non-stop\n\nAvec l'Avant Garde Th
- umeries\, la piste du stade reste ouverte non-stop du vendredi 18h au same
- di 18h. Notre défi : qu'il y ait toujours au moins un membre de Prism Up 
- sur la piste\, de jour comme de nuit. Venez courir ou marcher avec nous\, 
- à votre rythme !\n\nhttps://prism-up.fr/evenements.html#2026-12-04-24h-su
- r-la-piste-pour-le-telethon
+DESCRIPTION:Vendredi 18h → samedi 18h\, non-stop\n\nCourez ou marchez à 
+ votre rythme sur la piste du stade\, ouverte jour et nuit avec l'Avant Gar
+ de Thumeries.\n\nhttps://prism-up.fr/evenements.html#2026-12-04-24h-sur-la
+ -piste-pour-le-telethon
 URL:https://prism-up.fr/evenements.html#2026-12-04-24h-sur-la-piste-pour-le
  -telethon
 END:VEVENT
@@ -78,12 +76,10 @@ DTSTART;TZID=Europe/Paris:20261219T140000
 DTEND;TZID=Europe/Paris:20261219T220000
 SUMMARY:Prism Up · Fête de Noël
 LOCATION:Salle des fêtes F. Malle\, Thumeries
-DESCRIPTION:À partir de 14h\n\n14h : Just Dance géant\n15h : Concours ent
- re adhérents\n17h30 : Spectacle de danse (environ 1h)\, suivi de la visit
- e du Père Noël\n20h : Repas de Noël (sur réservation)\n\nUn après-mid
- i de fête avec un Just Dance géant\, le concours entre adhérents\, notr
- e spectacle de danse et la visite du Père Noël\, avant le repas de Noël
- .\n\nhttps://prism-up.fr/evenements.html#2026-12-19-fete-de-noel
+DESCRIPTION:À partir de 14h\n\n14h : Just Dance géant\n15h : Concours de 
+ danse\n17h30 : Spectacle et visite du Père Noël\n20h : Repas de Noël\, 
+ sur réservation\n\nUn après-midi de fête ouvert à tous\, à vivre en f
+ amille.\n\nhttps://prism-up.fr/evenements.html#2026-12-19-fete-de-noel
 URL:https://prism-up.fr/evenements.html#2026-12-19-fete-de-noel
 END:VEVENT
 BEGIN:VEVENT
@@ -122,9 +118,10 @@ DTSTART;TZID=Europe/Paris:20261205T160000
 DTEND;TZID=Europe/Paris:20261205T163000
 SUMMARY:Prism Up · Téléthon du Souffle de Thumeries
 LOCATION:Salle des fêtes de Thumeries
-DESCRIPTION:Samedi 16h – 16h30\n\nOn sera aussi présents pour le Télét
- hon organisé par Le Souffle de Thumeries. Passez nous voir !\n\nhttps://p
- rism-up.fr/evenements.html#2026-12-05-telethon-du-souffle-de-thumeries
+DESCRIPTION:Samedi 16h – 16h30\n\nPrism Up danse pendant l'après-midi du
+  Téléthon organisé par Le Souffle de Thumeries. Passez nous voir !\n\nh
+ ttps://prism-up.fr/evenements.html#2026-12-05-telethon-du-souffle-de-thume
+ ries
 URL:https://prism-up.fr/evenements.html#2026-12-05-telethon-du-souffle-de-t
  humeries
 END:VEVENT
