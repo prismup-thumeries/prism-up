@@ -13,6 +13,14 @@
   const clair = () => document.documentElement.dataset.theme === "light";
   const hasard = (a, b) => a + Math.random() * (b - a);
 
+  // ─── Logo de Noël (bonnet et nœud) en haut de page et sur l'accueil ───
+  const LOGO_NOEL = "images/noel/logo-noel.png";
+  document.querySelectorAll(".brand img, .hero-visual img").forEach(img => {
+    img.src = LOGO_NOEL;
+    img.alt = img.closest(".hero-visual") ? "Logo Prism Up de Noël" : "";
+    img.classList.add("logo-noel");
+  });
+
   // ─── Guirlande sous l'en-tête ───
   const entete = document.querySelector(".site-header");
   if (entete && !entete.querySelector(".guirlande")) {
