@@ -15,7 +15,7 @@
 // ─── Données ───
 let EVENEMENTS = [], NOMS_SAISONS = {}, MEMBRES = [], PROFS = [];
 let COURS = [], SALLES = {}, FAQ_COURS = [], TARIFS_COURS = { principal: 0, option: 0 };
-let SAISON_COURS = "", LIEN_ADHESION = "rejoindre.html", ALERTE = null;
+let SAISON_COURS = "", LIEN_ADHESION = "rejoindre.html", ALERTE = null, SURPRISE = null;
 let promesseDonnees = null;
 
 function chargerDonnees() {
@@ -26,8 +26,9 @@ function chargerDonnees() {
     return r.json();
   });
   promesseDonnees = Promise.all([
-    lire("evenements.json"), lire("cours.json"), lire("association.json"), lire("alerte.json")
-  ]).then(([ev, co, asso, alerte]) => {
+    lire("evenements.json"), lire("cours.json"), lire("association.json"), lire("alerte.json"),
+    lire("surprise.json").catch(() => null)     // facultatif
+  ]).then(([ev, co, asso, alerte, surprise]) => {
     EVENEMENTS = (ev.evenements || []).filter(e => e.titre && e.date);
     NOMS_SAISONS = Object.fromEntries((ev.saisons || []).map(s => [s.cle, s.nom]));
     COURS = co.cours || [];
@@ -39,6 +40,7 @@ function chargerDonnees() {
     MEMBRES = asso.membres || [];
     PROFS = asso.profs || [];
     ALERTE = alerte;
+    SURPRISE = surprise;
     document.querySelectorAll("[data-lien-adhesion]").forEach(a => (a.href = LIEN_ADHESION));
     afficherAlerte();
   }).catch(err => {

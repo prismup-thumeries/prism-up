@@ -9,7 +9,7 @@
 const VERSION = new URL(location.href).searchParams.get("v") || "1";
 const CACHE = "prismup-" + VERSION;
 const PAGES = ["/", "/index.html", "/cours.html", "/evenements.html", "/association.html", "/rejoindre.html"];
-const DONNEES = ["/data/evenements.json", "/data/cours.json", "/data/association.json", "/data/alerte.json"];
+const DONNEES = ["/data/evenements.json", "/data/cours.json", "/data/association.json", "/data/alerte.json", "/data/surprise.json"];
 const FICHIERS = [`/css/style.css?v=${VERSION}`, `/js/main.js?v=${VERSION}`, "/images/logo.png", "/images/icones/icone-192.png"];
 
 self.addEventListener("install", e => {
