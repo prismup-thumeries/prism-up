@@ -117,10 +117,29 @@ const THEMES_SAISON = [
     nom: "halloween", du: "10-01", au: "11-02",
     deco: [],
     bandeau: { titre: "Spécial Halloween", texte: "Viens danser avec nous pour Halloween !", lien: "evenements.html" }
+  },
+  {
+    // Neige en profondeur, lumières floues, guirlande sous l'en-tête, couleurs prune et or,
+    // bandeau de la Fête de Noël (tiré des événements). Tout est dans js/saisons/noel.js.
+    nom: "noel", du: "11-20", au: "01-02",
+    deco: [],
+    script: "js/saisons/noel.js"
   }
 ];
 
+// Aperçu à n'importe quelle date : ?theme=noel (ou ?theme=aucun pour le désactiver),
+// gardé pendant la visite.
+function themeForce() {
+  try {
+    const demande = new URLSearchParams(location.search).get("theme");
+    if (demande) sessionStorage.setItem("theme-saison", demande);
+    return sessionStorage.getItem("theme-saison");
+  } catch (e) { return null; }
+}
+
 function themeDuMoment() {
+  const force = themeForce();
+  if (force) return THEMES_SAISON.find(t => t.nom === force);
   const d = new Date();
   const jour = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   return THEMES_SAISON.find(t => t.du <= t.au ? (jour >= t.du && jour <= t.au) : (jour >= t.du || jour <= t.au));
@@ -130,6 +149,13 @@ function appliquerTheme() {
   const t = themeDuMoment();
   if (!t) return;
   document.documentElement.classList.add("theme-" + t.nom);
+  if (t.script) {
+    const script = document.createElement("script");
+    script.src = t.script + "?v=" + (new URL(document.currentScript?.src || location.href).searchParams.get("v") || "1");
+    script.defer = true;
+    document.body.append(script);
+  }
+  if (!t.deco.length && !t.bandeau) return;
   const deco = document.createElement("div");
   deco.className = "season-deco";
   deco.setAttribute("aria-hidden", "true");
