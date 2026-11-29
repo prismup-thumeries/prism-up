@@ -108,7 +108,8 @@ function blocEvenement(ev) {
   const jourFin = fin_.replace(/-/g, "");
   if (heures.length) {
     const debut = heure(heures[0]);
-    const fin = heures[1] ? heure(heures[1]) : fin_ !== ev.date ? debut : String(Math.min(+debut.slice(0, 2) + 2, 23)).padStart(2, "0") + debut.slice(2);
+    const dernier = (ev.programme || []).map(p => heure(p.heure)).filter(Boolean).sort().at(-1);
+    const fin = heures[1] ? heure(heures[1]) : dernier && dernier > debut ? String(Math.min(+dernier.slice(0, 2) + 2, 23)).padStart(2, "0") + dernier.slice(2) : fin_ !== ev.date ? debut : String(Math.min(+debut.slice(0, 2) + 2, 23)).padStart(2, "0") + debut.slice(2);
     dates = [`DTSTART;TZID=Europe/Paris:${jour}T${debut}`, `DTEND;TZID=Europe/Paris:${jourFin}T${fin}`];
   } else {
     dates = [`DTSTART;VALUE=DATE:${jour}`, `DTEND;VALUE=DATE:${jourAAAAMMJJ(plusJours(dateUTC(fin_), 1))}`];
@@ -118,7 +119,7 @@ function blocEvenement(ev) {
     "BEGIN:VEVENT", `UID:evenement-${s}@prism-up.fr`, `DTSTAMP:${STAMP}`, ...dates,
     `SUMMARY:${echap((ev.annule ? "ANNULÉ · " : "Prism Up · ") + ev.titre)}`,
     ...(ev.lieu ? [`LOCATION:${echap(ev.lieu)}`] : []),
-    `DESCRIPTION:${echap([ev.heure, ev.description, `${SITE}/evenements.html#${s}`].filter(Boolean).join("\n\n"))}`,
+    `DESCRIPTION:${echap([ev.heure, (ev.programme || []).map(p => `${p.heure} : ${p.texte}`).join("\n"), ev.description, `${SITE}/evenements.html#${s}`].filter(Boolean).join("\n\n"))}`,
     `URL:${SITE}/evenements.html#${s}`,
     ...(ev.annule ? ["STATUS:CANCELLED"] : []),
     "END:VEVENT"

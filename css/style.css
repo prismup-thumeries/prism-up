@@ -244,7 +244,7 @@ a.card:hover, button.card:hover { border-color: var(--line-strong); }
 .frame > img { width: 100%; height: 100%; object-fit: cover; }
 .frame.ratio-45 { aspect-ratio: 4 / 5; }
 .frame.ratio-169 { aspect-ratio: 16 / 9; }
-.frame.poster > .blur { position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px); object-fit: cover; filter: blur(24px) brightness(0.55); }
+.frame.poster > .blur { position: absolute; left: -5%; top: -5%; width: 27.5%; height: 27.5%; object-fit: cover; transform: scale(4); transform-origin: 0 0; filter: blur(6px) brightness(0.55); }
 .frame.poster > .main { position: relative; object-fit: contain; }
 .frame .placeholder { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: linear-gradient(135deg, var(--surface-2), var(--placeholder-end)); }
 
@@ -277,10 +277,11 @@ body.no-scroll { overflow: hidden; }
 
 
 /* ─── FICHE DÉTAILLÉE (événements, cours) ─── */
-.detail-backdrop { position: fixed; inset: 0; z-index: 480; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(12, 9, 22, 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.detail-backdrop { position: fixed; inset: 0; z-index: 480; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(12, 9, 22, 0.62); }
 .detail-backdrop.open { display: flex; animation: fade .25s ease; }
-.detail-backdrop.sortie { animation: fade .22s ease reverse forwards; }
-.detail-panel { position: relative; width: 100%; max-width: 620px; max-height: min(88vh, 820px); overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border: 1px solid var(--line); border-radius: 28px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); transition: transform .22s ease; scrollbar-width: thin; }
+.detail-backdrop.sortie { animation: fondu-sortie .26s ease forwards; }
+@keyframes fondu-sortie { to { background: rgba(12, 9, 22, 0); } }
+.detail-panel { position: relative; width: 100%; max-width: 620px; max-height: min(88vh, 820px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: var(--surface); border: 1px solid var(--line); border-radius: 28px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); transition: transform .22s ease; scrollbar-width: thin; }
 .detail-panel.entree { animation: pop .32s cubic-bezier(.2, .8, .2, 1); }
 
 .detail-barre { position: sticky; top: 0; z-index: 5; height: 62px; margin-bottom: -62px; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 22px; transition: background .2s, box-shadow .2s; }
@@ -289,7 +290,7 @@ body.no-scroll { overflow: hidden; }
 .detail-panel.defile .detail-barre-titre { opacity: 1; }
 .sans-media .detail-barre { margin-bottom: 0; }
 .detail-icones { display: flex; gap: 8px; margin-left: auto; }
-.rond { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--glass); color: var(--text); border: 1px solid var(--line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: var(--shadow); transition: transform .15s, background .2s; }
+.rond { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--text); border: 1px solid var(--line); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18); transition: transform .15s, background .2s; }
 .rond:hover { background: var(--surface-2); }
 .rond:active { transform: scale(.92); }
 
@@ -336,18 +337,19 @@ a.chip-info span { text-decoration: underline; text-decoration-color: var(--line
 @media (max-width: 760px) {
   .detail-backdrop { padding: 0; align-items: flex-end; }
   .detail-panel { max-width: none; max-height: 94dvh; border-radius: 26px 26px 0 0; border-bottom: 0; }
-  .detail-panel.entree { animation: monte .38s cubic-bezier(.2, .8, .2, 1); }
+  .detail-panel.entree { animation: monte .42s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
   .detail-barre::before { content: ""; position: absolute; top: 7px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: rgba(255, 255, 255, 0.55); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08); }
   .detail-contenu h2 { font-size: 1.35rem; }
 }
 
 @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
-@keyframes monte { from { transform: translateY(60%); opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes monte { from { transform: translate3d(0, 100%, 0); } to { transform: translate3d(0, 0, 0); } }
 
 /* La carte touchée s'agrandit jusqu'à la fiche (navigateurs récents) */
 ::view-transition-group(fiche) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
-::view-transition-old(fiche), ::view-transition-new(fiche) { height: 100%; width: 100%; object-fit: cover; animation-duration: .45s; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+::view-transition-old(fiche) { animation: none; opacity: 0; }
+::view-transition-new(fiche) { height: 100%; width: 100%; object-fit: cover; animation: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
 
 /* Visionneuse plein écran */
 .viewer { position: fixed; inset: 0; z-index: 700; background: rgba(0, 0, 0, 0.94); display: none; align-items: center; justify-content: center; padding: 16px; }
@@ -648,6 +650,31 @@ a.chip-info span { text-decoration: underline; text-decoration-color: var(--line
 .points-cles li { position: relative; padding-left: 18px; font-size: 0.93rem; font-weight: 500; }
 .points-cles li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: var(--warm); }
 .ha-widget { width: 100%; height: 750px; border: 0; border-radius: var(--radius); background: #fff; }
+
+/* Événement mis en avant avec sa propre couleur (champs « couleur » et « couleur2 ») */
+.poster-card.ev-couleur { border: 2px solid var(--ev); box-shadow: 0 12px 34px color-mix(in srgb, var(--ev) 28%, transparent); }
+.ev-couleur .pill-warm { background: var(--ev); color: #fff; }
+.auto-poster.ev-couleur { background: radial-gradient(110% 80% at 15% 0%, color-mix(in srgb, var(--ev2) 55%, transparent), transparent 60%), radial-gradient(90% 70% at 100% 100%, color-mix(in srgb, var(--ev2) 30%, transparent), transparent 65%), linear-gradient(160deg, var(--ev), color-mix(in srgb, var(--ev) 45%, #12070a)); }
+.auto-poster.ev-couleur .auto-acc { background: linear-gradient(180deg, #fff 30%, var(--ev2)); -webkit-background-clip: text; background-clip: text; }
+.list-row.ev-couleur { background: linear-gradient(90deg, color-mix(in srgb, var(--ev) 16%, var(--surface)), var(--surface) 70%); box-shadow: inset 3px 0 0 var(--ev); }
+.list-row.ev-couleur .date-block { background: var(--ev); color: #fff; }
+.list-row.ev-couleur .date-block span { color: var(--ev2); }
+.detail-panel.ev-couleur .detail-surtitre { color: var(--ev2); }
+:root[data-theme="light"] .detail-panel.ev-couleur .detail-surtitre { color: var(--ev); }
+.detail-panel.ev-couleur .chip-info svg { color: var(--ev); }
+.detail-panel.ev-couleur .detail-action .btn-primary { background: var(--ev); color: #fff; box-shadow: 0 10px 30px color-mix(in srgb, var(--ev) 40%, transparent); }
+.detail-panel.ev-couleur .detail-plus summary { color: var(--ev); }
+:root:not([data-theme="light"]) .detail-panel.ev-couleur .detail-plus summary { color: var(--ev2); }
+
+/* Programme d'un événement (frise) */
+.programme { list-style: none; margin: 16px 0 4px; padding: 2px 0; border-left: 2px solid var(--line-strong); }
+.programme li { position: relative; display: flex; gap: 12px; padding: 6px 0 6px 16px; font-size: 0.94rem; }
+.programme li::before { content: ""; position: absolute; left: -6px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.ev-couleur .programme li::before { border-color: var(--ev); }
+.programme b { min-width: 46px; font-variant-numeric: tabular-nums; }
+.bloc-danseurs { padding: 12px 14px; border-radius: 12px; background: var(--surface-2); color: var(--text); }
+.bloc-danseurs strong { display: block; margin-bottom: 4px; }
+.bloc-danseurs p { color: var(--muted); }
 
 /* ─── CARROUSEL PHOTOS (fiche événement) ───
    Toutes les photos dans un cadre de même taille, entières, sur fond flou. */

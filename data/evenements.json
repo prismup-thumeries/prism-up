@@ -61,21 +61,72 @@
       "annule": false
     },
     {
-      "titre": "Fête de noël",
+      "titre": "Fête de Noël",
       "type": "evenement",
       "date": "2026-12-19",
-      "heure": "à définir",
+      "heure": "À partir de 14h",
       "lieu": "Salle des fêtes F. Malle, Thumeries",
-      "description": "Spectacle de nos danseurs, repas de Noël, battles et une petite surprise pour les enfants… On vous en dit plus très vite 👀",
+      "description": "Un après-midi de fête avec un Just Dance géant, le concours entre adhérents, notre spectacle de danse et la visite du Père Noël, avant le repas de Noël.",
       "badge": "Spécial Noël",
       "affiche": "",
       "cadrage": "top",
       "photos": [],
       "video": "",
-      "tarifs": [],
-      "lien": "",
-      "texteLien": "",
-      "annule": false
+      "tarifs": [
+        {
+          "label": "Entrée",
+          "prix": "Gratuit"
+        },
+        {
+          "label": "Repas adulte",
+          "prix": "25 €"
+        },
+        {
+          "label": "Repas enfant",
+          "prix": "15 €"
+        }
+      ],
+      "lien": "https://www.helloasso.com/associations/prism-up/evenements/repas-de-noel",
+      "texteLien": "Réserver mon repas",
+      "annule": false,
+      "accroche": "Noël",
+      "couleur": "#b3243a",
+      "couleur2": "#f2c46d",
+      "programme": [
+        {
+          "heure": "14h",
+          "texte": "Just Dance géant"
+        },
+        {
+          "heure": "15h",
+          "texte": "Concours entre adhérents"
+        },
+        {
+          "heure": "17h30",
+          "texte": "Spectacle de danse (environ 1h), suivi de la visite du Père Noël"
+        },
+        {
+          "heure": "20h",
+          "texte": "Repas de Noël (sur réservation)"
+        }
+      ],
+      "infos": [
+        {
+          "texte": "Entrée gratuite"
+        },
+        {
+          "texte": "Buvette sucrée et salée et petits jeux tout l'après-midi"
+        },
+        {
+          "texte": "Réservation du repas jusqu'au 10 décembre"
+        },
+        {
+          "texte": "Prix du repas fixé par le traiteur : l'association ne fait aucune marge"
+        }
+      ],
+      "danseurs": "Spectacle : rendez-vous entre 16h30 et 17h pour se préparer.\nConcours (à partir du CE2) : trois catégories, solo, groupe et famille, avec une inscription possible dans chacune. Vous choisissez votre musique et créez votre choré ! Inscriptions auprès de vos monos.",
+      "fin_reservation": "2026-12-10",
+      "instagram": "https://www.instagram.com/p/DgF2inoBB6B/"
     },
     {
       "titre": "Workshop Hip-Hop Commercial avec Jow Tayler",

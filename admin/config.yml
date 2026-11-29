@@ -106,7 +106,19 @@ singletons:
           - { name: description, label: Description, widget: text, required: false }
           - { name: badge, label: "Étiquette mise en avant", widget: string, required: false, hint: "Ex : Spécial Halloween (sans emoji, pour rester sobre)" }
           - { name: serie, label: "Regrouper avec (série)", widget: string, required: false, hint: "Même texte sur plusieurs événements = affichés ensemble. Ex : Week-end Téléthon" }
+          - { name: couleur, label: "Couleur de mise en avant", widget: color, required: false, hint: "Pour un événement important (carte, visuel, bouton). Laisser vide sinon." }
+          - { name: couleur2, label: "Couleur secondaire", widget: color, required: false, hint: "Petits textes et détails. Ex : un doré" }
           - { name: accroche, label: "Mot d'accroche (si pas d'affiche)", widget: string, required: false, hint: "Affiché en grand à la place de l'affiche. Ex : 24h" }
+          - name: programme
+            label: "Programme"
+            label_singular: moment
+            widget: list
+            required: false
+            summary: "{{fields.heure}} · {{fields.texte}}"
+            hint: "Affiché en évidence dans la fiche, dans l'ordre."
+            fields:
+              - { name: heure, label: Heure, widget: string, hint: "Ex : 17h30" }
+              - { name: texte, label: Moment, widget: string }
           - name: infos
             label: "Points clés"
             label_singular: point
@@ -144,6 +156,8 @@ singletons:
               - { name: prix, label: Prix, widget: string, hint: "Ex : 10 € ou Gratuit" }
           - { name: lien, label: "Lien de réservation", widget: string, required: false, hint: "Ex : lien HelloAsso" }
           - { name: texteLien, label: "Texte du bouton", widget: string, required: false, hint: "Par défaut : Réserver ma place. Un lien d'événement HelloAsso ouvre la billetterie directement sur le site." }
+          - { name: fin_reservation, label: "Réservations ouvertes jusqu'au", widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: "Après cette date, le bouton de réservation disparaît tout seul." }
+          - { name: danseurs, label: "Infos pour les danseurs", widget: text, required: false, hint: "Rendez-vous, préparation… (dans « En savoir plus »)" }
           - { name: instagram, label: "Publication Instagram (lien)", widget: string, required: false }
           - { name: annule, label: "Événement annulé", widget: boolean, default: false }
       - name: saisons
