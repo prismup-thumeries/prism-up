@@ -284,12 +284,22 @@ function typeDe(ev) {
   return TYPES[ev.type] || TYPES.evenement;
 }
 
+// Couleur de mise en avant d'un événement (champ « couleur », ex. #c62f3e)
+const couleurValide = c => /^#[0-9a-f]{6}$/i.test(c || "");
+function styleCouleur(ev) {
+  if (!couleurValide(ev.couleur)) return "";
+  return ` style="--ev:${ev.couleur};--ev2:${couleurValide(ev.couleur2) ? ev.couleur2 : "#f2c46d"}"`;
+}
+const classeCouleur = ev => couleurValide(ev.couleur) ? " ev-couleur" : "";
+// Réservation encore ouverte ? (champ « fin_reservation »)
+const reservationOuverte = ev => !ev.fin_reservation || dateLocale(ev.fin_reservation.slice(0, 10)) >= aujourdhui();
+
 // Image d'un événement : affiche entière (fond flou) ou emoji si aucune image
 function visuel(ev, { classe = "ratio-45", entier = false } = {}) {
   const src = ev.affiche || (ev.photos && ev.photos[0]);
   if (!src && ev.accroche) {
     // Pas d'affiche : visuel automatique avec un grand mot d'accroche (ex. « 24h »)
-    return `<div class="frame ${classe} auto-poster"><div class="auto">
+    return `<div class="frame ${classe} auto-poster${classeCouleur(ev)}"${styleCouleur(ev)}><div class="auto">
       <span class="auto-acc">${ev.accroche}</span>
       <span class="auto-titre">${ev.titre}</span></div></div>`;
   }
@@ -312,14 +322,14 @@ function blocDate(ev) {
 function carteAffiche(ev, attributs) {
   const tag = attributs.startsWith("href") ? "a" : "button";
   return `
-    <${tag} class="poster-card" ${attributs}>
+    <${tag} class="poster-card${classeCouleur(ev)}" ${attributs}${styleCouleur(ev)}>
       ${visuel(ev, { classe: "ratio-45", entier: true })}
       <div class="body">
         ${ev.badge ? `<span class="pill pill-warm" style="align-self:flex-start">${ev.badge}</span>` : ""}
         <h4>${ev.titre}</h4>
         <p class="meta"><strong>${ev.heure || periode(ev, false)}</strong>${ev.lieu ? "<br>" + ev.lieu : ""}</p>
         <div class="foot">
-          <span class="cta">${ev.lien && (!ev.texteLien || /helloasso\.com/.test(ev.lien)) && estAVenir(ev) ? "Réserver →" : "Voir →"}</span>
+          <span class="cta">${ev.lien && (!ev.texteLien || /helloasso\.com/.test(ev.lien)) && estAVenir(ev) && reservationOuverte(ev) ? "Réserver →" : "Voir →"}</span>
           ${ev.tarifs?.length ? `<span class="pill">${ev.tarifs.map(t => t.prix).join(" / ")}</span>` : ""}
         </div>
       </div>
@@ -639,7 +649,7 @@ function avecTransition(maj) {
 }
 
 function ouvrirDetail({ origine = null, media = "", deuxColonnes = false, surtitre = "", titre = "", pastilles = [],
-                        resume = "", plus = "", icones = [], action = null, onClose = null, apresOuverture = null }) {
+                        resume = "", programme = "", plus = "", icones = [], action = null, couleur = "", effet = "", onClose = null, apresOuverture = null }) {
   let fond = document.getElementById("detail");
   if (!fond) {
     fond = document.createElement("div");
@@ -657,7 +667,7 @@ function ouvrirDetail({ origine = null, media = "", deuxColonnes = false, surtit
 
   const rendu = () => {
     fond.innerHTML = `
-      <article class="detail-panel${deuxColonnes ? " deux-colonnes" : ""}${media ? "" : " sans-media"}" role="dialog" aria-modal="true" aria-label="${titre.replace(/"/g, "&quot;")}">
+      <article class="detail-panel${deuxColonnes ? " deux-colonnes" : ""}${media ? "" : " sans-media"}${couleur ? " ev-couleur" : ""}"${couleur} role="dialog" aria-modal="true" aria-label="${titre.replace(/"/g, "&quot;")}">
         <div class="detail-barre">
           <span class="detail-barre-titre">${titre}</span>
           <div class="detail-icones">
@@ -671,6 +681,7 @@ function ouvrirDetail({ origine = null, media = "", deuxColonnes = false, surtit
           <h2>${titre}</h2>
           ${pastilles.length ? `<div class="detail-pastilles">${pastilles.map(pastille).join("")}</div>` : ""}
           ${resume ? `<p class="detail-resume">${resume}</p>` : ""}
+          ${programme}
           ${plus ? `<details class="detail-plus"><summary>En savoir plus</summary><div class="detail-plus-corps">${plus}</div></details>` : ""}
           <div class="detail-zone-action"></div>
           ${action ? `<div class="detail-action">${action.href
@@ -711,11 +722,15 @@ function ouvrirDetail({ origine = null, media = "", deuxColonnes = false, surtit
   });
 
     if (apresOuverture) apresOuverture(panneau);
+    if (effet === "neige" && !sansAnimation()) lancerNeige(panneau);
   };
 
   // L'élément qui s'agrandit : la carte touchée devient l'image (ou le panneau) de la fiche
   const cible = () => fond.querySelector(media ? ".detail-media" : ".detail-panel");
-  if (origine && document.startViewTransition && !sansAnimation()) {
+  // Ordinateur : la carte s'agrandit jusqu'à la fiche. Téléphone : glissement simple,
+  // beaucoup plus fluide sur les petits appareils.
+  const morph = origine && document.startViewTransition && !sansAnimation() && !estMobile();
+  if (morph) {
     origine.style.viewTransitionName = "fiche";
     avecTransition(() => {
       origine.style.viewTransitionName = "";
@@ -730,6 +745,59 @@ function ouvrirDetail({ origine = null, media = "", deuxColonnes = false, surtit
 }
 
 
+const estMobile = () => matchMedia("(max-width: 760px)").matches;
+
+// Animation de Noël dans une fiche : une rafale de flocons à l'ouverture,
+// puis une neige légère et quelques étincelles dorées tant que la fiche est ouverte.
+function lancerNeige(panneau) {
+  const hote = panneau.querySelector(".detail-media") || panneau;
+  const canvas = document.createElement("canvas");
+  canvas.className = "neige-fiche";
+  canvas.setAttribute("aria-hidden", "true");
+  hote.append(canvas);
+  const ctx = canvas.getContext("2d");
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  let l = 0, h = 0;
+  const taille = () => {
+    l = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = l * ratio; canvas.height = h * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  };
+  taille();
+  const flocon = (rafale) => {
+    const p = Math.random();
+    return { x: Math.random() * l, y: rafale ? -Math.random() * h * 1.2 : -8, r: 1 + p * 2.8,
+             vy: (rafale ? 1.6 : 0.45) + p * (rafale ? 1.6 : 0.7), ph: Math.random() * 6.3, a: 0.45 + p * 0.5, rafale };
+  };
+  let flocons = Array.from({ length: 70 }, () => flocon(true));
+  const eclats = Array.from({ length: 7 }, () => ({ x: Math.random(), y: Math.random() * 0.8, t: Math.random() * 6.3, v: 0.03 + Math.random() * 0.04 }));
+  let avant = performance.now();
+  const anime = maintenant => {
+    if (!canvas.isConnected) return;
+    const dt = Math.min((maintenant - avant) / 16.7, 3); avant = maintenant;
+    ctx.clearRect(0, 0, l, h);
+    for (const e of eclats) {                       // étincelles dorées
+      e.t += e.v * dt;
+      const a = Math.max(0, Math.sin(e.t)), x = e.x * l, y = e.y * h, r = 2 + a * 5;
+      ctx.fillStyle = `rgba(242, 196, 109, ${a * 0.9})`;
+      ctx.beginPath();
+      ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.quadraticCurveTo(x, y, x, y + r);
+      ctx.quadraticCurveTo(x, y, x - r, y); ctx.quadraticCurveTo(x, y, x, y - r); ctx.fill();
+    }
+    for (const f of flocons) {                      // flocons
+      f.ph += 0.02 * dt; f.y += f.vy * dt; f.x += Math.sin(f.ph) * 0.5 * dt;
+      if (f.rafale && f.y > h * 0.3) f.vy = Math.max(f.vy * 0.985, 0.6);  // la rafale ralentit
+      ctx.fillStyle = `rgba(255, 255, 255, ${f.a})`;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+    }
+    flocons = flocons.filter(f => f.y < h + 10);
+    while (flocons.length < 32) flocons.push(flocon(false));
+    if (!document.hidden) requestAnimationFrame(anime);
+    else document.addEventListener("visibilitychange", () => { avant = performance.now(); requestAnimationFrame(anime); }, { once: true });
+  };
+  requestAnimationFrame(anime);
+}
+
 function fermerDetail({ glisse = false } = {}) {
   const fond = document.getElementById("detail");
   if (!fond || !fond.classList.contains("open")) return;
@@ -741,15 +809,17 @@ function fermerDetail({ glisse = false } = {}) {
   };
   const origine = etat.origine && document.body.contains(etat.origine) && etat.origine.getBoundingClientRect().height ? etat.origine : null;
   const source = fond.querySelector(etat.media ? ".detail-media" : ".detail-panel");
+  if (!glisse && estMobile() && !sansAnimation()) glisse = true; // téléphone : la fiche redescend
   if (!glisse && origine && source && document.startViewTransition && !sansAnimation()) {
     source.style.viewTransitionName = "fiche";
     avecTransition(() => { fermer(); origine.style.viewTransitionName = "fiche"; })
       .then(() => { origine.style.viewTransitionName = ""; });
   } else if (glisse) {
     const panneau = fond.querySelector(".detail-panel");
-    panneau.style.transform = "translateY(100%)";
+    panneau.style.transition = "transform .26s cubic-bezier(.4, 0, 1, 1)";
+    panneau.style.transform = "translateY(105%)";
     fond.classList.add("sortie");
-    setTimeout(() => { fond.classList.remove("sortie"); fermer(); }, 220);
+    setTimeout(() => { fond.classList.remove("sortie"); fermer(); }, 260);
   } else {
     fermer();
   }

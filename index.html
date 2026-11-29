@@ -50,7 +50,7 @@
         (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
     } catch (e) { document.documentElement.dataset.theme = "dark"; }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=202611131540">
+  <link rel="stylesheet" href="css/style.css?v=202611291223">
 </head>
 <body data-page="accueil">
 
@@ -70,12 +70,6 @@
   </section>
 
   <div id="bandeau-saison"></div>
-
-  <a class="notice" id="annonce" target="_blank" rel="noopener">
-    <span class="dot"></span>
-    <span><strong>Inscriptions <span id="annonce-saison"></span> ouvertes</strong> · <span class="muted">sur HelloAsso</span></span>
-    <span class="chev">→</span>
-  </a>
 
   <section class="section">
     <h2 class="section-title">À venir <a href="evenements.html">Tout voir →</a></h2>
@@ -120,12 +114,9 @@
 
 </main>
 
-<script src="js/main.js?v=202611131540"></script>
+<script src="js/main.js?v=202611291223"></script>
 <script>
 chargerDonnees().then(() => {
-  const annonce = document.getElementById("annonce");
-  annonce.href = LIEN_ADHESION;
-  document.getElementById("annonce-saison").textContent = SAISON_COURS;
 
   const zone = document.getElementById("a-venir");
   const prochains = evenementsAVenir();
@@ -138,7 +129,7 @@ chargerDonnees().then(() => {
     zone.innerHTML = blocVedette(prochains, ev => `href="evenements.html#${slug(ev)}"`) +
       (suivants.length ? `<div class="list" style="margin-top:12px">
         ${suivants.slice(0, 2).map(ev => `
-          <a class="list-row" href="evenements.html#${slug(ev)}">
+          <a class="list-row${classeCouleur(ev)}" href="evenements.html#${slug(ev)}"${styleCouleur(ev)}>
             ${blocDate(ev)}
             <span class="txt"><strong>${ev.titre}</strong><span class="sub">${typeDe(ev).label}${ev.heure ? " · " + ev.heure : ""}</span></span>
             <span class="chev">›</span>

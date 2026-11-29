@@ -9,22 +9,10 @@
       "lieu": "Piste du stade, Thumeries",
       "serie": "Week-end Téléthon",
       "accroche": "24h",
-      "description": "Avec l'Avant Garde Thumeries, la piste du stade reste ouverte non-stop du vendredi 18h au samedi 18h. Notre défi : qu'il y ait toujours au moins un membre de Prism Up sur la piste, de jour comme de nuit. Venez courir ou marcher avec nous, à votre rythme !",
+      "description": "Courez ou marchez à votre rythme sur la piste du stade, ouverte jour et nuit avec l'Avant Garde Thumeries.",
       "infos": [
         {
-          "texte": "Courir ou marcher, à votre rythme"
-        },
-        {
-          "texte": "Piste ouverte jour et nuit, du vendredi 18h au samedi 18h"
-        },
-        {
-          "texte": "3 € l'accès, entièrement reversés au Téléthon"
-        },
-        {
-          "texte": "Le défi Prism Up : toujours au moins un membre sur la piste"
-        },
-        {
-          "texte": "Organisé avec l'Avant Garde Thumeries"
+          "texte": "3 € entièrement reversés au Téléthon"
         }
       ],
       "badge": "Téléthon",
@@ -61,21 +49,58 @@
       "annule": false
     },
     {
-      "titre": "Fête de noël",
+      "titre": "Fête de Noël",
       "type": "evenement",
       "date": "2026-12-19",
-      "heure": "à définir",
+      "heure": "À partir de 14h",
       "lieu": "Salle des fêtes F. Malle, Thumeries",
-      "description": "Spectacle de nos danseurs, repas de Noël, battles et une petite surprise pour les enfants… On vous en dit plus très vite 👀",
+      "description": "Un après-midi de fête ouvert à tous, à vivre en famille.",
       "badge": "Spécial Noël",
       "affiche": "",
       "cadrage": "top",
       "photos": [],
       "video": "",
-      "tarifs": [],
-      "lien": "",
-      "texteLien": "",
-      "annule": false
+      "tarifs": [
+        {
+          "label": "Entrée",
+          "prix": "Gratuit"
+        }
+      ],
+      "lien": "https://www.helloasso.com/associations/prism-up/evenements/repas-de-noel",
+      "texteLien": "Réserver mon repas",
+      "annule": false,
+      "accroche": "Noël",
+      "couleur": "#840f52",
+      "couleur2": "#f2c46d",
+      "programme": [
+        {
+          "heure": "14h",
+          "texte": "Just Dance géant"
+        },
+        {
+          "heure": "15h",
+          "texte": "Concours de danse"
+        },
+        {
+          "heure": "17h30",
+          "texte": "Spectacle et visite du Père Noël"
+        },
+        {
+          "heure": "20h",
+          "texte": "Repas de Noël, sur réservation"
+        }
+      ],
+      "infos": [
+        {
+          "texte": "Repas : 25 € adulte, 15 € enfant, à réserver avant le 10 décembre"
+        },
+        {
+          "texte": "Buvette et petits jeux tout l'après-midi"
+        }
+      ],
+      "fin_reservation": "2026-12-10",
+      "instagram": "https://www.instagram.com/p/DgF2inoBB6B/",
+      "effet": "neige"
     },
     {
       "titre": "Workshop Hip-Hop Commercial avec Jow Tayler",
@@ -135,7 +160,7 @@
       "date": "2026-12-05",
       "heure": "Samedi 16h – 16h30",
       "lieu": "Salle des fêtes de Thumeries",
-      "description": "On sera aussi présents pour le Téléthon organisé par Le Souffle de Thumeries. Passez nous voir !",
+      "description": "Prism Up danse pendant l'après-midi du Téléthon organisé par Le Souffle de Thumeries. Passez nous voir !",
       "badge": "Téléthon",
       "affiche": "/images/invitation.webp",
       "cadrage": "top",
@@ -148,13 +173,7 @@
       "serie": "Week-end Téléthon",
       "infos": [
         {
-          "texte": "Prism Up : samedi de 16h à 16h30"
-        },
-        {
-          "texte": "Après-midi récréative dès 14h30, organisée par Le Souffle de Thumeries"
-        },
-        {
-          "texte": "Une urne est à votre disposition pour vos dons"
+          "texte": "Une urne est sur place pour vos dons"
         }
       ],
       "instagram": "https://www.instagram.com/p/DfpwcfKj6l8/"
