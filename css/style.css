@@ -576,13 +576,23 @@ a.chip-info span { text-decoration: underline; text-decoration-color: var(--line
 .surprise .surprise-actions .btn-primary { background: #f2c46d; color: #2a0f24; }
 .surprise .surprise-actions .btn-primary:hover { background: #ffd88f; }
 .surprise-confettis { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; border-radius: inherit; }
+/* Téléphone : une seule bande compacte */
 @media (max-width: 760px) {
-  .surprise { flex-wrap: wrap; gap: 14px; padding: 16px; }
-  .surprise-cadeau { width: 76px; height: 76px; }
-  .surprise-texte { flex: 1 1 60%; }
-  .surprise-actions { flex: 1 1 100%; }
-  .surprise-actions .btn { width: 100%; }
-  .surprise-compte span { min-width: 0; flex: 1; }
+  .surprise { gap: 12px; padding: 12px 14px; }
+  .surprise-cadeau { width: 54px; height: 54px; }
+  .surprise-eyebrow { font-size: 0.62rem; }
+  .surprise h2 { font-size: 0.98rem; margin: 1px 0 0; }
+  .surprise-phrase { display: none; }
+  .surprise-compte { gap: 4px; margin-top: 6px; }
+  .surprise-compte span { min-width: 0; padding: 3px 6px; border-radius: 7px; display: flex; align-items: baseline; gap: 2px; }
+  .surprise-compte b { display: inline; font-size: 0.88rem; }
+  .surprise-compte small { font-size: 0.6rem; }
+  .surprise-actions .btn-ghost { width: 40px; min-height: 40px; padding: 0; border-radius: 50%; }
+  .surprise-actions .btn-ghost span { display: none; }
+  .surprise.revelee { flex-wrap: wrap; }
+  .surprise.revelee .surprise-phrase { display: block; font-size: 0.85rem; }
+  .surprise.revelee .surprise-actions { flex: 1 1 100%; }
+  .surprise.revelee .surprise-actions .btn { width: 100%; }
 }
 
 /* ─── INSTALLER L'APPLI ─── */

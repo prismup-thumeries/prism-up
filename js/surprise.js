@@ -63,7 +63,7 @@ function afficherSurprise(zone) {
     carte.querySelector("h2").textContent = s.titre || "Quelque chose se prépare…";
     carte.querySelector(".surprise-phrase").textContent = s.texte || "";
     carte.querySelector(".surprise-actions").innerHTML = `
-      <button class="btn btn-ghost btn-sm" data-rappel>${ico("cloche", 16)}<span>Me le rappeler</span></button>`;
+      <button class="btn btn-ghost btn-sm" data-rappel aria-label="Me le rappeler" title="Me le rappeler">${ico("cloche", 16)}<span>Me le rappeler</span></button>`;
     carte.querySelector("[data-rappel]").addEventListener("click", rappel);
   }
 
