@@ -74,6 +74,22 @@ singletons:
         required: false
         hint: "Ex : cours.html ou evenements.html"
 
+  # ─── SURPRISE (carte « cadeau mystère » de l'accueil) ───
+  - name: surprise
+    label: "🎁 Surprise (accueil)"
+    icon: redeem
+    file: data/surprise.json
+    fields:
+      - { name: actif, label: "Afficher la surprise", widget: boolean, default: false }
+      - { name: titre, label: "Titre avant la révélation", widget: string, hint: "Ex : Quelque chose se prépare…" }
+      - { name: texte, label: "Phrase avant la révélation", widget: string, required: false, hint: "Sans dévoiler la surprise !" }
+      - { name: revelation, label: "Date et heure de la révélation", widget: datetime, format: "YYYY-MM-DDTHH:mm", hint: "Le cadeau s'ouvre tout seul à ce moment-là." }
+      - { name: apres_titre, label: "Titre après la révélation", widget: string, required: false }
+      - { name: apres_texte, label: "Phrase après la révélation", widget: string, required: false }
+      - { name: apres_lien, label: "Lien après la révélation", widget: string, required: false, hint: "Instagram, puis plus tard la page boutique" }
+      - { name: apres_texteLien, label: "Texte du bouton", widget: string, required: false }
+      - { name: fin_affichage, label: "Ne plus afficher après le", widget: datetime, type: date, format: YYYY-MM-DD, required: false }
+
   # ─── ÉVÉNEMENTS ───
   - name: evenements
     label: "🎭 Événements, stages et sorties"
