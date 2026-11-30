@@ -87,7 +87,7 @@
     { du: "12-01", image: "images/noel/sapin-etape-1.webp" }
   ];
   const ANIMATION = "images/noel/lutin-arrivee.webp";
-  const DUREE_ANIMATION = 5300;
+  const DUREE_ANIMATION = 5200;
   (function sapin() {
     const d = new Date();
     const auj = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -104,13 +104,13 @@
     if (mobile && !accueil) return;
 
     const zone = document.createElement("div");
-    zone.className = "sapin-lutin" + (mobile ? " sur-accueil" : "");
+    zone.className = "sapin-lutin";
     zone.setAttribute("aria-hidden", "true");
     const img = document.createElement("img");
     img.alt = "";
     img.decoding = "async";
     zone.append(img);
-    if (mobile) document.querySelector(".hero")?.append(zone); else document.body.append(zone);
+    document.body.append(zone);
 
     const cleJour = d.toISOString().slice(0, 10);
     let dejaVu = false;
