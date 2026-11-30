@@ -79,6 +79,62 @@
     }).catch(() => {});
   }
 
+  // ─── Le sapin du lutin (à partir du 1er décembre) ───
+  // Le lutin arrive avec le sapin la première fois qu'on vient dans la journée,
+  // puis le sapin reste affiché, à l'étape du jour, sur toutes les pages.
+  // Pour ajouter une étape décorée : une ligne dans ETAPES (date de début MM-JJ + image).
+  const ETAPES = [
+    { du: "12-01", image: "images/noel/sapin-etape-1.webp" }
+  ];
+  const ANIMATION = "images/noel/lutin-arrivee.webp";
+  const DUREE_ANIMATION = 5300;
+  (function sapin() {
+    const d = new Date();
+    const auj = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    let apercu = false;
+    try { apercu = new URLSearchParams(location.search).has("sapin") || sessionStorage.getItem("apercu-sapin") === "1";
+          if (apercu) sessionStorage.setItem("apercu-sapin", "1"); } catch (e) {}
+    const enDecembre = auj >= "12-01" || auj <= "01-02";
+    if (!enDecembre && !apercu) return;
+    const etape = [...ETAPES].reverse().find(e => auj >= e.du || auj <= "01-02") || ETAPES[0];
+
+    // Téléphone : seulement sur l'accueil ; ordinateur : toutes les pages
+    const mobile = matchMedia("(max-width: 760px)").matches;
+    const accueil = document.body.dataset.page === "accueil";
+    if (mobile && !accueil) return;
+
+    const zone = document.createElement("div");
+    zone.className = "sapin-lutin" + (mobile ? " sur-accueil" : "");
+    zone.setAttribute("aria-hidden", "true");
+    const img = document.createElement("img");
+    img.alt = "";
+    img.decoding = "async";
+    zone.append(img);
+    if (mobile) document.querySelector(".hero")?.append(zone); else document.body.append(zone);
+
+    const cleJour = d.toISOString().slice(0, 10);
+    let dejaVu = false;
+    try { dejaVu = localStorage.getItem("sapin-vu") === cleJour; } catch (e) {}
+
+    const afficherFixe = () => { img.src = etape.image; zone.classList.add("visible"); };
+    if (dejaVu || reduit) { afficherFixe(); return; }
+
+    // Première visite du jour : l'animation se joue une seule fois, chargée après la page
+    const lancer = () => {
+      const anim = new Image();
+      anim.onload = () => {
+        img.src = anim.src;
+        zone.classList.add("visible");
+        try { localStorage.setItem("sapin-vu", cleJour); } catch (e) {}
+        setTimeout(() => { const fixe = new Image(); fixe.onload = () => { img.src = fixe.src; }; fixe.src = etape.image; }, DUREE_ANIMATION);
+      };
+      anim.onerror = afficherFixe;
+      anim.src = ANIMATION + "?j=" + cleJour.replace(/-/g, "");
+    };
+    if (document.readyState === "complete") setTimeout(lancer, 400);
+    else addEventListener("load", () => setTimeout(lancer, 400));
+  })();
+
   // ─── Neige en profondeur ───
   if (reduit) return;
   const canvas = document.createElement("canvas");

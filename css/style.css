@@ -808,6 +808,13 @@ main, .site-footer { position: relative; z-index: 1; }
 .theme-noel .hero-visual { background: radial-gradient(circle at 50% 42%, #9b1a63 0%, #5e0a3a 62%, #3a0624 100%); box-shadow: 0 20px 60px rgba(132, 15, 82, 0.35), inset 0 0 0 2px rgba(242, 196, 109, 0.25); }
 .theme-noel .hero-visual img.logo-noel { width: 86%; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.3)); }
 
+/* Le sapin du lutin : petit détail dans un coin, jamais au premier plan */
+.sapin-lutin { position: fixed; left: 14px; bottom: 6px; z-index: 40; height: 170px; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+.sapin-lutin.visible { opacity: 1; }
+.sapin-lutin img { height: 100%; width: auto; display: block; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25)); }
+.sapin-lutin.sur-accueil { position: absolute; left: auto; right: -6px; top: 4px; bottom: auto; height: 96px; z-index: 0; }
+@media (max-width: 1180px) and (min-width: 761px) { .sapin-lutin { height: 130px; } }
+
 /* Guirlande sous l'en-tête */
 .guirlande { position: absolute; left: 0; right: 0; bottom: -9px; height: 16px; pointer-events: none; color: rgba(255, 255, 255, 0.22); z-index: 1; overflow: visible; }
 :root[data-theme="light"] .guirlande { color: rgba(60, 40, 50, 0.25); }
@@ -818,7 +825,7 @@ main, .site-footer { position: relative; z-index: 1; }
 
 /* Lumières floues derrière le titre */
 .theme-noel .hero { position: relative; }
-.theme-noel .hero > *:not(.bokeh) { position: relative; z-index: 1; }
+.theme-noel .hero > *:not(.bokeh):not(.sapin-lutin) { position: relative; z-index: 1; }
 .bokeh { position: absolute; inset: -30px -20px; z-index: 0; pointer-events: none; overflow: hidden; }
 .bokeh span { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(var(--t), 0.55) 0%, rgba(var(--t), 0.22) 45%, rgba(var(--t), 0) 70%); opacity: 0.45; animation: lueur 8s ease-in-out infinite; }
 :root[data-theme="light"] .bokeh span { opacity: 0.22; }
