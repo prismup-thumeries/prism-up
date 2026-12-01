@@ -101,7 +101,7 @@
     if (reduit) { fixe(); return; }
 
     // L'histoire se joue à chaque arrivée sur le site (lien externe, favori, appli, ou retour
-    // après 30 min d'absence), mais pas en changeant de page, avec « retour » ou en rechargeant.
+    // après 30 min d'absence) et quand on actualise la page, mais pas en changeant de page ni avec « retour ».
     const CLE = "lutin-derniere-page", PAUSE = 30 * 60 * 1000;
     let derniere = 0;
     try { derniere = +localStorage.getItem(CLE) || 0; localStorage.removeItem("sapin-vu"); localStorage.removeItem("lutin-histoire-vue"); } catch (e) {}
@@ -109,7 +109,7 @@
     let interne = false;
     try { interne = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
     const absent = Date.now() - derniere > PAUSE;
-    const dejaVu = !absent && (interne || typeNav === "reload" || typeNav === "back_forward");
+    const dejaVu = typeNav !== "reload" && !absent && (interne || typeNav === "back_forward");
     const noterPassage = () => { try { localStorage.setItem(CLE, String(Date.now())); } catch (e) {} };
     noterPassage();
     addEventListener("pagehide", noterPassage);
