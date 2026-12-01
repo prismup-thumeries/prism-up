@@ -115,6 +115,29 @@
     addEventListener("pagehide", noterPassage);
     document.addEventListener("visibilitychange", () => { if (document.hidden) noterPassage(); });
 
+    // Safari sur Mac ne lance pas la vidéo recomposée : on lui donne l'histoire en image animée
+    const ua = navigator.userAgent;
+    const safariMac = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|Edg|OPR|Android/.test(ua) && navigator.maxTouchPoints < 2;
+    if (safariMac) {
+      const img = new Image();
+      img.alt = "";
+      zone.append(img);
+      const boucleImg = () => { img.src = "images/noel/lutin-boucle.webp"; };
+      const lancerImg = () => {
+        if (dejaVu) { boucleImg(); zone.classList.add("visible"); return; }
+        const anim = new Image();
+        anim.onload = () => {
+          img.src = anim.src; zone.classList.add("visible");
+          setTimeout(boucleImg, 25800);   // durée de l'histoire
+        };
+        anim.onerror = () => { boucleImg(); zone.classList.add("visible"); };
+        anim.src = "images/noel/lutin-histoire.webp?t=" + Date.now();   // repart du début à chaque fois
+      };
+      if (document.readyState === "complete") setTimeout(lancerImg, 300);
+      else addEventListener("load", () => setTimeout(lancerImg, 300));
+      return;
+    }
+
     const W = 416, H = 400;
     const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext("2d");
