@@ -100,9 +100,12 @@
     const fixe = () => { zone.innerHTML = '<img src="images/noel/lutin-fixe.webp" alt="">'; zone.classList.add("visible"); };
     if (reduit) { fixe(); return; }
 
-    const cleJour = d.toISOString().slice(0, 10);
+    // Date locale (le « nouveau jour » commence à minuit, heure française)
+    const cleJour = `${d.getFullYear()}-${auj}`;
+    // Nom différent de l'ancienne version, qui marquait déjà la journée comme vue
+    const CLE = "lutin-histoire-vue";
     let dejaVu = false;
-    try { dejaVu = localStorage.getItem("sapin-vu") === cleJour; } catch (e) {}
+    try { dejaVu = localStorage.getItem(CLE) === cleJour; localStorage.removeItem("sapin-vu"); } catch (e) {}
 
     const W = 416, H = 400;
     const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
@@ -144,7 +147,7 @@
 
     const lancer = () => {
       if (dejaVu) { jouer("images/noel/lutin-boucle.mp4", true); return; }
-      try { localStorage.setItem("sapin-vu", cleJour); } catch (e) {}
+      try { localStorage.setItem(CLE, cleJour); } catch (e) {}
       jouer("images/noel/lutin-histoire.mp4", false);
     };
     if (document.readyState === "complete") setTimeout(lancer, 300);
