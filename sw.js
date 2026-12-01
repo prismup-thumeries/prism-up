@@ -54,7 +54,7 @@ self.addEventListener("fetch", e => {
 
   if (memeSite && (url.pathname.startsWith("/admin") || url.pathname.startsWith("/agenda") || url.pathname === "/sw.js")) return;
   if (!memeSite && !polices) return;
-  if (url.pathname.endsWith(".mp4")) return;
+  if (url.pathname.endsWith(".mp4") || url.pathname.startsWith("/images/noel/lutin-")) return;
 
   if (req.mode === "navigate" || (memeSite && (url.pathname.endsWith(".html") || url.pathname.startsWith("/data/")))) {
     e.respondWith(reseauDabord(req));
