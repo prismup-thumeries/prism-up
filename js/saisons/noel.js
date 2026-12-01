@@ -121,8 +121,12 @@
     const tampon = document.createElement("canvas"); tampon.width = W * 2; tampon.height = H;
     const tctx = tampon.getContext("2d", { willReadFrequently: true });
     const video = document.createElement("video");
-    video.muted = true; video.playsInline = true; video.setAttribute("playsinline", ""); video.preload = "auto";
-    zone.append(canvas);
+    video.muted = true; video.defaultMuted = true; video.setAttribute("muted", "");
+    video.playsInline = true; video.setAttribute("playsinline", ""); video.setAttribute("webkit-playsinline", "");
+    video.preload = "auto";
+    // Safari (iPhone) ne lit pas une vidéo absente de la page : elle y est, mais invisible
+    video.className = "lutin-source";
+    zone.append(canvas, video);
 
     // Recompose chaque image : couleurs (à gauche) + transparence (à droite)
     const sortie = ctx.createImageData(W, H);
@@ -146,9 +150,22 @@
       dessiner();
       if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(boucle); else requestAnimationFrame(boucle);
     };
+    // Lecture bloquée par le téléphone (mode économie d'énergie…) : image fixe,
+    // puis l'animation démarre au premier toucher de l'écran
+    function secours() {
+      if (!zone.querySelector("img")) zone.insertAdjacentHTML("beforeend", '<img class="lutin-attente" src="images/noel/lutin-fixe.webp" alt="">');
+      zone.classList.add("visible");
+      const reprendre = () => {
+        video.play().then(() => { zone.querySelector(".lutin-attente")?.remove(); boucle(); }).catch(() => {});
+      };
+      ["touchstart", "pointerdown", "keydown", "scroll"].forEach(t => addEventListener(t, reprendre, { once: true, passive: true }));
+    }
     function jouer(src, enBoucle) {
       video.src = src; video.loop = enBoucle;
-      video.play().then(() => { zone.classList.add("visible"); boucle(); }).catch(fixe);   // lecture bloquée (mode économie d'énergie…) → image fixe
+      video.load();
+      const essai = video.play();
+      if (essai && essai.then) essai.then(() => { zone.classList.add("visible"); boucle(); }).catch(secours);
+      else { zone.classList.add("visible"); boucle(); }
     }
     video.addEventListener("ended", () => jouer("images/noel/lutin-boucle.mp4", true));
     document.addEventListener("visibilitychange", () => { if (!document.hidden && !video.paused) boucle(); });
