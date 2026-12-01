@@ -808,6 +808,13 @@ main, .site-footer { position: relative; z-index: 1; }
 .theme-noel .hero-visual { background: radial-gradient(circle at 50% 42%, #9b1a63 0%, #5e0a3a 62%, #3a0624 100%); box-shadow: 0 20px 60px rgba(132, 15, 82, 0.35), inset 0 0 0 2px rgba(242, 196, 109, 0.25); }
 .theme-noel .hero-visual img.logo-noel { width: 86%; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.3)); }
 
+/* Le lutin et son sapin : dans le coin en bas à gauche, jamais au premier plan */
+.sapin-lutin { position: fixed; left: 0; bottom: 0; z-index: 40; height: 250px; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+.sapin-lutin.visible { opacity: 1; }
+.sapin-lutin canvas, .sapin-lutin img { height: 100%; width: auto; display: block; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25)); }
+@media (max-width: 1180px) { .sapin-lutin { height: 200px; } }
+@media (max-width: 760px) { .sapin-lutin { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); height: 150px; } }
+
 /* Guirlande sous l'en-tête */
 .guirlande { position: absolute; left: 0; right: 0; bottom: -9px; height: 16px; pointer-events: none; color: rgba(255, 255, 255, 0.22); z-index: 1; overflow: visible; }
 :root[data-theme="light"] .guirlande { color: rgba(60, 40, 50, 0.25); }

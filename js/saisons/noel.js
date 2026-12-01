@@ -79,6 +79,78 @@
     }).catch(() => {});
   }
 
+  // ─── Le lutin et son sapin (à partir du 1er décembre) ───
+  // Première visite du jour : toute l'histoire (il pose le sapin, le décore, met l'étoile,
+  // apporte les cadeaux, puis s'assoit et lit). Ensuite, sur toutes les pages : le lutin qui lit, en boucle.
+  // Les vidéos contiennent l'image à gauche et la transparence à droite (compatible iPhone).
+  (function lutin() {
+    const d = new Date();
+    const auj = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    let apercu = false;
+    try { apercu = new URLSearchParams(location.search).has("sapin") || sessionStorage.getItem("apercu-sapin") === "1";
+          if (apercu) sessionStorage.setItem("apercu-sapin", "1"); } catch (e) {}
+    if (!(auj >= "12-01" || auj <= "01-02") && !apercu) return;
+    const mobile = matchMedia("(max-width: 760px)").matches;
+    if (mobile && document.body.dataset.page !== "accueil") return;   // téléphone : accueil seulement
+
+    const zone = document.createElement("div");
+    zone.className = "sapin-lutin";
+    zone.setAttribute("aria-hidden", "true");
+    document.body.append(zone);
+    const fixe = () => { zone.innerHTML = '<img src="images/noel/lutin-fixe.webp" alt="">'; zone.classList.add("visible"); };
+    if (reduit) { fixe(); return; }
+
+    const cleJour = d.toISOString().slice(0, 10);
+    let dejaVu = false;
+    try { dejaVu = localStorage.getItem("sapin-vu") === cleJour; } catch (e) {}
+
+    const W = 416, H = 400;
+    const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    const tampon = document.createElement("canvas"); tampon.width = W * 2; tampon.height = H;
+    const tctx = tampon.getContext("2d", { willReadFrequently: true });
+    const video = document.createElement("video");
+    video.muted = true; video.playsInline = true; video.setAttribute("playsinline", ""); video.preload = "auto";
+    zone.append(canvas);
+
+    // Recompose chaque image : couleurs (à gauche) + transparence (à droite)
+    const sortie = ctx.createImageData(W, H);
+    function dessiner() {
+      if (video.readyState < 2) return;
+      tctx.drawImage(video, 0, 0, W * 2, H);
+      const src = tctx.getImageData(0, 0, W * 2, H).data, out = sortie.data;
+      for (let y = 0; y < H; y++) {
+        let i = y * W * 2 * 4, j = i + W * 4, o = y * W * 4;
+        for (let x = 0; x < W; x++, i += 4, j += 4, o += 4) {
+          const a = src[j];
+          if (a < 8) { out[o + 3] = 0; continue; }
+          const k = 255 / a;   // les couleurs sont prémultipliées
+          out[o] = Math.min(255, src[i] * k); out[o + 1] = Math.min(255, src[i + 1] * k); out[o + 2] = Math.min(255, src[i + 2] * k); out[o + 3] = a;
+        }
+      }
+      ctx.putImageData(sortie, 0, 0);
+    }
+    const boucle = () => {
+      if (document.hidden || !canvas.isConnected) return;
+      dessiner();
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(boucle); else requestAnimationFrame(boucle);
+    };
+    function jouer(src, enBoucle) {
+      video.src = src; video.loop = enBoucle;
+      video.play().then(() => { zone.classList.add("visible"); boucle(); }).catch(fixe);   // lecture bloquée (mode économie d'énergie…) → image fixe
+    }
+    video.addEventListener("ended", () => jouer("images/noel/lutin-boucle.mp4", true));
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && !video.paused) boucle(); });
+
+    const lancer = () => {
+      if (dejaVu) { jouer("images/noel/lutin-boucle.mp4", true); return; }
+      try { localStorage.setItem("sapin-vu", cleJour); } catch (e) {}
+      jouer("images/noel/lutin-histoire.mp4", false);
+    };
+    if (document.readyState === "complete") setTimeout(lancer, 300);
+    else addEventListener("load", () => setTimeout(lancer, 300));
+  })();
+
   // ─── Neige en profondeur ───
   if (reduit) return;
   const canvas = document.createElement("canvas");
