@@ -100,12 +100,20 @@
     const fixe = () => { zone.innerHTML = '<img src="images/noel/lutin-fixe.webp" alt="">'; zone.classList.add("visible"); };
     if (reduit) { fixe(); return; }
 
-    // Date locale (le « nouveau jour » commence à minuit, heure française)
-    const cleJour = `${d.getFullYear()}-${auj}`;
-    // Nom différent de l'ancienne version, qui marquait déjà la journée comme vue
-    const CLE = "lutin-histoire-vue";
-    let dejaVu = false;
-    try { dejaVu = localStorage.getItem(CLE) === cleJour; localStorage.removeItem("sapin-vu"); } catch (e) {}
+    // L'histoire se joue à chaque arrivée sur le site (lien externe, favori, appli, ou retour
+    // après 30 min d'absence), mais pas en changeant de page, avec « retour » ou en rechargeant.
+    const CLE = "lutin-derniere-page", PAUSE = 30 * 60 * 1000;
+    let derniere = 0;
+    try { derniere = +localStorage.getItem(CLE) || 0; localStorage.removeItem("sapin-vu"); localStorage.removeItem("lutin-histoire-vue"); } catch (e) {}
+    const typeNav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0] || {}).type;
+    let interne = false;
+    try { interne = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+    const absent = Date.now() - derniere > PAUSE;
+    const dejaVu = !absent && (interne || typeNav === "reload" || typeNav === "back_forward");
+    const noterPassage = () => { try { localStorage.setItem(CLE, String(Date.now())); } catch (e) {} };
+    noterPassage();
+    addEventListener("pagehide", noterPassage);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) noterPassage(); });
 
     const W = 416, H = 400;
     const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
@@ -147,7 +155,6 @@
 
     const lancer = () => {
       if (dejaVu) { jouer("images/noel/lutin-boucle.mp4", true); return; }
-      try { localStorage.setItem(CLE, cleJour); } catch (e) {}
       jouer("images/noel/lutin-histoire.mp4", false);
     };
     if (document.readyState === "complete") setTimeout(lancer, 300);
