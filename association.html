@@ -27,7 +27,7 @@
         (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
     } catch (e) { document.documentElement.dataset.theme = "dark"; }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=202612011645">
+  <link rel="stylesheet" href="css/style.css?v=202612031229">
 </head>
 <body data-page="association">
 
@@ -71,25 +71,27 @@
 
   <section class="section">
     <h2 class="section-title">Dans la presse</h2>
+    <div class="grid" data-site="presse-liste">
     <a class="card" href="https://www.lavoixdunord.fr/1734957/article/2026-09-07/prism-une-nouvelle-asso-petillante-pour-apprendre-les-danses-urbaines" target="_blank" rel="noopener">
       <p class="eyebrow">La Voix du Nord · 7 septembre 2026</p>
       <p class="quote">« Une nouvelle asso pétillante pour apprendre les danses urbaines »</p>
       <span style="color:var(--accent);font-weight:600;font-size:0.9rem">Lire l'article →</span>
     </a>
+    </div>
   </section>
 
   <section class="section">
     <h2 class="section-title">Nos partenaires</h2>
-    <div class="partners">
-      <img src="images/logosponsor.1-web.png" alt="Partenaire" loading="lazy">
-      <img src="images/logosponsor.2.jpg" alt="Partenaire" loading="lazy">
+    <div class="partners" data-site="partenaires">
+      <img src="images/logosponsor.1-web.png" alt="Brasserie Le Thélut" loading="lazy">
+      <img src="images/logosponsor.2.jpg" alt="Pole Medi Services" loading="lazy">
       <img src="images/logosponsor.3-tgs-france.png" alt="TGS France" loading="lazy">
     </div>
   </section>
 
 </main>
 
-<script src="js/main.js?v=202612011645"></script>
+<script src="js/main.js?v=202612031229"></script>
 <script>
 chargerDonnees().then(() => {
   const initiales = nom => nom.split(" ").map(m => m[0]).join("").slice(0, 2);

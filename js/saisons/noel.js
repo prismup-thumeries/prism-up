@@ -6,9 +6,20 @@
 //   3. fine guirlande lumineuse sous l'en-tête
 //   4. bandeau de la Fête de Noël sur l'accueil (tiré des événements)
 // Les couleurs prune et or sont dans css/style.css (.theme-noel).
+// Bandeau, lutin et neige s'activent ou se coupent dans l'admin (Saisons → Thèmes).
 // ============================================================
 
 (function () {
+  // On attend les réglages de l'admin (data/themes.json, lus par js/main.js)
+  const pret = (typeof REGLAGES_THEMES !== "undefined" && REGLAGES_THEMES) || Promise.resolve();
+  pret.then(() => {
+    const t = typeof THEME_ACTIF !== "undefined" ? THEME_ACTIF : { nom: "noel" };
+    if (!t || t.nom !== "noel" || document.documentElement.dataset.noel) return;
+    document.documentElement.dataset.noel = "1";
+    noel(t.reglages || {}, t.au || "01-02");
+  });
+
+function noel(R, finTheme) {
   const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clair = () => document.documentElement.dataset.theme === "light";
   const hasard = (a, b) => a + Math.random() * (b - a);
@@ -66,7 +77,7 @@
 
   // ─── Bandeau de la Fête de Noël (accueil) ───
   const zone = document.getElementById("bandeau-saison");
-  if (zone && typeof chargerDonnees === "function") {
+  if (zone && R.bandeau !== false && typeof chargerDonnees === "function") {
     chargerDonnees().then(() => {
       const ev = evenementsAVenir().find(e => /no[eë]l/i.test(e.titre));
       if (!ev) return;
@@ -89,7 +100,10 @@
     let apercu = false;
     try { apercu = new URLSearchParams(location.search).has("sapin") || sessionStorage.getItem("apercu-sapin") === "1";
           if (apercu) sessionStorage.setItem("apercu-sapin", "1"); } catch (e) {}
-    if (!(auj >= "12-01" || auj <= "01-02") && !apercu) return;
+    if (R.lutin === false) return;
+    const des = typeof versMMJJ === "function" ? versMMJJ(R.lutin_des, "12-01") : "12-01";
+    const enPeriode = des <= finTheme ? (auj >= des && auj <= finTheme) : (auj >= des || auj <= finTheme);
+    if (!enPeriode && !apercu) return;
     const mobile = matchMedia("(max-width: 760px)").matches;
     if (mobile && document.body.dataset.page !== "accueil") return;   // téléphone : accueil seulement
 
@@ -202,7 +216,7 @@
   })();
 
   // ─── Neige en profondeur ───
-  if (reduit) return;
+  if (reduit || R.neige === false) return;
   const canvas = document.createElement("canvas");
   canvas.className = "neige";
   canvas.setAttribute("aria-hidden", "true");
@@ -257,4 +271,5 @@
   addEventListener("resize", taille);
   taille();
   requestAnimationFrame(anime);
+}
 })();

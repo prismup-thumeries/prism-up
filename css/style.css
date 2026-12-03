@@ -397,6 +397,7 @@ a.chip-info span { text-decoration: underline; text-decoration-color: var(--line
 .countdown { font-size: 0.82rem; font-weight: 600; color: var(--warm); }
 
 .partners { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.partners a { display: flex; border-radius: 10px; }
 .partners img { height: 48px; width: auto; border-radius: 10px; background: #fff; padding: 4px; object-fit: contain; }
 
 /* ─── COURS : PLANNING ─── */

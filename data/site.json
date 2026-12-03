@@ -1,0 +1,29 @@
+{
+  "accroche": "Street jazz, hip hop commercial et styles urbains, dans une ambiance familiale et bienveillante.",
+  "presse": [
+    {
+      "media": "La Voix du Nord",
+      "date": "2026-09-07",
+      "titre": "Une nouvelle asso pétillante pour apprendre les danses urbaines",
+      "extrait": "Une nouvelle asso pétillante",
+      "lien": "https://www.lavoixdunord.fr/1734957/article/2026-09-07/prism-une-nouvelle-asso-petillante-pour-apprendre-les-danses-urbaines"
+    }
+  ],
+  "partenaires": [
+    {
+      "nom": "Brasserie Le Thélut",
+      "logo": "/images/logosponsor.1-web.png",
+      "lien": ""
+    },
+    {
+      "nom": "Pole Medi Services",
+      "logo": "/images/logosponsor.2.jpg",
+      "lien": ""
+    },
+    {
+      "nom": "TGS France",
+      "logo": "/images/logosponsor.3-tgs-france.png",
+      "lien": ""
+    }
+  ]
+}

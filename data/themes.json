@@ -1,0 +1,19 @@
+{
+  "noel": {
+    "actif": true,
+    "du": "20/11",
+    "au": "02/01",
+    "bandeau": true,
+    "neige": true,
+    "lutin": true,
+    "lutin_des": "01/12"
+  },
+  "halloween": {
+    "actif": true,
+    "du": "01/10",
+    "au": "02/11",
+    "bandeau_titre": "Spécial Halloween",
+    "bandeau_texte": "Viens danser avec nous pour Halloween !",
+    "bandeau_lien": "evenements.html"
+  }
+}

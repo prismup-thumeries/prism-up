@@ -4,7 +4,8 @@
 // Le menu est écrit une seule fois ici : pour ajouter une page,
 // ajoute-la dans PAGES.
 //
-// Le contenu (événements, cours, équipe, bandeau d'alerte) est dans
+// Le contenu (événements, cours, équipe, alerte, presse, partenaires,
+// thèmes de saison) est dans
 // le dossier data/ et se modifie depuis prism-up.fr/admin.
 //
 // ⚠️ Après une modification de css/style.css ou js/main.js, change le
@@ -15,7 +16,7 @@
 // ─── Données ───
 let EVENEMENTS = [], NOMS_SAISONS = {}, MEMBRES = [], PROFS = [];
 let COURS = [], SALLES = {}, FAQ_COURS = [], TARIFS_COURS = { principal: 0, option: 0 };
-let SAISON_COURS = "", LIEN_ADHESION = "rejoindre.html", ALERTE = null, SURPRISE = null;
+let SAISON_COURS = "", LIEN_ADHESION = "rejoindre.html", ALERTE = null, SURPRISE = null, SITE = {};
 let promesseDonnees = null;
 
 function chargerDonnees() {
@@ -27,10 +28,14 @@ function chargerDonnees() {
   });
   promesseDonnees = Promise.all([
     lire("evenements.json"), lire("cours.json"), lire("association.json"), lire("alerte.json"),
-    lire("surprise.json").catch(() => null)     // facultatif
-  ]).then(([ev, co, asso, alerte, surprise]) => {
-    EVENEMENTS = (ev.evenements || []).filter(e => e.titre && e.date);
-    NOMS_SAISONS = Object.fromEntries((ev.saisons || []).map(s => [s.cle, s.nom]));
+    lire("surprise.json").catch(() => null),    // facultatifs
+    lire("site.json").catch(() => ({})),
+    lire("saisons.json").catch(() => ({}))
+  ]).then(([ev, co, asso, alerte, surprise, site, saisons]) => {
+    // evenements.json : une liste (ancien format : { evenements, saisons })
+    EVENEMENTS = (Array.isArray(ev) ? ev : ev.evenements || []).filter(e => e && e.titre && e.date);
+    NOMS_SAISONS = Object.fromEntries([...(ev.saisons || []), ...(saisons.saisons || [])].filter(s => s.cle).map(s => [s.cle, s.nom]));
+    SITE = site || {};
     COURS = co.cours || [];
     SALLES = Object.fromEntries((co.salles || []).map(s => [s.id, s]));
     FAQ_COURS = (co.faq || []).map(f => ({ q: f.question, r: f.reponse }));
@@ -43,6 +48,7 @@ function chargerDonnees() {
     SURPRISE = surprise;
     document.querySelectorAll("[data-lien-adhesion]").forEach(a => (a.href = LIEN_ADHESION));
     afficherAlerte();
+    afficherContenusSite();
   }).catch(err => {
     console.error(err);
     document.querySelector("main")?.insertAdjacentHTML("afterbegin",
@@ -63,6 +69,46 @@ function afficherAlerte() {
   barre.innerHTML = `<span class="wrap"><span class="alert-ico">${ico(a.niveau === "urgent" ? "alerte" : "info")}</span><span>${a.texte}</span>${a.lien ? '<span class="chev">→</span>' : ""}</span>`;
   barre.querySelector("span:nth-child(2)").textContent = a.texte;
   document.querySelector(".site-header")?.after(barre);
+}
+
+// Textes, presse et partenaires modifiables dans l'admin (data/site.json).
+// Le HTML des pages contient déjà une version de secours.
+function afficherContenusSite() {
+  const echap = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const accroche = document.querySelector("[data-site=accroche]");
+  if (accroche && SITE.accroche) accroche.textContent = SITE.accroche;
+
+  const partenaires = (SITE.partenaires || []).filter(p => p.logo);
+  if (Array.isArray(SITE.partenaires)) document.querySelectorAll("[data-site=partenaires]").forEach(zone => {
+    zone.innerHTML = partenaires.map(p => {
+      const img = `<img src="${echap(p.logo)}" alt="${echap(p.nom || "Partenaire")}" title="${echap(p.nom || "")}" loading="lazy">`;
+      return p.lien ? `<a href="${echap(p.lien)}" target="_blank" rel="noopener">${img}</a>` : img;
+    }).join("");
+    zone.closest("section").hidden = !partenaires.length;
+  });
+
+  const presse = (SITE.presse || []).filter(a => a.lien && a.titre)
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  if (!Array.isArray(SITE.presse)) return;
+  const dateArticle = a => a.date ? " · " + formaterDate(a.date.slice(0, 10), { day: "numeric", month: "long", year: "numeric" }) : "";
+  document.querySelectorAll("[data-site=presse-liste]").forEach(zone => {
+    zone.innerHTML = presse.map(a => `
+      <a class="card" href="${echap(a.lien)}" target="_blank" rel="noopener">
+        <p class="eyebrow">${echap(a.media)}${dateArticle(a)}</p>
+        <p class="quote">« ${echap(a.titre)} »</p>
+        <span style="color:var(--accent);font-weight:600;font-size:0.9rem">Lire l'article →</span>
+      </a>`).join("");
+    zone.closest("section").hidden = !presse.length;
+  });
+  document.querySelectorAll("[data-site=presse-carte]").forEach(carte => {
+    const a = presse[0];
+    if (!a) { carte.hidden = true; return; }
+    carte.href = a.lien;
+    carte.innerHTML = `
+      <p class="eyebrow">Dans la presse</p>
+      <h3 style="margin-top:4px">« ${echap(a.extrait || a.titre)} »</h3>
+      <p>${echap(a.media)} · Lire l'article →</p>`;
+  });
 }
 
 const PAGES = [
@@ -113,7 +159,8 @@ function majBoutonTheme() {
 }
 
 // Petites touches de saison, activées automatiquement entre deux dates (MM-JJ).
-// Pour en ajouter une (ex. Noël), copie un bloc et change les dates / emojis.
+// Les dates, le bandeau et les animations se règlent dans l'admin (data/themes.json,
+// dates au format JJ/MM) ; les valeurs ci-dessous servent par défaut.
 const THEMES_SAISON = [
   {
     nom: "halloween", du: "10-01", au: "11-02",
@@ -128,6 +175,9 @@ const THEMES_SAISON = [
     script: "js/saisons/noel.js"
   }
 ];
+const VERSION_JS = new URL(document.currentScript?.src || location.href).searchParams.get("v") || "1";
+let THEME_ACTIF = null;          // thème appliqué sur la page (avec ses réglages)
+let REGLAGES_THEMES = null;      // promesse : réglages de l'admin lus
 
 // Aperçu à n'importe quelle date : ?theme=noel (ou ?theme=aucun pour le désactiver),
 // gardé pendant la visite.
@@ -139,21 +189,60 @@ function themeForce() {
   } catch (e) { return null; }
 }
 
-function themeDuMoment() {
-  const force = themeForce();
-  if (force) return THEMES_SAISON.find(t => t.nom === force);
-  const d = new Date();
-  const jour = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  return THEMES_SAISON.find(t => t.du <= t.au ? (jour >= t.du && jour <= t.au) : (jour >= t.du || jour <= t.au));
+// "20/11" → "11-20"
+const versMMJJ = (txt, defaut) => {
+  const m = String(txt || "").trim().match(/^(\d{1,2})\/(\d{1,2})$/);
+  return m ? m[2].padStart(2, "0") + "-" + m[1].padStart(2, "0") : defaut;
+};
+
+function themesRegles(reglages = {}) {
+  return THEMES_SAISON.map(t => {
+    const r = reglages[t.nom] || {};
+    const theme = { ...t, du: versMMJJ(r.du, t.du), au: versMMJJ(r.au, t.au), actif: r.actif !== false, reglages: r };
+    if (t.bandeau && ("bandeau_titre" in r || "bandeau_texte" in r)) {   // vides = pas de bandeau
+      theme.bandeau = { titre: r.bandeau_titre || "", texte: r.bandeau_texte || "", lien: r.bandeau_lien || t.bandeau.lien };
+    }
+    return theme;
+  });
 }
 
+function themeDuMoment(reglages) {
+  const themes = themesRegles(reglages);
+  const force = themeForce();
+  if (force) return themes.find(t => t.nom === force);
+  const d = new Date();
+  const jour = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  return themes.find(t => t.actif && (t.du <= t.au ? (jour >= t.du && jour <= t.au) : (jour >= t.du || jour <= t.au)));
+}
+
+// Le thème s'affiche tout de suite avec les réglages de la visite précédente,
+// puis se corrige si les réglages de l'admin ont changé entre-temps.
 function appliquerTheme() {
-  const t = themeDuMoment();
-  if (!t) return;
+  let memoire = {};
+  try { memoire = JSON.parse(localStorage.getItem("reglages-themes")) || {}; } catch (e) {}
+  const t = themeDuMoment(memoire);
+  if (t) activerTheme(t);
+  REGLAGES_THEMES = fetch("data/themes.json", { cache: "no-cache" })
+    .then(r => (r.ok ? r.json() : null)).catch(() => null)
+    .then(reglages => {
+      if (!reglages) return THEME_ACTIF;
+      try { localStorage.setItem("reglages-themes", JSON.stringify(reglages)); } catch (e) {}
+      const nouveau = themeDuMoment(reglages);
+      if (THEME_ACTIF && nouveau?.nom === THEME_ACTIF.nom) THEME_ACTIF = nouveau;
+      else {
+        if (THEME_ACTIF) desactiverTheme();
+        if (nouveau) activerTheme(nouveau);
+      }
+      return THEME_ACTIF;
+    });
+}
+
+function activerTheme(t) {
+  THEME_ACTIF = t;
   document.documentElement.classList.add("theme-" + t.nom);
   if (t.script) {
     const script = document.createElement("script");
-    script.src = t.script + "?v=" + (new URL(document.currentScript?.src || location.href).searchParams.get("v") || "1");
+    script.src = t.script + "?v=" + VERSION_JS;
     script.defer = true;
     document.body.append(script);
   }
@@ -163,13 +252,23 @@ function appliquerTheme() {
   deco.setAttribute("aria-hidden", "true");
   const places = [[6, 14], [88, 10], [78, 46], [10, 62], [92, 80], [40, 90]];
   deco.innerHTML = places.map(([x, y], i) =>
-    `<span style="left:${x}%;top:${y}%;animation-delay:${-i * 1.5}s">${t.deco[i % t.deco.length]}</span>`).join("");
+    t.deco.length ? `<span style="left:${x}%;top:${y}%;animation-delay:${-i * 1.5}s">${t.deco[i % t.deco.length]}</span>` : "").join("");
   document.body.prepend(deco);
   const zone = document.getElementById("bandeau-saison");
-  if (zone && t.bandeau) {
+  if (zone && t.bandeau && (t.bandeau.titre || t.bandeau.texte)) {
     const b = t.bandeau;
-    zone.innerHTML = `<a class="season-banner" href="${b.lien}">${b.emoji ? `<span class="big">${b.emoji}</span>` : ""}<span><strong>${b.titre}</strong><span class="muted">${b.texte}</span></span><span class="chev">→</span></a>`;
+    zone.innerHTML = `<a class="season-banner" href="${b.lien}">${b.emoji ? `<span class="big">${b.emoji}</span>` : ""}<span><strong></strong><span class="muted"></span></span><span class="chev">→</span></a>`;
+    zone.querySelector("strong").textContent = b.titre;
+    zone.querySelector(".muted").textContent = b.texte;
   }
+}
+
+function desactiverTheme() {
+  document.documentElement.classList.remove("theme-" + THEME_ACTIF.nom);
+  document.querySelector(".season-deco")?.remove();
+  const zone = document.getElementById("bandeau-saison");
+  if (zone) zone.innerHTML = "";
+  THEME_ACTIF = null;
 }
 
 // Icônes au trait de l'interface (sobres, à la couleur du texte)
