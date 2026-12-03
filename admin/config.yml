@@ -41,266 +41,394 @@ media_libraries:
 editor:
   preview: false
 
-singletons:
-  # ─── BANDEAU D'ALERTE ───
-  - name: alerte
-    label: "📣 Bandeau d'alerte"
-    icon: campaign
-    file: data/alerte.json
-    fields:
-      - { name: actif, label: "Afficher le bandeau", widget: boolean, default: false }
-      - name: texte
-        label: Message
-        widget: string
-        required: false
-        hint: "Ex : Cours de ce soir annulé · La salle change samedi"
-      - name: niveau
-        label: Couleur
-        widget: select
-        default: info
-        options:
-          - { label: "Info (lavande)", value: info }
-          - { label: "Urgent (rouge)", value: urgent }
-      - name: jusqu_au
-        label: "Afficher jusqu'au (inclus)"
-        widget: datetime
-        type: date
-        format: YYYY-MM-DD
-        required: false
-        hint: "Le bandeau disparaît tout seul après cette date. Laisser vide = pas de fin."
-      - name: lien
-        label: "Lien (facultatif)"
-        widget: string
-        required: false
-        hint: "Ex : cours.html ou evenements.html"
+# ============================================================
+# Rubriques de l'admin, dans l'ordre du menu
+# ============================================================
+collections:
 
-  # ─── SURPRISE (carte « cadeau mystère » de l'accueil) ───
-  - name: surprise
-    label: "🎁 Surprise (accueil)"
-    icon: redeem
-    file: data/surprise.json
-    fields:
-      - { name: actif, label: "Afficher la surprise", widget: boolean, default: false }
-      - { name: titre, label: "Titre avant la révélation", widget: string, hint: "Ex : Quelque chose se prépare…" }
-      - { name: texte, label: "Phrase avant la révélation", widget: string, required: false, hint: "Sans dévoiler la surprise !" }
-      - { name: revelation, label: "Date et heure de la révélation", widget: datetime, format: "YYYY-MM-DDTHH:mm", hint: "Le cadeau s'ouvre tout seul à ce moment-là." }
-      - { name: apres_titre, label: "Titre après la révélation", widget: string, required: false }
-      - { name: apres_texte, label: "Phrase après la révélation", widget: string, required: false }
-      - { name: apres_lien, label: "Lien après la révélation", widget: string, required: false, hint: "Instagram, puis plus tard la page boutique" }
-      - { name: apres_texteLien, label: "Texte du bouton", widget: string, required: false }
-      - { name: fin_affichage, label: "Ne plus afficher après le", widget: datetime, type: date, format: YYYY-MM-DD, required: false }
 
-  # ─── ÉVÉNEMENTS ───
+  # ─────────────── ACCUEIL ───────────────
+  - name: accueil
+    label: Accueil
+    description: "Bandeau d'alerte, surprise, textes, presse et partenaires."
+    icon: home
+    files:
+      - name: alerte
+        label: "Bandeau d'alerte"
+        file: data/alerte.json
+        preview_path: index.html
+        fields:
+          - { name: actif, label: "Afficher le bandeau", widget: boolean, default: false, hint: "Bandeau en haut de toutes les pages." }
+          - name: texte
+            label: Message
+            widget: string
+            required: false
+            hint: "Court et clair. Ex : Cours de ce soir annulé · La salle change samedi"
+          - name: niveau
+            label: Couleur
+            widget: select
+            default: info
+            options:
+              - { label: "Info (lavande)", value: info }
+              - { label: "Urgent (rouge)", value: urgent }
+          - name: jusqu_au
+            label: "Afficher jusqu'au (inclus)"
+            widget: datetime
+            type: date
+            format: YYYY-MM-DD
+            required: false
+            hint: "Le bandeau disparaît tout seul après cette date. Vide = pas de fin."
+          - name: lien
+            label: "Lien (facultatif)"
+            widget: string
+            required: false
+            hint: "Une page du site (ex : cours.html, evenements.html) ou un lien https://"
+            pattern: ["^(https://|[a-z0-9-]+\\.html)", "Une page du site (ex : cours.html) ou un lien qui commence par https://"]
+
+      - name: surprise
+        label: "Surprise (cadeau mystère)"
+        file: data/surprise.json
+        preview_path: index.html
+        fields:
+          - { name: actif, label: "Afficher la surprise", widget: boolean, default: false }
+          - { name: titre, label: "Titre avant la révélation", widget: string, hint: "Ex : Quelque chose se prépare…" }
+          - { name: texte, label: "Phrase avant la révélation", widget: string, required: false, hint: "Sans dévoiler la surprise !" }
+          - { name: revelation, label: "Date et heure de la révélation", widget: datetime, format: "YYYY-MM-DDTHH:mm", hint: "Le cadeau s'ouvre tout seul à ce moment-là." }
+          - { name: apres_titre, label: "Titre après la révélation", widget: string, required: false }
+          - { name: apres_texte, label: "Phrase après la révélation", widget: string, required: false }
+          - { name: apres_lien, label: "Lien après la révélation", widget: string, required: false, hint: "Instagram, puis plus tard la page boutique", pattern: ["^https://", "Le lien doit commencer par https://"] }
+          - { name: apres_texteLien, label: "Texte du bouton", widget: string, required: false, hint: "Ex : Découvrir la surprise" }
+          - { name: fin_affichage, label: "Ne plus afficher après le", widget: datetime, type: date, format: YYYY-MM-DD, required: false }
+
+      - name: site
+        label: "Textes, presse et partenaires"
+        file: data/site.json
+        preview_path: index.html
+        fields:
+          - name: accroche
+            label: "Phrase d'accueil"
+            widget: text
+            hint: "Sous « Prism Up » en haut de l'accueil. Une ou deux lignes."
+          - name: presse
+            label: "Articles de presse"
+            label_singular: article
+            widget: list
+            required: false
+            collapsed: true
+            add_to_top: true
+            summary: "{{fields.media}} · {{fields.titre}}"
+            hint: "Le plus récent apparaît aussi sur l'accueil. Tous sont sur la page L'association."
+            fields:
+              - { name: media, label: "Journal / média", widget: string, hint: "Ex : La Voix du Nord" }
+              - { name: date, label: "Date de l'article", widget: datetime, type: date, format: YYYY-MM-DD, required: false }
+              - { name: titre, label: "Titre de l'article", widget: string }
+              - { name: extrait, label: "Version courte pour l'accueil", widget: string, required: false, hint: "Ex : Une nouvelle asso pétillante. Vide = le titre." }
+              - { name: lien, label: "Lien de l'article", widget: string, pattern: ["^https://", "Le lien doit commencer par https://"] }
+          - name: partenaires
+            label: Partenaires
+            label_singular: partenaire
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.nom}}"
+            thumbnail: logo
+            hint: "Affichés sur l'accueil et la page L'association, dans cet ordre (glisser pour changer)."
+            fields:
+              - { name: nom, label: Nom, widget: string, hint: "Ex : TGS France" }
+              - { name: logo, label: Logo, widget: image, hint: "Logo sur fond clair, de préférence en PNG." }
+              - { name: lien, label: "Site du partenaire (facultatif)", widget: string, required: false, hint: "Le logo devient cliquable.", pattern: ["^https://", "Le lien doit commencer par https://"] }
+
+  - divider: true
+
+  # ─────────────── ÉVÉNEMENTS ───────────────
+  # Une fiche par événement, toutes rangées dans data/evenements.json.
   - name: evenements
-    label: "🎭 Événements, stages et sorties"
+    label: "Événements, stages et sorties"
+    label_singular: événement
+    description: "Le site range tout seul les événements en « À venir » ou « Passés » et par saison. Astuce : ⋯ → Dupliquer pour repartir d'un ancien événement."
     icon: event
     file: data/evenements.json
+    identifier_field: titre
+    summary: "{{date | date('DD/MM/YYYY')}} · {{titre}}"
+    thumbnail: affiche
+    preview_path: "evenements.html#{{fields.date}}-{{fields.titre}}"
+    media_folder: /images/evenements
+    public_folder: /images/evenements
+    sortable_fields:
+      fields: [date, titre, type]
+      default: { field: date, direction: descending }
+    view_filters:
+      filters:
+        - { name: avenir, label: "À venir", field: date, gte: "{{today}}" }
+        - { name: passes, label: "Passés", field: date, lt: "{{today}}" }
+        - { name: evenement, label: "Événements", field: type, eq: evenement }
+        - { name: stage, label: "Stages / workshops", field: type, eq: stage }
+        - { name: sortie, label: "Sorties", field: type, eq: sortie }
+        - { name: annule, label: "Annulés", field: annule, eq: true }
+    view_groups:
+      groups:
+        - { name: annee, label: "Année", field: date, pattern: "^\\d{4}" }
+        - { name: type, label: "Type", field: type }
     fields:
-      - name: evenements
-        label: Événements
-        label_singular: événement
-        widget: list
-        add_to_top: true
-        collapsed: true
-        summary: "{{fields.date}} · {{fields.titre}}"
-        thumbnail: affiche
-        hint: "Le site range tout seul les événements en « À venir » ou « Passés » et par saison."
-        fields:
-          - { name: titre, label: Titre, widget: string }
-          - name: type
-            label: Type
-            widget: select
-            default: evenement
-            options:
-              - { label: Événement, value: evenement }
-              - { label: Stage / workshop, value: stage }
-              - { label: Sortie, value: sortie }
-          - { name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD }
-          - { name: date_fin, label: "Date de fin (si plusieurs jours)", widget: datetime, type: date, format: YYYY-MM-DD, required: false }
-          - { name: heure, label: Horaire, widget: string, required: false, hint: "Ex : 9h00 - 10h30" }
-          - { name: lieu, label: Lieu, widget: string, required: false }
-          - { name: description, label: Description, widget: text, required: false }
-          - { name: badge, label: "Étiquette mise en avant", widget: string, required: false, hint: "Ex : Spécial Halloween (sans emoji, pour rester sobre)" }
-          - { name: serie, label: "Regrouper avec (série)", widget: string, required: false, hint: "Même texte sur plusieurs événements = affichés ensemble. Ex : Week-end Téléthon" }
-          - { name: couleur, label: "Couleur de mise en avant", widget: color, required: false, hint: "Pour un événement important (carte, visuel, bouton). Laisser vide sinon." }
-          - name: effet
-            label: "Animation à l'ouverture"
-            widget: select
-            required: false
-            default: ""
-            options:
-              - { label: "Aucune", value: "" }
-              - { label: "Neige de Noël", value: neige }
-          - { name: couleur2, label: "Couleur secondaire", widget: color, required: false, hint: "Petits textes et détails. Ex : un doré" }
-          - { name: accroche, label: "Mot d'accroche (si pas d'affiche)", widget: string, required: false, hint: "Affiché en grand à la place de l'affiche. Ex : 24h" }
-          - name: programme
-            label: "Programme"
-            label_singular: moment
-            widget: list
-            required: false
-            summary: "{{fields.heure}} · {{fields.texte}}"
-            hint: "Affiché en évidence dans la fiche, dans l'ordre."
-            fields:
-              - { name: heure, label: Heure, widget: string, hint: "Ex : 17h30" }
-              - { name: texte, label: Moment, widget: string }
-          - name: infos
-            label: "Points clés"
-            label_singular: point
-            widget: list
-            required: false
-            summary: "{{fields.texte}}"
-            hint: "Les infos essentielles, une par ligne, affichées en évidence."
-            fields:
-              - { name: texte, label: Texte, widget: string }
-          - { name: affiche, label: Affiche, widget: image, required: false, hint: "Affichée en entier, jamais coupée." }
-          - name: cadrage
-            label: "Cadrage de l'affiche dans les petites vignettes"
-            widget: select
-            required: false
-            default: top
-            options:
-              - { label: Haut, value: top }
-              - { label: Centre, value: center }
-              - { label: Bas, value: bottom }
-          - name: photos
-            label: "Photos (après l'événement)"
-            widget: image
-            multiple: true
-            required: false
-            hint: "Recadre les photos avant de les envoyer (pas de grand cadre vide autour)."
-          - { name: video, label: "Vidéo YouTube (lien)", widget: string, required: false }
-          - name: tarifs
-            label: Tarifs
-            label_singular: tarif
-            widget: list
-            required: false
-            summary: "{{fields.label}} : {{fields.prix}}"
-            fields:
-              - { name: label, label: "Pour qui", widget: string, hint: "Ex : Adhérents Prism Up" }
-              - { name: prix, label: Prix, widget: string, hint: "Ex : 10 € ou Gratuit" }
-          - { name: lien, label: "Lien de réservation", widget: string, required: false, hint: "Ex : lien HelloAsso" }
-          - { name: texteLien, label: "Texte du bouton", widget: string, required: false, hint: "Par défaut : Réserver ma place. Un lien d'événement HelloAsso ouvre la billetterie directement sur le site." }
-          - { name: fin_reservation, label: "Réservations ouvertes jusqu'au", widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: "Après cette date, le bouton de réservation disparaît tout seul." }
-          - { name: instagram, label: "Publication Instagram (lien)", widget: string, required: false }
-          - { name: annule, label: "Événement annulé", widget: boolean, default: false }
-      - name: saisons
-        label: "Noms des saisons (archives)"
-        label_singular: saison
-        widget: list
-        collapsed: true
-        summary: "{{fields.cle}} → {{fields.nom}}"
-        hint: "Facultatif. Sinon le site affiche « Saison 2027-2028 », etc."
-        fields:
-          - { name: cle, label: "Saison", widget: string, hint: "Format : 2026-2027" }
-          - { name: nom, label: "Nom affiché", widget: string }
-
-  # ─── COURS ───
-  - name: cours
-    label: "📅 Planning des cours"
-    icon: calendar_month
-    file: data/cours.json
-    fields:
-      - { name: saison, label: Saison, widget: string, hint: "Ex : 2026-2027" }
-      - { name: debut_saison, label: "Premier jour de cours", widget: datetime, type: date, format: YYYY-MM-DD, hint: "Sert à l'agenda des parents." }
-      - { name: fin_saison, label: "Dernier jour de cours", widget: datetime, type: date, format: YYYY-MM-DD }
-      - { name: lien_adhesion, label: "Lien d'inscription HelloAsso", widget: string }
-      - name: tarifs
-        label: Tarifs
-        widget: object
-        fields:
-          - { name: principal, label: "Cours principal (€)", widget: number, value_type: int }
-          - { name: option, label: "Option approfondissement (€)", widget: number, value_type: int }
-      - name: cours
-        label: Cours
-        label_singular: cours
-        widget: list
-        collapsed: true
-        summary: "{{fields.jour}} {{fields.debut}} · {{fields.titre}}"
-        hint: "Pour fermer les inscriptions d'un cours, coche « Complet »."
-        fields:
-          - { name: id, label: Identifiant, widget: uuid, read_only: true, hint: "Automatique. Sert au lien de l'agenda des parents." }
-          - { name: titre, label: Nom du cours, widget: string }
-          - { name: complet, label: "Complet", widget: boolean, default: false }
-          - name: jour
-            label: Jour
-            widget: select
-            options: [lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche]
-          - { name: debut, label: Début, widget: string, hint: "Ex : 18h00" }
-          - { name: fin, label: Fin, widget: string, hint: "Ex : 19h00" }
-          - { name: detail, label: "Précision", widget: string, required: false, hint: "Ex : Ouvert à tous, idéal débutants" }
-          - name: public
-            label: "Public (pour les filtres)"
-            widget: select
-            options:
-              - { label: Enfants, value: enfants }
-              - { label: Ados, value: ados }
-              - { label: Adultes, value: adultes }
-              - { label: Option approfondissement, value: option }
-          - name: salle
-            label: Salle
-            widget: select
-            options:
-              - { label: "Salle annexe P. Legrain", value: legrain }
-              - { label: "Salle des associations", value: assos }
-          - { name: essai, label: "Date du cours d'essai", widget: string, required: false }
-          - { name: note, label: "Note dans la fiche du cours", widget: text, required: false }
-      - name: sans_cours
-        label: "Jours sans cours (vacances, fériés…)"
-        label_singular: période
+      # — L'essentiel —
+      - { name: titre, label: Titre, widget: string, hint: "Court. Ex : Fête de Noël" }
+      - name: type
+        label: Type
+        widget: select
+        default: evenement
+        options:
+          - { label: Événement, value: evenement }
+          - { label: Stage / workshop, value: stage }
+          - { label: Sortie, value: sortie }
+      - { name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { name: date_fin, label: "Date de fin (si plusieurs jours)", widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: "Vide pour un événement sur un seul jour." }
+      - { name: heure, label: Horaire, widget: string, required: false, hint: "Ex : 14h - 18h ou 9h00 - 10h30" }
+      - { name: lieu, label: Lieu, widget: string, required: false, hint: "Ex : Salle des fêtes F. Malle, Thumeries" }
+      - { name: description, label: Description, widget: text, required: false, hint: "2 ou 3 phrases pour les visiteurs. Rien d'interne." }
+      - { name: annule, label: "Événement annulé", widget: boolean, default: false, hint: "Il reste visible, marqué « Annulé »." }
+      # — Programme et prix —
+      - name: programme
+        label: "Programme"
+        label_singular: moment
         widget: list
         required: false
         collapsed: true
-        summary: "{{fields.du}} → {{fields.au}} · {{fields.motif}}"
-        hint: "Ces jours sont retirés automatiquement de l'agenda des parents."
+        summary: "{{fields.heure}} · {{fields.texte}}"
+        hint: "Affiché en évidence dans la fiche, dans l'ordre."
         fields:
-          - { name: du, label: "Du", widget: datetime, type: date, format: YYYY-MM-DD }
-          - { name: au, label: "Au (inclus)", widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: "Laisser vide pour un seul jour" }
-          - { name: motif, label: Motif, widget: string, required: false, hint: "Ex : Vacances de la Toussaint" }
-      - name: salles
-        label: Salles
-        label_singular: salle
+          - { name: heure, label: Heure, widget: string, hint: "Ex : 17h30 ou 14h", pattern: ["^([01]?\\d|2[0-3])h([0-5]\\d)?$", "Format : 17h30 ou 14h"] }
+          - { name: texte, label: Moment, widget: string, hint: "Ex : Spectacle et visite du Père Noël" }
+      - name: infos
+        label: "Points clés"
+        label_singular: point
         widget: list
+        required: false
         collapsed: true
-        allow_add: false
-        allow_remove: false
-        summary: "{{fields.nom}}"
+        summary: "{{fields.texte}}"
+        hint: "Les infos essentielles, une par ligne. Ex : Entrée gratuite"
         fields:
-          - { name: id, label: Identifiant, widget: hidden }
-          - { name: nom, label: Nom, widget: string }
-          - { name: precision, label: Précision, widget: string, required: false }
-          - { name: maps, label: "Lien Google Maps", widget: string, required: false }
-      - name: faq
-        label: "Questions fréquentes"
-        label_singular: question
+          - { name: texte, label: Texte, widget: string }
+      - name: tarifs
+        label: Tarifs
+        label_singular: tarif
         widget: list
+        required: false
         collapsed: true
-        summary: "{{fields.question}}"
+        summary: "{{fields.label}} : {{fields.prix}}"
         fields:
-          - { name: question, label: Question, widget: string }
-          - { name: reponse, label: Réponse, widget: text }
+          - { name: label, label: "Pour qui", widget: string, hint: "Ex : Adhérents Prism Up" }
+          - { name: prix, label: Prix, widget: string, hint: "Ex : 10 € ou Gratuit" }
+      # — Réservation —
+      - { name: lien, label: "Lien de réservation", widget: string, required: false, hint: "Ex : lien HelloAsso. Un lien d'événement HelloAsso ouvre la billetterie directement sur le site.", pattern: ["^https://", "Le lien doit commencer par https://"] }
+      - { name: texteLien, label: "Texte du bouton", widget: string, required: false, hint: "Vide = « Réserver ma place »" }
+      - { name: fin_reservation, label: "Réservations ouvertes jusqu'au", widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: "Après cette date, le bouton disparaît tout seul." }
+      # — Visuel —
+      - { name: affiche, label: Affiche, widget: image, required: false, hint: "Affichée en entier, jamais coupée." }
+      - name: cadrage
+        label: "Cadrage de l'affiche dans les petites vignettes"
+        widget: select
+        required: false
+        default: top
+        options:
+          - { label: Haut, value: top }
+          - { label: Centre, value: center }
+          - { label: Bas, value: bottom }
+      - { name: accroche, label: "Mot d'accroche (si pas d'affiche)", widget: string, required: false, hint: "Affiché en grand à la place de l'affiche. Ex : 24h" }
+      - { name: badge, label: "Étiquette mise en avant", widget: string, required: false, hint: "Ex : Spécial Halloween (sans emoji, pour rester sobre)" }
+      - { name: couleur, label: "Couleur de mise en avant", widget: color, required: false, hint: "Pour un événement important (carte, visuel, bouton). Vide sinon." }
+      - { name: couleur2, label: "Couleur secondaire", widget: color, required: false, hint: "Petits textes et détails. Ex : un doré" }
+      - name: effet
+        label: "Animation à l'ouverture"
+        widget: select
+        required: false
+        default: ""
+        options:
+          - { label: "Aucune", value: "" }
+          - { label: "Neige de Noël", value: neige }
+      - { name: serie, label: "Regrouper avec (série)", widget: string, required: false, hint: "Même texte sur plusieurs événements = affichés ensemble. Ex : Week-end Téléthon" }
+      # — Après l'événement —
+      - name: photos
+        label: "Photos (après l'événement)"
+        widget: image
+        multiple: true
+        required: false
+        hint: "Recadre les photos avant de les envoyer (pas de grand cadre vide autour)."
+      - { name: video, label: "Vidéo YouTube (lien)", widget: string, required: false, pattern: ["^https://(www\\.)?(youtube\\.com|youtu\\.be)/", "Un lien YouTube qui commence par https://"] }
+      - { name: instagram, label: "Publication Instagram (lien)", widget: string, required: false, hint: "Sur Instagram : ⋯ → Copier le lien", pattern: ["^https://(www\\.)?instagram\\.com/", "Un lien Instagram qui commence par https://"] }
 
-  # ─── ASSOCIATION ───
+  - divider: true
+
+  # ─────────────── COURS ───────────────
+  - name: cours
+    label: "Cours"
+    description: "Planning, tarifs, vacances et questions fréquentes."
+    icon: calendar_month
+    files:
+      - name: planning
+        label: "Planning des cours"
+        file: data/cours.json
+        preview_path: cours.html
+        fields:
+          - { name: saison, label: Saison, widget: string, hint: "Ex : 2026-2027", pattern: ["^\\d{4}-\\d{4}$", "Format : 2026-2027"] }
+          - { name: debut_saison, label: "Premier jour de cours", widget: datetime, type: date, format: YYYY-MM-DD, hint: "Sert à l'agenda des parents." }
+          - { name: fin_saison, label: "Dernier jour de cours", widget: datetime, type: date, format: YYYY-MM-DD }
+          - { name: lien_adhesion, label: "Lien d'inscription HelloAsso", widget: string, hint: "Le lien de la page d'adhésion de la saison.", pattern: ["^https://", "Le lien doit commencer par https://"] }
+          - name: tarifs
+            label: "Tarifs de la saison"
+            widget: object
+            fields:
+              - { name: principal, label: "Cours principal (€)", widget: number, value_type: int }
+              - { name: option, label: "Option approfondissement (€)", widget: number, value_type: int }
+          - name: cours
+            label: Cours
+            label_singular: cours
+            widget: list
+            collapsed: true
+            summary: "{{fields.jour}} {{fields.debut}} · {{fields.titre}}"
+            hint: "Pour fermer les inscriptions d'un cours, coche « Complet »."
+            fields:
+              - { name: id, label: Identifiant, widget: uuid, read_only: true, hint: "Automatique. Sert au lien de l'agenda des parents." }
+              - { name: titre, label: Nom du cours, widget: string, hint: "Ex : Adultes 2" }
+              - { name: complet, label: "Complet", widget: boolean, default: false }
+              - name: jour
+                label: Jour
+                widget: select
+                options: [lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche]
+              - { name: debut, label: Début, widget: string, hint: "Ex : 18h00", pattern: ["^([01]?\\d|2[0-3])h[0-5]\\d$", "Format : 18h00 (heures, h, minutes)"] }
+              - { name: fin, label: Fin, widget: string, hint: "Ex : 19h00", pattern: ["^([01]?\\d|2[0-3])h[0-5]\\d$", "Format : 19h00 (heures, h, minutes)"] }
+              - { name: detail, label: "Précision", widget: string, required: false, hint: "Ex : Ouvert à tous, idéal débutants" }
+              - name: public
+                label: "Public (pour les filtres)"
+                widget: select
+                options:
+                  - { label: Enfants, value: enfants }
+                  - { label: Ados, value: ados }
+                  - { label: Adultes, value: adultes }
+                  - { label: Option approfondissement, value: option }
+              - name: salle
+                label: Salle
+                widget: select
+                options:
+                  - { label: "Salle annexe P. Legrain", value: legrain }
+                  - { label: "Salle des associations", value: assos }
+              - { name: essai, label: "Date du cours d'essai", widget: string, required: false, hint: "Ex : Mercredi 9 septembre" }
+              - { name: note, label: "Note dans la fiche du cours", widget: text, required: false, hint: "Affichée dans « En savoir plus »." }
+          - name: sans_cours
+            label: "Jours sans cours (vacances, fériés…)"
+            label_singular: période
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.du}} → {{fields.au}} · {{fields.motif}}"
+            hint: "Ces jours sont retirés automatiquement de l'agenda des parents."
+            fields:
+              - { name: du, label: "Du", widget: datetime, type: date, format: YYYY-MM-DD }
+              - { name: au, label: "Au (inclus)", widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: "Laisser vide pour un seul jour" }
+              - { name: motif, label: Motif, widget: string, required: false, hint: "Ex : Vacances de la Toussaint" }
+          - name: salles
+            label: Salles
+            label_singular: salle
+            widget: list
+            collapsed: true
+            allow_add: false
+            allow_remove: false
+            summary: "{{fields.nom}}"
+            fields:
+              - { name: id, label: Identifiant, widget: hidden }
+              - { name: nom, label: Nom, widget: string }
+              - { name: precision, label: Précision, widget: string, required: false }
+              - { name: maps, label: "Lien Google Maps", widget: string, required: false, pattern: ["^https://", "Le lien doit commencer par https://"] }
+          - name: faq
+            label: "Questions fréquentes"
+            label_singular: question
+            widget: list
+            collapsed: true
+            summary: "{{fields.question}}"
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: reponse, label: Réponse, widget: text }
+
+  # ─────────────── ASSOCIATION ───────────────
   - name: association
-    label: "💜 Équipe et profs"
+    label: "L'association"
+    description: "Membres du bureau et posts des profs."
     icon: groups
-    file: data/association.json
-    fields:
-      - name: membres
-        label: "Membres du bureau"
-        label_singular: membre
-        widget: list
-        collapsed: true
-        summary: "{{fields.nom}} · {{fields.role}}"
+    files:
+      - name: equipe
+        label: "Équipe et profs"
+        file: data/association.json
+        preview_path: association.html
         fields:
-          - { name: nom, label: Nom, widget: string }
-          - { name: role, label: Rôle, widget: string }
-          - { name: photo, label: Photo, widget: image, required: false }
-      - name: profs
-        label: "Profs (posts Instagram)"
-        label_singular: post
-        widget: list
-        collapsed: true
-        summary: "{{fields.legende}}"
+          - name: membres
+            label: "Membres du bureau"
+            label_singular: membre
+            widget: list
+            collapsed: true
+            summary: "{{fields.nom}} · {{fields.role}}"
+            hint: "Dans l'ordre d'affichage (glisser pour changer)."
+            fields:
+              - { name: nom, label: Nom, widget: string }
+              - { name: role, label: Rôle, widget: string, hint: "Ex : Présidente" }
+              - { name: photo, label: Photo, widget: image, required: false, hint: "Facultatif. Sinon les initiales s'affichent." }
+          - name: profs
+            label: "Profs (posts Instagram)"
+            label_singular: post
+            widget: list
+            collapsed: true
+            summary: "{{fields.legende}}"
+            fields:
+              - { name: legende, label: "Légende", widget: string, hint: "Ex : Léane" }
+              - { name: instagram, label: "Lien du post Instagram", widget: string, hint: "Sur Instagram : ⋯ → Copier le lien", pattern: ["^https://(www\\.)?instagram\\.com/", "Un lien Instagram qui commence par https://"] }
+
+  - divider: true
+
+  # ─────────────── SAISONS ───────────────
+  - name: saisons
+    label: "Saisons"
+    description: "Thèmes de Noël et d'Halloween, noms des saisons passées."
+    icon: ac_unit
+    files:
+      - name: themes
+        label: "Thèmes de saison (Noël, Halloween)"
+        file: data/themes.json
+        preview_path: "index.html"
         fields:
-          - { name: legende, label: "Légende", widget: string, hint: "Ex : Léane" }
-          - { name: instagram, label: "Lien du post Instagram", widget: string, hint: "Sur Instagram : ⋯ → Copier le lien" }
+          - name: noel
+            label: "Noël"
+            widget: object
+            hint: "Logo de Noël, couleurs prune et or, guirlande. Aperçu à tout moment : prism-up.fr/?theme=noel"
+            fields:
+              - { name: actif, label: "Activer le thème de Noël", widget: boolean, default: true }
+              - { name: du, label: "Du (JJ/MM)", widget: string, default: "20/11", pattern: ["^(0?[1-9]|[12]\\d|3[01])/(0?[1-9]|1[0-2])$", "Format JJ/MM, ex : 20/11"] }
+              - { name: au, label: "Au (JJ/MM, inclus)", widget: string, default: "02/01", pattern: ["^(0?[1-9]|[12]\\d|3[01])/(0?[1-9]|1[0-2])$", "Format JJ/MM, ex : 20/11"] }
+              - { name: bandeau, label: "Bandeau de la Fête de Noël sur l'accueil", widget: boolean, default: true, hint: "Tiré de l'événement à venir dont le titre contient « Noël »." }
+              - { name: neige, label: "Neige qui tombe", widget: boolean, default: true }
+              - { name: lutin, label: "Animation du lutin", widget: boolean, default: true }
+              - { name: lutin_des, label: "Lutin à partir du (JJ/MM)", widget: string, default: "01/12", pattern: ["^(0?[1-9]|[12]\\d|3[01])/(0?[1-9]|1[0-2])$", "Format JJ/MM, ex : 20/11"] }
+          - name: halloween
+            label: "Halloween"
+            widget: object
+            hint: "Aperçu à tout moment : prism-up.fr/?theme=halloween"
+            fields:
+              - { name: actif, label: "Activer le thème d'Halloween", widget: boolean, default: true }
+              - { name: du, label: "Du (JJ/MM)", widget: string, default: "01/10", pattern: ["^(0?[1-9]|[12]\\d|3[01])/(0?[1-9]|1[0-2])$", "Format JJ/MM, ex : 20/11"] }
+              - { name: au, label: "Au (JJ/MM, inclus)", widget: string, default: "02/11", pattern: ["^(0?[1-9]|[12]\\d|3[01])/(0?[1-9]|1[0-2])$", "Format JJ/MM, ex : 20/11"] }
+              - { name: bandeau_titre, label: "Titre du bandeau", widget: string, required: false, hint: "Vide = pas de bandeau" }
+              - { name: bandeau_texte, label: "Texte du bandeau", widget: string, required: false }
+              - { name: bandeau_lien, label: "Lien du bandeau", widget: string, required: false, default: evenements.html, hint: "Ex : evenements.html" }
+
+      - name: noms
+        label: "Noms des saisons (archives)"
+        file: data/saisons.json
+        preview_path: "evenements.html#passes"
+        fields:
+          - name: saisons
+            label: "Saisons renommées"
+            label_singular: saison
+            widget: list
+            required: false
+            summary: "{{fields.cle}} → {{fields.nom}}"
+            hint: "Facultatif. Sinon le site affiche « Saison 2027-2028 », etc."
+            fields:
+              - { name: cle, label: "Saison", widget: string, hint: "Format : 2026-2027", pattern: ["^\\d{4}-\\d{4}$", "Format : 2026-2027"] }
+              - { name: nom, label: "Nom affiché", widget: string, hint: "Ex : Demi-saison 2026" }

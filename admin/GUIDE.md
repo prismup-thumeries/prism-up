@@ -4,12 +4,16 @@ Adresse : **https://prism-up.fr/admin** (fonctionne sur téléphone et ordinateu
 
 Ce que tu peux y modifier sans toucher au code :
 
-| Section | Exemples |
+| Rubrique | Ce qu'on y trouve |
 |---|---|
-| 📣 Bandeau d'alerte | « Cours de ce soir annulé », « Salle changée samedi » |
-| 🎭 Événements | Ajouter un stage, une affiche, les photos après l'événement |
-| 📅 Planning des cours | Passer un cours en « Complet », changer un horaire, la FAQ |
-| 💜 Équipe et profs | Membres du bureau, posts Instagram des profs |
+| **Accueil** | Bandeau d'alerte, surprise (cadeau mystère), phrase d'accueil, articles de presse, partenaires |
+| **Événements, stages et sorties** | Un événement par fiche : ajouter, dupliquer, chercher, filtrer |
+| **Cours** | Planning, « Complet », tarifs, vacances, questions fréquentes |
+| **L'association** | Membres du bureau, posts Instagram des profs |
+| **Saisons** | Thèmes de Noël et d'Halloween (dates, neige, lutin, bandeau), noms des saisons passées |
+
+> L'admin s'affiche en anglais ? Menu du compte (en haut à droite) → **Settings**
+> → **Language** → **Français**.
 
 Après **Enregistrer**, le site se met à jour en **1 à 2 minutes**.
 
@@ -68,12 +72,12 @@ Sur la page Cours, chaque fiche a un bouton **« Ajouter ce cours à mon agenda 
 (et la page Événements propose l'agenda des événements). Les parents s'abonnent
 une fois ; ensuite leur agenda se met à jour **tout seul**.
 
-Ce qui le met à jour, depuis l'admin → **📅 Planning des cours** :
+Ce qui le met à jour, depuis l'admin → **Cours** → **Planning des cours** :
 
 - **Premier / dernier jour de cours** : début et fin de la saison.
 - **Jours sans cours** : ajoute les vacances scolaires, jours fériés, jour du gala…
   Ils disparaissent automatiquement de l'agenda des parents.
-- Les **événements** ajoutés dans 🎭 Événements apparaissent aussi.
+- Les **événements** ajoutés dans **Événements** apparaissent aussi.
 
 Après un enregistrement, GitHub régénère les agendas (1 à 3 minutes), puis
 chaque téléphone les relit à son rythme (souvent dans l'heure, parfois jusqu'à
@@ -81,6 +85,27 @@ une journée sur Google Agenda).
 
 > Ne renomme pas l'**identifiant** d'un cours : il sert d'adresse à l'agenda
 > des parents abonnés.
+
+## Les événements
+
+- **Nouveau** (en haut à droite) crée une fiche vide.
+- **Repartir d'un ancien événement** : ouvre-le → menu **⋯** → **Dupliquer**,
+  change la date et le titre, puis **Enregistrer**.
+- **Trier** → *Date, du plus récent au plus ancien* (l'admin s'en souvient).
+- **Filtrer** → *À venir*, *Passés*, *Stages*… (les filtres se cumulent :
+  décoche-les pour tout revoir). **Grouper** → par *Année* ou par *Type*.
+- **Afficher sur le site en ligne** (en haut de la fiche) ouvre l'événement sur
+  le site. Pour un nouvel événement, attends 1 à 2 minutes après l'enregistrement.
+- Les nouvelles affiches sont rangées dans le dossier `images/evenements`.
+- Un champ mal rempli (lien sans https://, heure « 17.30 » au lieu de « 17h30 »)
+  est signalé en rouge et bloque l'enregistrement : rien ne casse sur le site.
+
+## Thèmes de saison
+
+Dans **Saisons** → **Thèmes de saison** : dates de début et de fin (format JJ/MM,
+ex. 20/11), et des interrupteurs pour couper la neige, le lutin ou le bandeau.
+Pour voir un thème à n'importe quelle date : `prism-up.fr/?theme=noel`
+(ou `?theme=halloween`, et `?theme=aucun` pour revenir à la normale).
 
 ## Astuces
 
@@ -91,4 +116,5 @@ une journée sur Google Agenda).
 - **Photos d'événement** : évite les photos posées au milieu d'un grand cadre
   vide (exports Canva) ; recadre-les avant.
 - **Événement du même jour** : ils sont mis en avant côte à côte automatiquement.
-- **Thème Halloween / saisons** : se règle dans `js/main.js` (`THEMES_SAISON`).
+- **Partenaires** : un logo sur fond clair (PNG) ; ajoute le lien de leur site
+  pour qu'il soit cliquable. L'ordre de la liste est l'ordre d'affichage.

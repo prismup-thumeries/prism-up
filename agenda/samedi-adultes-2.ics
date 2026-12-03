@@ -44,43 +44,80 @@ TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:evenement-2026-12-04-24h-sur-la-piste-pour-le-telethon@prism-up.fr
+UID:evenement-2026-04-19-workshop-1-avec-paul@prism-up.fr
 DTSTAMP:20260101T000000Z
-DTSTART;TZID=Europe/Paris:20261204T180000
-DTEND;TZID=Europe/Paris:20261205T180000
-SUMMARY:Prism Up · 24h sur la piste pour le Téléthon
-LOCATION:Piste du stade\, Thumeries
-DESCRIPTION:Vendredi 18h → samedi 18h\, non-stop\n\nCourez ou marchez à 
- votre rythme sur la piste du stade\, ouverte jour et nuit avec l'Avant Gar
- de Thumeries.\n\nhttps://prism-up.fr/evenements.html#2026-12-04-24h-sur-la
- -piste-pour-le-telethon
-URL:https://prism-up.fr/evenements.html#2026-12-04-24h-sur-la-piste-pour-le
- -telethon
+DTSTART;VALUE=DATE:20260419
+DTEND;VALUE=DATE:20260420
+SUMMARY:Prism Up · Workshop #1 avec Paul
+LOCATION:Thumeries
+DESCRIPTION:Premier workshop avec Paul\, danseur et chorégraphe. Merci à 
+ tous les participants !\n\nhttps://prism-up.fr/evenements.html#2026-04-19-
+ workshop-1-avec-paul
+URL:https://prism-up.fr/evenements.html#2026-04-19-workshop-1-avec-paul
 END:VEVENT
 BEGIN:VEVENT
-UID:evenement-2027-05-22-gala-1@prism-up.fr
+UID:evenement-2026-05-24-sortie-agt-basket@prism-up.fr
 DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20270522
-DTEND;VALUE=DATE:20270523
-SUMMARY:Prism Up · Gala #1
-LOCATION:Salle des fêtes F. Malle\, Thumeries
-DESCRIPTION:à définir\n\nLe grand rendez-vous de l’année\, où tous no
- s groupes monteront sur scène pour vous montrer tout le travail de la sai
- son.\n\nhttps://prism-up.fr/evenements.html#2027-05-22-gala-1
-URL:https://prism-up.fr/evenements.html#2027-05-22-gala-1
+DTSTART;VALUE=DATE:20260524
+DTEND;VALUE=DATE:20260525
+SUMMARY:Prism Up · Sortie AGT Basket
+LOCATION:Salle des sports F. Begin
+DESCRIPTION:Prism Up était là pour soutenir l'équipe lors de la demi-fin
+ ale de championnat ! Une belle sortie collective dans une ambiance de feu.
+ \n\nhttps://prism-up.fr/evenements.html#2026-05-24-sortie-agt-basket
+URL:https://prism-up.fr/evenements.html#2026-05-24-sortie-agt-basket
 END:VEVENT
 BEGIN:VEVENT
-UID:evenement-2026-12-19-fete-de-noel@prism-up.fr
+UID:evenement-2026-06-13-gala-0-welcome-to-prism-up@prism-up.fr
 DTSTAMP:20260101T000000Z
-DTSTART;TZID=Europe/Paris:20261219T140000
-DTEND;TZID=Europe/Paris:20261219T220000
-SUMMARY:Prism Up · Fête de Noël
+DTSTART;TZID=Europe/Paris:20260613T183000
+DTEND;TZID=Europe/Paris:20260613T203000
+SUMMARY:Prism Up · Gala #0 — Welcome to Prism Up
 LOCATION:Salle des fêtes F. Malle\, Thumeries
-DESCRIPTION:À partir de 14h\n\n14h : Just Dance géant\n15h : Concours de 
- danse\n17h30 : Spectacle et visite du Père Noël\n20h : Repas de Noël\, 
- sur réservation\n\nUn après-midi de fête ouvert à tous\, à vivre en f
- amille.\n\nhttps://prism-up.fr/evenements.html#2026-12-19-fete-de-noel
-URL:https://prism-up.fr/evenements.html#2026-12-19-fete-de-noel
+DESCRIPTION:18h30\n\nNotre tout premier gala de danse\, exceptionnellement 
+ gratuit pour notre première année. Une soirée placée sous le signe de 
+ l'énergie\, du partage et de la passion.\n\nhttps://prism-up.fr/evenement
+ s.html#2026-06-13-gala-0-welcome-to-prism-up
+URL:https://prism-up.fr/evenements.html#2026-06-13-gala-0-welcome-to-prism-
+ up
+END:VEVENT
+BEGIN:VEVENT
+UID:evenement-2026-06-21-fete-de-la-musique@prism-up.fr
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260621
+DTEND;VALUE=DATE:20260622
+SUMMARY:Prism Up · Fête de la Musique
+LOCATION:Place du Général de Gaulle\, Thumeries
+DESCRIPTION:Prism Up était présent à la Fête de la Musique de Thumeries
+  pour un moment festif.\n\nhttps://prism-up.fr/evenements.html#2026-06-21-
+ fete-de-la-musique
+URL:https://prism-up.fr/evenements.html#2026-06-21-fete-de-la-musique
+END:VEVENT
+BEGIN:VEVENT
+UID:evenement-2026-09-05-forum-des-associations@prism-up.fr
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Paris:20260905T100000
+DTEND;TZID=Europe/Paris:20260905T120000
+SUMMARY:Prism Up · Forum des associations
+LOCATION:Thumeries
+DESCRIPTION:À partir de 10h\n\nRencontre avec l'équipe Prism Up et inscri
+ ptions en physique pour la saison 2026-2027.\n\nhttps://prism-up.fr/evenem
+ ents.html#2026-09-05-forum-des-associations
+URL:https://prism-up.fr/evenements.html#2026-09-05-forum-des-associations
+END:VEVENT
+BEGIN:VEVENT
+UID:evenement-2026-10-31-workshop-breakdance-avec-paul@prism-up.fr
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Paris:20261031T110000
+DTEND;TZID=Europe/Paris:20261031T123000
+SUMMARY:Prism Up · Workshop Breakdance avec Paul
+LOCATION:Salle annexe P. Legrain\, Thumeries
+DESCRIPTION:11h00 - 12h30\n\nStage de breakdance ouvert à tous avec le dan
+ seur professionnel Paul. Au programme : technique\, passages au sol et mus
+ icalité.\n\nhttps://prism-up.fr/evenements.html#2026-10-31-workshop-break
+ dance-avec-paul
+URL:https://prism-up.fr/evenements.html#2026-10-31-workshop-breakdance-avec
+ -paul
 END:VEVENT
 BEGIN:VEVENT
 UID:evenement-2026-10-31-workshop-hip-hop-commercial-avec-jow-tayler@prism-
@@ -98,18 +135,18 @@ URL:https://prism-up.fr/evenements.html#2026-10-31-workshop-hip-hop-commerc
  ial-avec-jow-tayler
 END:VEVENT
 BEGIN:VEVENT
-UID:evenement-2026-10-31-workshop-breakdance-avec-paul@prism-up.fr
+UID:evenement-2026-12-04-24h-sur-la-piste-pour-le-telethon@prism-up.fr
 DTSTAMP:20260101T000000Z
-DTSTART;TZID=Europe/Paris:20261031T110000
-DTEND;TZID=Europe/Paris:20261031T123000
-SUMMARY:Prism Up · Workshop Breakdance avec Paul
-LOCATION:Salle annexe P. Legrain\, Thumeries
-DESCRIPTION:11h00 - 12h30\n\nStage de breakdance ouvert à tous avec le dan
- seur professionnel Paul. Au programme : technique\, passages au sol et mus
- icalité.\n\nhttps://prism-up.fr/evenements.html#2026-10-31-workshop-break
- dance-avec-paul
-URL:https://prism-up.fr/evenements.html#2026-10-31-workshop-breakdance-avec
- -paul
+DTSTART;TZID=Europe/Paris:20261204T180000
+DTEND;TZID=Europe/Paris:20261205T180000
+SUMMARY:Prism Up · 24h sur la piste pour le Téléthon
+LOCATION:Piste du stade\, Thumeries
+DESCRIPTION:Vendredi 18h → samedi 18h\, non-stop\n\nCourez ou marchez à 
+ votre rythme sur la piste du stade\, ouverte jour et nuit avec l'Avant Gar
+ de Thumeries.\n\nhttps://prism-up.fr/evenements.html#2026-12-04-24h-sur-la
+ -piste-pour-le-telethon
+URL:https://prism-up.fr/evenements.html#2026-12-04-24h-sur-la-piste-pour-le
+ -telethon
 END:VEVENT
 BEGIN:VEVENT
 UID:evenement-2026-12-05-telethon-du-souffle-de-thumeries@prism-up.fr
@@ -126,65 +163,28 @@ URL:https://prism-up.fr/evenements.html#2026-12-05-telethon-du-souffle-de-t
  humeries
 END:VEVENT
 BEGIN:VEVENT
-UID:evenement-2026-09-05-forum-des-associations@prism-up.fr
+UID:evenement-2026-12-19-fete-de-noel@prism-up.fr
 DTSTAMP:20260101T000000Z
-DTSTART;TZID=Europe/Paris:20260905T100000
-DTEND;TZID=Europe/Paris:20260905T120000
-SUMMARY:Prism Up · Forum des associations
-LOCATION:Thumeries
-DESCRIPTION:À partir de 10h\n\nRencontre avec l'équipe Prism Up et inscri
- ptions en physique pour la saison 2026-2027.\n\nhttps://prism-up.fr/evenem
- ents.html#2026-09-05-forum-des-associations
-URL:https://prism-up.fr/evenements.html#2026-09-05-forum-des-associations
-END:VEVENT
-BEGIN:VEVENT
-UID:evenement-2026-06-21-fete-de-la-musique@prism-up.fr
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20260621
-DTEND;VALUE=DATE:20260622
-SUMMARY:Prism Up · Fête de la Musique
-LOCATION:Place du Général de Gaulle\, Thumeries
-DESCRIPTION:Prism Up était présent à la Fête de la Musique de Thumeries
-  pour un moment festif.\n\nhttps://prism-up.fr/evenements.html#2026-06-21-
- fete-de-la-musique
-URL:https://prism-up.fr/evenements.html#2026-06-21-fete-de-la-musique
-END:VEVENT
-BEGIN:VEVENT
-UID:evenement-2026-06-13-gala-0-welcome-to-prism-up@prism-up.fr
-DTSTAMP:20260101T000000Z
-DTSTART;TZID=Europe/Paris:20260613T183000
-DTEND;TZID=Europe/Paris:20260613T203000
-SUMMARY:Prism Up · Gala #0 — Welcome to Prism Up
+DTSTART;TZID=Europe/Paris:20261219T140000
+DTEND;TZID=Europe/Paris:20261219T220000
+SUMMARY:Prism Up · Fête de Noël
 LOCATION:Salle des fêtes F. Malle\, Thumeries
-DESCRIPTION:18h30\n\nNotre tout premier gala de danse\, exceptionnellement 
- gratuit pour notre première année. Une soirée placée sous le signe de 
- l'énergie\, du partage et de la passion.\n\nhttps://prism-up.fr/evenement
- s.html#2026-06-13-gala-0-welcome-to-prism-up
-URL:https://prism-up.fr/evenements.html#2026-06-13-gala-0-welcome-to-prism-
- up
+DESCRIPTION:À partir de 14h\n\n14h : Just Dance géant\n15h : Concours de 
+ danse\n17h30 : Spectacle et visite du Père Noël\n20h : Repas de Noël\, 
+ sur réservation\n\nUn après-midi de fête ouvert à tous\, à vivre en f
+ amille.\n\nhttps://prism-up.fr/evenements.html#2026-12-19-fete-de-noel
+URL:https://prism-up.fr/evenements.html#2026-12-19-fete-de-noel
 END:VEVENT
 BEGIN:VEVENT
-UID:evenement-2026-05-24-sortie-agt-basket@prism-up.fr
+UID:evenement-2027-05-22-gala-1@prism-up.fr
 DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20260524
-DTEND;VALUE=DATE:20260525
-SUMMARY:Prism Up · Sortie AGT Basket
-LOCATION:Salle des sports F. Begin
-DESCRIPTION:Prism Up était là pour soutenir l'équipe lors de la demi-fin
- ale de championnat ! Une belle sortie collective dans une ambiance de feu.
- \n\nhttps://prism-up.fr/evenements.html#2026-05-24-sortie-agt-basket
-URL:https://prism-up.fr/evenements.html#2026-05-24-sortie-agt-basket
-END:VEVENT
-BEGIN:VEVENT
-UID:evenement-2026-04-19-workshop-1-avec-paul@prism-up.fr
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20260419
-DTEND;VALUE=DATE:20260420
-SUMMARY:Prism Up · Workshop #1 avec Paul
-LOCATION:Thumeries
-DESCRIPTION:Premier workshop avec Paul\, danseur et chorégraphe. Merci à 
- tous les participants !\n\nhttps://prism-up.fr/evenements.html#2026-04-19-
- workshop-1-avec-paul
-URL:https://prism-up.fr/evenements.html#2026-04-19-workshop-1-avec-paul
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:Prism Up · Gala #1
+LOCATION:Salle des fêtes F. Malle\, Thumeries
+DESCRIPTION:à définir\n\nLe grand rendez-vous de l’année\, où tous no
+ s groupes monteront sur scène pour vous montrer tout le travail de la sai
+ son.\n\nhttps://prism-up.fr/evenements.html#2027-05-22-gala-1
+URL:https://prism-up.fr/evenements.html#2027-05-22-gala-1
 END:VEVENT
 END:VCALENDAR

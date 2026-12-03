@@ -27,7 +27,7 @@
         (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
     } catch (e) { document.documentElement.dataset.theme = "dark"; }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=202612011645">
+  <link rel="stylesheet" href="css/style.css?v=202612031229">
 </head>
 <body data-page="evenements">
 
@@ -69,7 +69,7 @@
 
 </main>
 
-<script src="js/main.js?v=202612011645"></script>
+<script src="js/main.js?v=202612031229"></script>
 <script>
 chargerDonnees().then(() => {
   let typeActif = "tous";
@@ -317,9 +317,15 @@ chargerDonnees().then(() => {
 
   function ouvrirDepuisAncre() {
     if (location.hash === "#passes") { changerVue("passes"); return; }
-    const ancre = decodeURIComponent(location.hash.slice(1));
-    const cible = EVENEMENTS.find(e => slug(e) === ancre);
+    let ancre = location.hash.slice(1);
+    try { ancre = decodeURIComponent(ancre); } catch (e) {}
+    // Lien normal (#2026-12-19-fete-de-noel), ou lien « Voir sur le site » de l'admin
+    // (date et titre bruts, ou seulement la date)
+    const propre = slug({ date: ancre.slice(0, 10), titre: ancre.slice(11) });
+    const cible = EVENEMENTS.find(e => slug(e) === ancre) || EVENEMENTS.find(e => slug(e) === propre) ||
+      EVENEMENTS.find(e => e.date === ancre.slice(0, 10));
     if (!cible) return;
+    ancre = slug(cible);
     if (!estAVenir(cible)) {
       document.getElementById("saison").value = saisonDe(cible);
       changerVue("passes");

@@ -16,7 +16,10 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 
 
 const SITE = "https://prism-up.fr";
 const cours = JSON.parse(readFileSync("data/cours.json", "utf8"));
-const evenements = JSON.parse(readFileSync("data/evenements.json", "utf8")).evenements || [];
+const donneesEv = JSON.parse(readFileSync("data/evenements.json", "utf8"));
+const evenements = (Array.isArray(donneesEv) ? donneesEv : donneesEv.evenements || [])
+  .filter(e => e && e.titre && e.date)
+  .sort((a, b) => (a.date + a.titre).localeCompare(b.date + b.titre)); // ordre stable, quel que soit l'ordre dans l'admin
 
 const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
 const STAMP = "20260101T000000Z"; // fixe : le fichier ne change que si les données changent
