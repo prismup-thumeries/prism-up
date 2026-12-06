@@ -105,24 +105,19 @@
   },
   {
     "titre": "24h sur la piste pour le Téléthon",
-    "type": "evenement",
+    "type": "sortie",
     "date": "2026-12-04",
     "date_fin": "2026-12-05",
     "heure": "Vendredi 18h → samedi 18h, non-stop",
     "lieu": "Piste du stade, Thumeries",
-    "serie": "Week-end Téléthon",
-    "accroche": "24h",
     "description": "Courez ou marchez à votre rythme sur la piste du stade, ouverte jour et nuit avec l'Avant Garde Thumeries.",
+    "annule": false,
+    "programme": [],
     "infos": [
       {
         "texte": "3 € entièrement reversés au Téléthon"
       }
     ],
-    "badge": "Téléthon",
-    "affiche": "",
-    "cadrage": "",
-    "photos": [],
-    "video": "",
     "tarifs": [
       {
         "label": "Accès à la piste (reversé au Téléthon)",
@@ -131,8 +126,18 @@
     ],
     "lien": "https://www.helloasso.com/associations/prism-up/evenements/telethon-football-ag-thumeries-by-prism-up",
     "texteLien": "Réserver ma place · 3 €",
-    "instagram": "https://www.instagram.com/p/DfpwcfKj6l8/",
-    "annule": false
+    "fin_reservation": "",
+    "affiche": "",
+    "cadrage": "",
+    "accroche": "24h",
+    "badge": "Téléthon",
+    "couleur": "",
+    "couleur2": "",
+    "effet": "",
+    "serie": "Week-end Téléthon",
+    "photos": [],
+    "video": "",
+    "instagram": "https://www.instagram.com/p/DfpwcfKj6l8/"
   },
   {
     "titre": "Workshop Hip-Hop Commercial avec Jow Tayler",
