@@ -27,7 +27,7 @@
         (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
     } catch (e) { document.documentElement.dataset.theme = "dark"; }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=202612031229">
+  <link rel="stylesheet" href="css/style.css?v=202612061803">
 </head>
 <body data-page="evenements">
 
@@ -69,7 +69,7 @@
 
 </main>
 
-<script src="js/main.js?v=202612031229"></script>
+<script src="js/main.js?v=202612061803"></script>
 <script>
 chargerDonnees().then(() => {
   let typeActif = "tous";
@@ -121,13 +121,14 @@ chargerDonnees().then(() => {
 
     document.getElementById("grille-passes").innerHTML = liste.length
       ? liste.map(ev => {
-          const couverture = { ...ev, affiche: (ev.photos && ev.photos[0]) || ev.affiche, cadrage: ev.photos?.length ? "center" : ev.cadrage };
+          // L'affiche reste la couverture ; sans affiche, la première photo
+          const couverture = ev.affiche ? ev : { ...ev, affiche: ev.photos?.[0] || "", cadrage: ev.photos?.length ? "center" : ev.cadrage };
           const nb = (ev.photos || []).length;
           return `
             <button class="ev-card" data-slug="${slug(ev)}">
               <div style="position:relative">
                 ${visuel(couverture, { classe: "" })}
-                ${nb ? `<span class="count">${nb} photos</span>` : ""}
+                ${nb ? `<span class="count">${nb} photo${nb > 1 ? "s" : ""}</span>` : ""}
               </div>
               <div class="body">
                 <p class="eyebrow">${formaterDate(ev.date, { day: "numeric", month: "short" })} · ${typeDe(ev).label}</p>
@@ -158,7 +159,7 @@ chargerDonnees().then(() => {
     if (!ev) return;
     const avenir = estAVenir(ev);
     history.replaceState(null, "", "#" + s);
-    const photos = [...new Set([...(ev.photos || []), ...(ev.photos?.length && ev.affiche ? [ev.affiche] : [])])];
+    const photos = [...new Set([...(ev.photos?.length && ev.affiche ? [ev.affiche] : []), ...(ev.photos || [])])];   // l'affiche en premier
     const modePhotos = photos.length > 0;
     const reservable = avenir && !ev.annule && reservationOuverte(ev);
     const widget = reservable ? widgetHelloAsso(ev.lien) : null;
