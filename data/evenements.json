@@ -74,24 +74,33 @@
     "titre": "Téléthon du Souffle de Thumeries",
     "type": "evenement",
     "date": "2026-12-05",
+    "date_fin": "",
     "heure": "Samedi 16h – 16h30",
     "lieu": "Salle des fêtes de Thumeries",
     "description": "Prism Up danse pendant l'après-midi du Téléthon organisé par Le Souffle de Thumeries. Passez nous voir !",
-    "badge": "Téléthon",
-    "affiche": "/images/invitation.webp",
-    "cadrage": "top",
-    "photos": [],
-    "video": "",
-    "tarifs": [],
-    "lien": "https://www.facebook.com/p/Le-Souffle-de-Thumeries-100020494788317/",
-    "texteLien": "Page Facebook de l'organisateur",
     "annule": false,
-    "serie": "Week-end Téléthon",
+    "programme": [],
     "infos": [
       {
         "texte": "Une urne est sur place pour vos dons"
       }
     ],
+    "tarifs": [],
+    "lien": "https://www.facebook.com/p/Le-Souffle-de-Thumeries-100020494788317/",
+    "texteLien": "Page Facebook de l'organisateur",
+    "fin_reservation": "",
+    "affiche": "/images/invitation.webp",
+    "cadrage": "top",
+    "accroche": "",
+    "badge": "Téléthon",
+    "couleur": "",
+    "couleur2": "",
+    "effet": "",
+    "serie": "Week-end Téléthon",
+    "photos": [
+      "/images/evenements/IMG_6998.webp"
+    ],
+    "video": "",
     "instagram": "https://www.instagram.com/p/DfpwcfKj6l8/"
   },
   {
