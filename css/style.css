@@ -850,9 +850,13 @@ main, .site-footer { position: relative; z-index: 1; }
 .noel-bandeau .noel-compte.urgent { background: #f2c46d; color: #4a0830; animation: pulse-urgent 1.6s ease-in-out infinite; }
 @keyframes pulse-urgent { 50% { transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .noel-bandeau .noel-compte.urgent { animation: none; } }
-.noel-resa { flex-wrap: wrap; }
-.noel-resa .noel-texte { color: inherit; text-decoration: none; }
-.noel-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none; padding: 11px 18px; border-radius: 999px; background: linear-gradient(100deg, #f7d58e, #f2c46d); color: #4a0830; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(242, 196, 109, 0.3); }
+.noel-resa { flex-wrap: wrap; gap: 14px 18px; padding: 16px 18px; }
+.noel-resa .noel-texte { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: inherit; text-decoration: none; }
+.noel-resa .noel-compte { font-size: 0.78rem; }
+.noel-resa .noel-titre { font-size: 1.2rem; line-height: 1.2; }
+.noel-resa .muted { font-size: 0.9rem; }
+.noel-resa .muted::first-letter { text-transform: uppercase; }
+.noel-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none; padding: 13px 26px; border-radius: 999px; background: linear-gradient(100deg, #f7d58e, #f2c46d); color: #4a0830; font-weight: 700; font-size: 1rem; text-decoration: none; box-shadow: 0 6px 18px rgba(242, 196, 109, 0.3); }
 .noel-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%); transform: translateX(-100%); animation: reflet-fete 3.5s ease-in-out infinite; }
 @media (max-width: 560px) { .noel-btn { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .noel-btn::after { display: none; } }
