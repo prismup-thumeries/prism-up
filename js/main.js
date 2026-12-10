@@ -64,9 +64,9 @@ function afficherAlerte() {
   if (!a || !a.actif || !a.texte) return;
   if (a.jusqu_au && dateLocale(a.jusqu_au.slice(0, 10)) < aujourdhui()) return;
   const barre = document.createElement(a.lien ? "a" : "div");
-  barre.className = "alert-bar" + (a.niveau === "urgent" ? " urgent" : "");
+  barre.className = "alert-bar" + (a.niveau === "urgent" ? " urgent" : a.niveau === "fete" ? " fete" : "");
   if (a.lien) barre.href = a.lien;
-  barre.innerHTML = `<span class="wrap"><span class="alert-ico">${ico(a.niveau === "urgent" ? "alerte" : "info")}</span><span>${a.texte}</span>${a.lien ? '<span class="chev">→</span>' : ""}</span>`;
+  barre.innerHTML = `<span class="wrap"><span class="alert-ico">${ico(a.niveau === "urgent" ? "alerte" : a.niveau === "fete" ? "cadeau" : "info")}</span><span>${a.texte}</span>${a.lien ? '<span class="chev">→</span>' : ""}</span>`;
   barre.querySelector("span:nth-child(2)").textContent = a.texte;
   document.querySelector(".site-header")?.after(barre);
 }
@@ -420,6 +420,17 @@ function styleCouleur(ev) {
 const classeCouleur = ev => couleurValide(ev.couleur) ? " ev-couleur" : "";
 // Réservation encore ouverte ? (champ « fin_reservation »)
 const reservationOuverte = ev => !ev.fin_reservation || dateLocale(ev.fin_reservation.slice(0, 10)) >= aujourdhui();
+// Jours restants avant la fin des réservations (0 = dernier jour), null si pas de date
+function joursAvantFinReservation(ev) {
+  if (!ev.fin_reservation || !reservationOuverte(ev)) return null;
+  return Math.round((dateLocale(ev.fin_reservation.slice(0, 10)) - aujourdhui()) / 86400000);
+}
+// « Dernier jour pour réserver » / « Réservation : plus que 3 jours » (seulement les 3 derniers jours)
+function texteFinReservation(ev) {
+  const j = joursAvantFinReservation(ev);
+  if (j === null || j > 2) return "";
+  return j === 0 ? "Dernier jour pour réserver" : `Réservation : plus que ${j + 1} jours`;
+}
 
 // Image d'un événement : affiche entière (fond flou) ou emoji si aucune image
 function visuel(ev, { classe = "ratio-45", entier = false } = {}) {

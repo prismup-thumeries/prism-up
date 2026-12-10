@@ -82,9 +82,22 @@ function noel(R, finTheme) {
       const ev = evenementsAVenir().find(e => /no[eë]l/i.test(e.titre));
       if (!ev) return;
       const gratuit = (ev.tarifs || []).some(t => /gratuit/i.test(t.prix)) ? " · Entrée gratuite" : "";
-      zone.innerHTML = `
+      const infos = `<span class="muted">${periode(ev, false)}${ev.heure ? " · " + ev.heure.toLowerCase() : ""}${gratuit}</span>`;
+      const urgence = texteFinReservation(ev);
+      // Les derniers jours de réservation : un bouton pour réserver directement
+      const repas = (ev.programme || []).find(m => /repas/i.test(m.texte));
+      const prix = (ev.infos || []).map(i => i.texte.match(/(\d+ € adulte, \d+ € enfant)/)).find(Boolean);
+      zone.innerHTML = urgence && ev.lien ? `
+        <div class="season-banner noel-bandeau noel-resa">
+          <a class="noel-texte" href="evenements.html#${slug(ev)}">
+            <span class="noel-compte urgent">${urgence}</span>
+            <strong class="noel-titre">Ton repas de Noël</strong>
+            <span class="muted">${formaterDate(ev.date, { weekday: "long", day: "numeric", month: "long" })}${repas ? " à " + repas.heure : ""}${prix ? " · " + prix[1] : ""}</span>
+          </a>
+          <a class="noel-btn" href="${ev.lien}" target="_blank" rel="noopener">${ico("cadeau", 18)}<span>Réserver</span></a>
+        </div>` : `
         <a class="season-banner noel-bandeau" href="evenements.html#${slug(ev)}">
-          <span class="noel-texte"><strong>${ev.titre}<span class="noel-compte">${texteCompteRebours(ev.date, ev.date_fin)}</span></strong><span class="muted">${periode(ev, false)}${ev.heure ? " · " + ev.heure.toLowerCase() : ""}${gratuit}</span></span>
+          <span class="noel-texte"><strong>${ev.titre}<span class="noel-compte">${texteCompteRebours(ev.date, ev.date_fin)}</span></strong>${infos}</span>
           <span class="chev">→</span>
         </a>`;
     }).catch(() => {});

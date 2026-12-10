@@ -515,6 +515,13 @@ a.chip-info span { text-decoration: underline; text-decoration-color: var(--line
 .alert-bar .alert-ico { display: flex; }
 .ico-inline { display: inline-flex; vertical-align: -2px; }
 .alert-bar .chev { margin-left: auto; color: var(--faint); }
+/* Bandeau « fête » : prune et or, avec un reflet qui passe doucement */
+.alert-bar.fete { background: linear-gradient(100deg, #5c0a3a, #840f52 50%, #5c0a3a); color: #fff; border-bottom: 1px solid rgba(242, 196, 109, 0.45); overflow: hidden; }
+.alert-bar.fete .alert-ico, .alert-bar.fete .chev { color: #f2c46d; }
+.alert-bar.fete::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 236, 190, 0.28) 50%, transparent 70%); transform: translateX(-100%); animation: reflet-fete 4.5s ease-in-out infinite; pointer-events: none; }
+@keyframes reflet-fete { 60%, 100% { transform: translateX(100%); } }
+.chip-info.fete { background: linear-gradient(100deg, #f7d58e, #f2c46d); color: #4a0830; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .alert-bar.fete::after { animation: none; display: none; } }
 .alert-bar.urgent { background: var(--full-soft); color: var(--full); }
 
 /* ─── SOUVENIRS : bandes de photos qui défilent en continu ───
@@ -840,6 +847,19 @@ main, .site-footer { position: relative; z-index: 1; }
 .noel-bandeau .noel-texte { flex: 1; min-width: 0; }
 .noel-bandeau strong { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .noel-bandeau .noel-compte { padding: 2px 9px; border-radius: 999px; background: rgba(242, 196, 109, 0.18); color: #f2c46d; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+.noel-bandeau .noel-compte.urgent { background: #f2c46d; color: #4a0830; animation: pulse-urgent 1.6s ease-in-out infinite; }
+@keyframes pulse-urgent { 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .noel-bandeau .noel-compte.urgent { animation: none; } }
+.noel-resa { flex-wrap: wrap; gap: 14px 18px; padding: 16px 18px; }
+.noel-resa .noel-texte { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: inherit; text-decoration: none; }
+.noel-resa .noel-compte { font-size: 0.78rem; }
+.noel-resa .noel-titre { font-size: 1.2rem; line-height: 1.2; }
+.noel-resa .muted { font-size: 0.9rem; }
+.noel-resa .muted::first-letter { text-transform: uppercase; }
+.noel-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none; padding: 13px 26px; border-radius: 999px; background: linear-gradient(100deg, #f7d58e, #f2c46d); color: #4a0830; font-weight: 700; font-size: 1rem; text-decoration: none; box-shadow: 0 6px 18px rgba(242, 196, 109, 0.3); }
+.noel-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%); transform: translateX(-100%); animation: reflet-fete 3.5s ease-in-out infinite; }
+@media (max-width: 560px) { .noel-btn { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .noel-btn::after { display: none; } }
 .noel-bandeau .chev { margin-left: auto; color: #f2c46d; }
 
 .season-banner { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--radius); background: linear-gradient(90deg, rgba(255, 154, 60, 0.16), rgba(198, 187, 255, 0.10)); border: 1px solid rgba(255, 154, 60, 0.3); text-decoration: none; font-size: 0.9rem; margin-bottom: 12px; }
