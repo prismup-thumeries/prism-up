@@ -850,6 +850,12 @@ main, .site-footer { position: relative; z-index: 1; }
 .noel-bandeau .noel-compte.urgent { background: #f2c46d; color: #4a0830; animation: pulse-urgent 1.6s ease-in-out infinite; }
 @keyframes pulse-urgent { 50% { transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .noel-bandeau .noel-compte.urgent { animation: none; } }
+.noel-resa { flex-wrap: wrap; }
+.noel-resa .noel-texte { color: inherit; text-decoration: none; }
+.noel-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none; padding: 11px 18px; border-radius: 999px; background: linear-gradient(100deg, #f7d58e, #f2c46d); color: #4a0830; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(242, 196, 109, 0.3); }
+.noel-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%); transform: translateX(-100%); animation: reflet-fete 3.5s ease-in-out infinite; }
+@media (max-width: 560px) { .noel-btn { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .noel-btn::after { display: none; } }
 .noel-bandeau .chev { margin-left: auto; color: #f2c46d; }
 
 .season-banner { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--radius); background: linear-gradient(90deg, rgba(255, 154, 60, 0.16), rgba(198, 187, 255, 0.10)); border: 1px solid rgba(255, 154, 60, 0.3); text-decoration: none; font-size: 0.9rem; margin-bottom: 12px; }
