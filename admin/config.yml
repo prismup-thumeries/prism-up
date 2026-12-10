@@ -71,6 +71,7 @@ collections:
             options:
               - { label: "Info (lavande)", value: info }
               - { label: "Urgent (rouge)", value: urgent }
+              - { label: "Fête (prune et or, pour Noël ou un événement)", value: fete }
           - name: jusqu_au
             label: "Afficher jusqu'au (inclus)"
             widget: datetime

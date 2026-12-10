@@ -64,9 +64,9 @@ function afficherAlerte() {
   if (!a || !a.actif || !a.texte) return;
   if (a.jusqu_au && dateLocale(a.jusqu_au.slice(0, 10)) < aujourdhui()) return;
   const barre = document.createElement(a.lien ? "a" : "div");
-  barre.className = "alert-bar" + (a.niveau === "urgent" ? " urgent" : "");
+  barre.className = "alert-bar" + (a.niveau === "urgent" ? " urgent" : a.niveau === "fete" ? " fete" : "");
   if (a.lien) barre.href = a.lien;
-  barre.innerHTML = `<span class="wrap"><span class="alert-ico">${ico(a.niveau === "urgent" ? "alerte" : "info")}</span><span>${a.texte}</span>${a.lien ? '<span class="chev">→</span>' : ""}</span>`;
+  barre.innerHTML = `<span class="wrap"><span class="alert-ico">${ico(a.niveau === "urgent" ? "alerte" : a.niveau === "fete" ? "cadeau" : "info")}</span><span>${a.texte}</span>${a.lien ? '<span class="chev">→</span>' : ""}</span>`;
   barre.querySelector("span:nth-child(2)").textContent = a.texte;
   document.querySelector(".site-header")?.after(barre);
 }

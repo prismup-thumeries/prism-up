@@ -515,6 +515,13 @@ a.chip-info span { text-decoration: underline; text-decoration-color: var(--line
 .alert-bar .alert-ico { display: flex; }
 .ico-inline { display: inline-flex; vertical-align: -2px; }
 .alert-bar .chev { margin-left: auto; color: var(--faint); }
+/* Bandeau « fête » : prune et or, avec un reflet qui passe doucement */
+.alert-bar.fete { background: linear-gradient(100deg, #5c0a3a, #840f52 50%, #5c0a3a); color: #fff; border-bottom: 1px solid rgba(242, 196, 109, 0.45); overflow: hidden; }
+.alert-bar.fete .alert-ico, .alert-bar.fete .chev { color: #f2c46d; }
+.alert-bar.fete::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 236, 190, 0.28) 50%, transparent 70%); transform: translateX(-100%); animation: reflet-fete 4.5s ease-in-out infinite; pointer-events: none; }
+@keyframes reflet-fete { 60%, 100% { transform: translateX(100%); } }
+.chip-info.fete { background: linear-gradient(100deg, #f7d58e, #f2c46d); color: #4a0830; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .alert-bar.fete::after { animation: none; display: none; } }
 .alert-bar.urgent { background: var(--full-soft); color: var(--full); }
 
 /* ─── SOUVENIRS : bandes de photos qui défilent en continu ───
