@@ -1,7 +1,7 @@
 {
-  "actif": false,
-  "texte": "",
-  "niveau": "info",
-  "jusqu_au": "2026-10-05",
-  "lien": ""
+  "actif": true,
+  "texte": "Dernier jour pour réserver le repas de Noël · 25 € adulte, 15 € enfant",
+  "niveau": "urgent",
+  "jusqu_au": "2026-12-10",
+  "lien": "evenements.html#2026-12-19-fete-de-noel"
 }

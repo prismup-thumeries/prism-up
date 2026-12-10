@@ -84,7 +84,7 @@ function noel(R, finTheme) {
       const gratuit = (ev.tarifs || []).some(t => /gratuit/i.test(t.prix)) ? " · Entrée gratuite" : "";
       zone.innerHTML = `
         <a class="season-banner noel-bandeau" href="evenements.html#${slug(ev)}">
-          <span class="noel-texte"><strong>${ev.titre}<span class="noel-compte">${texteCompteRebours(ev.date, ev.date_fin)}</span></strong><span class="muted">${periode(ev, false)}${ev.heure ? " · " + ev.heure.toLowerCase() : ""}${gratuit}</span></span>
+          <span class="noel-texte"><strong>${ev.titre}<span class="noel-compte${texteFinReservation(ev) ? " urgent" : ""}">${texteFinReservation(ev) ? texteFinReservation(ev) + " le repas" : texteCompteRebours(ev.date, ev.date_fin)}</span></strong><span class="muted">${periode(ev, false)}${ev.heure ? " · " + ev.heure.toLowerCase() : ""}${gratuit}</span></span>
           <span class="chev">→</span>
         </a>`;
     }).catch(() => {});
