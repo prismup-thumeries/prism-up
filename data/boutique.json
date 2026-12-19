@@ -1,0 +1,106 @@
+{
+  "ouvert_public": false,
+  "message": "Pour l'instant, les t-shirts sont vendus uniquement à nos adhérents. La vente sera ouverte au public dans les prochaines semaines.",
+  "lien_commande": "https://www.helloasso.com/associations/prism-up/boutiques/t-shirt-prism-up",
+  "produits": [
+    {
+      "cle": "adulte",
+      "nom": "Adulte",
+      "prix": 25,
+      "couleur": "Violet foncé",
+      "teinte": "#2e2640",
+      "coupe": "Coupe boxy (ample)",
+      "conseil": "Prends ta taille habituelle : la coupe est déjà ample.",
+      "photos": [
+        "/images/boutique/adulte-porte-face.webp",
+        "/images/boutique/adulte-porte-dos.webp",
+        "/images/boutique/adulte-face.webp",
+        "/images/boutique/adulte-dos.webp",
+        "/images/boutique/adulte-porte-bras.webp",
+        "/images/boutique/adulte-porte-dos-2.webp"
+      ],
+      "tailles": [
+        {
+          "taille": "S",
+          "largeur": "57",
+          "longueur": "72"
+        },
+        {
+          "taille": "M",
+          "largeur": "60",
+          "longueur": "74"
+        },
+        {
+          "taille": "L",
+          "largeur": "63",
+          "longueur": "76"
+        },
+        {
+          "taille": "XL",
+          "largeur": "66",
+          "longueur": "78"
+        },
+        {
+          "taille": "XXL",
+          "largeur": "69",
+          "longueur": "80"
+        },
+        {
+          "taille": "3XL",
+          "largeur": "73,5",
+          "longueur": "81"
+        },
+        {
+          "taille": "4XL",
+          "largeur": "78",
+          "longueur": "82"
+        },
+        {
+          "taille": "5XL",
+          "largeur": "82,5",
+          "longueur": "83"
+        }
+      ]
+    },
+    {
+      "cle": "enfant",
+      "nom": "Enfant",
+      "prix": 25,
+      "couleur": "Violet vif",
+      "teinte": "#5b2bb5",
+      "coupe": "Coupe classique",
+      "conseil": "Les tailles enfant sont indiquées en âge.",
+      "photos": [
+        "/images/boutique/enfant-dos.webp",
+        "/images/boutique/enfant-face.webp"
+      ],
+      "tailles": [
+        {
+          "taille": "3/4 ans",
+          "largeur": "32",
+          "longueur": "44"
+        },
+        {
+          "taille": "5/6 ans",
+          "largeur": "35",
+          "longueur": "49"
+        },
+        {
+          "taille": "7/8 ans",
+          "largeur": "38",
+          "longueur": "52"
+        },
+        {
+          "taille": "9/11 ans",
+          "largeur": "41",
+          "longueur": "58"
+        },
+        {
+          "taille": "12/14 ans",
+          "largeur": "43",
+          "longueur": "61"
+        }
+      ]
+    }
+  ]
+}

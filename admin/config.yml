@@ -349,6 +349,53 @@ collections:
               - { name: question, label: Question, widget: string }
               - { name: reponse, label: Réponse, widget: text }
 
+  # ─────────────── BOUTIQUE ───────────────
+  - name: boutique
+    label: "Boutique"
+    description: "Le t-shirt : message, lien HelloAsso, prix, photos et tailles."
+    icon: storefront
+    files:
+      - name: tshirt
+        label: "T-shirt"
+        file: data/boutique.json
+        preview_path: boutique.html
+        media_folder: /images/boutique
+        public_folder: /images/boutique
+        fields:
+          - { name: ouvert_public, label: "Vente ouverte au public", widget: boolean, default: false, hint: "Coché : le message ci-dessous n'est plus affiché." }
+          - { name: message, label: "Message (vente réservée aux adhérents)", widget: text, required: false }
+          - { name: lien_commande, label: "Lien de la boutique HelloAsso", widget: string, required: false, hint: "Le formulaire de commande est intégré à la page. Vide : bouton « Bientôt disponible ».", pattern: ["^https://", "Un lien qui commence par https://"] }
+          - name: produits
+            label: "Modèles"
+            label_singular: modèle
+            widget: list
+            collapsed: true
+            summary: "{{fields.nom}} · {{fields.prix}} €"
+            fields:
+              - { name: cle, label: "Identifiant", widget: string, hint: "Un mot sans espace, ex : adulte" }
+              - { name: nom, label: "Nom", widget: string, hint: "Ex : Adulte" }
+              - { name: prix, label: "Prix (€)", widget: number, value_type: float }
+              - { name: couleur, label: "Couleur", widget: string, hint: "Ex : Violet foncé" }
+              - { name: teinte, label: "Pastille de couleur", widget: color }
+              - { name: coupe, label: "Coupe", widget: string, hint: "Ex : Coupe boxy (ample)" }
+              - { name: conseil, label: "Conseil de taille", widget: string, required: false }
+              - name: photos
+                label: "Photos"
+                label_singular: photo
+                widget: list
+                hint: "La première est la photo principale. Glisser pour changer l'ordre."
+                field: { name: photo, label: Photo, widget: image }
+              - name: tailles
+                label: "Tailles"
+                label_singular: taille
+                widget: list
+                collapsed: true
+                summary: "{{fields.taille}} · {{fields.largeur}} × {{fields.longueur}} cm"
+                fields:
+                  - { name: taille, label: "Taille", widget: string }
+                  - { name: largeur, label: "Largeur A (cm)", widget: string }
+                  - { name: longueur, label: "Longueur B (cm)", widget: string }
+
   # ─────────────── ASSOCIATION ───────────────
   - name: association
     label: "L'association"

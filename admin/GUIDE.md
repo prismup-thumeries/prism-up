@@ -100,6 +100,13 @@ une journée sur Google Agenda).
 - Un champ mal rempli (lien sans https://, heure « 17.30 » au lieu de « 17h30 »)
   est signalé en rouge et bloque l'enregistrement : rien ne casse sur le site.
 
+## Boutique (t-shirt)
+
+Rubrique **Boutique → T-shirt** :
+- **Vente ouverte au public** : coche-la le jour où tout le monde peut acheter. Le message « réservé aux adhérents » disparaît.
+- **Lien HelloAsso** : le formulaire de commande HelloAsso s'affiche directement en bas de la page.
+- **Modèles** (Adulte, Enfant) : prix, couleur, photos (la 1re est la principale) et tableau des tailles.
+
 ## Thèmes de saison
 
 Dans **Saisons** → **Thèmes de saison** : dates de début et de fin (format JJ/MM,
