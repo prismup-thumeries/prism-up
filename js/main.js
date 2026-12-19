@@ -316,6 +316,7 @@ function construireMiseEnPage() {
           ${PAGES.map(p => `<li><a href="${p.href}"${actif(p.id)}>${p.label}</a></li>`).join("")}
         </ul>
       </nav>
+      <a class="header-boutique" href="boutique.html"${actif("boutique")} aria-label="Boutique">${svg(ICONES.tshirt, 17)}<span>Boutique</span></a>
       <div class="header-actions">
         <button class="theme-toggle" id="theme-toggle" type="button"></button>
         <a class="btn btn-primary btn-sm header-cta" href="rejoindre.html" data-lien-adhesion target="_blank" rel="noopener">S'inscrire</a>

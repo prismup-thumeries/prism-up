@@ -881,7 +881,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .galerie-vue img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; scroll-snap-align: center; }
 .galerie-badge { position: absolute; top: 14px; left: 14px; z-index: 2; padding: 6px 12px; border-radius: 999px; background: #241d3a; color: #fff; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; }
 .galerie-minis { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
-.galerie-minis button { flex: none; width: 64px; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: #fff; border: 2px solid transparent; opacity: .6; transition: opacity .2s, border-color .2s; }
+.galerie-minis button { flex: 1 1 0; min-width: 0; max-width: 96px; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: #fff; border: 2px solid transparent; opacity: .6; transition: opacity .2s, border-color .2s; }
 .galerie-minis button img { width: 100%; height: 100%; object-fit: contain; }
 .galerie-minis button[aria-current="true"] { border-color: var(--accent); opacity: 1; }
 .galerie-points { display: none; justify-content: center; gap: 6px; margin-top: 10px; }
@@ -922,9 +922,9 @@ main, .site-footer { position: relative; z-index: 1; }
 @media (max-width: 860px) {
   .produit { grid-template-columns: 1fr; gap: 22px; padding-top: 12px; }
   .galerie { position: static; margin: 0 -20px; }
-  .galerie-vue { border-radius: 0; aspect-ratio: 1 / 1; }
-  .galerie-minis { display: none; }
-  .galerie-points { display: flex; }
+  .galerie-vue { border-radius: 0; aspect-ratio: 4 / 5; }
+  .galerie-minis { padding: 0 20px; gap: 6px; }
+  .galerie-minis button { max-width: none; border-radius: 8px; }
   .atouts { grid-template-columns: 1fr; }
 }
 a.card.boutique-carte { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; padding: 0; overflow: hidden; text-decoration: none; }
@@ -932,3 +932,12 @@ a.card.boutique-carte { display: grid; grid-template-columns: 150px 1fr; gap: 18
 .boutique-carte > div { padding: 16px 18px 16px 0; }
 .boutique-carte .lien-carte { display: inline-block; margin-top: 8px; color: var(--accent); font-weight: 600; font-size: 0.9rem; }
 @media (max-width: 480px) { .boutique-carte { grid-template-columns: 112px 1fr; gap: 14px; } }
+
+/* Accès boutique dans l'en-tête (mobile) */
+.header-boutique { display: none; }
+@media (max-width: 760px) {
+  .header-boutique { display: inline-flex; align-items: center; gap: 6px; position: absolute; left: 16px; top: 50%; transform: translateY(-50%); height: 34px; padding: 0 12px 0 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+  .header-boutique svg { width: 17px; height: 17px; }
+  .header-boutique[aria-current="page"] { background: var(--surface-2, rgba(0,0,0,.06)); color: var(--accent); }
+}
+@media (max-width: 380px) { .header-boutique span { display: none; } .header-boutique { padding: 0 9px; } }
