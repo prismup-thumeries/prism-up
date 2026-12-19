@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#19152a">
+  <title>Boutique — Prism Up</title>
+  <meta name="description" content="Le t-shirt officiel Prism Up, adulte et enfant, fabriqué dans le Nord. 25 €.">
+  <link rel="icon" type="image/png" href="images/logosite.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/icones/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Prism Up">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Prism Up">
+  <meta property="og:title" content="Boutique — Prism Up">
+  <meta property="og:description" content="Le t-shirt officiel Prism Up, adulte et enfant, fabriqué dans le Nord. 25 €.">
+  <meta property="og:image" content="https://prism-up.fr/images/boutique/adulte-porte-dos.webp">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Thème clair/sombre appliqué avant l'affichage (évite un flash de couleur)
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    } catch (e) { document.documentElement.dataset.theme = "dark"; }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=202612191400">
+</head>
+<body data-page="boutique">
+
+<main class="wrap">
+
+  <header class="page-head">
+    <p class="eyebrow">Boutique officielle</p>
+    <h1 style="margin-top:6px">Le t-shirt Prism Up</h1>
+    <p>Notre tout premier t-shirt officiel, en édition limitée.</p>
+  </header>
+
+  <div class="notice shop-notice" id="shop-message" hidden></div>
+
+  <div class="segmented choix-produit" role="tablist" id="choix-produit"></div>
+
+  <section class="produit" id="produit">
+    <div class="galerie">
+      <div class="galerie-vue" id="vue" aria-label="Photos du t-shirt"><span class="galerie-badge">Édition limitée</span></div>
+      <div class="galerie-minis" id="minis"></div>
+      <div class="galerie-points" id="points"></div>
+    </div>
+
+    <div class="fiche">
+      <div class="fiche-titre">
+        <h2 id="p-nom">T-shirt Prism Up</h2>
+        <p class="prix" id="p-prix"></p>
+      </div>
+      <div class="chips" id="p-infos"></div>
+      <div class="bloc-tailles">
+        <div class="entete"><strong>Tailles disponibles</strong><button class="lien-guide" type="button" id="ouvrir-guide"></button></div>
+        <div class="tailles" id="tailles"></div>
+        <p class="mesure" id="mesure"></p>
+      </div>
+      <a class="btn btn-primary btn-block btn-commander" id="commander" href="#commande">Commander</a>
+      <p class="petit">Paiement sécurisé avec HelloAsso. Tu choisis ta taille au moment de commander.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="atouts">
+      <div><span class="ico" data-ico="numero"></span><p><strong>Un numéro unique</strong><span>Grand logo « PRISM UP » dans le dos, avec un numéro déjà imprimé, attribué au hasard.</span></p></div>
+      <div><span class="ico" data-ico="usine"></span><p><strong>Fabriqué dans le Nord</strong><span>Par la Centrale Française de la Broderie, en 100 % coton.</span></p></div>
+      <div><span class="ico" data-ico="etoile"></span><p><strong>Le tout premier</strong><span>Le premier t-shirt officiel de l'asso, en stock limité.</span></p></div>
+    </div>
+  </section>
+
+  <section class="section" id="commande">
+    <h2 class="section-title">Commander <a id="lien-helloasso" href="#" target="_blank" rel="noopener">Ouvrir sur HelloAsso ↗</a></h2>
+    <div class="commande-cadre">
+      <iframe id="haWidget" title="Commande du t-shirt sur HelloAsso" loading="lazy" allow="payment 'self' https://paymenthub.helloassopay.com https://helloasso.com" allowtransparency="true"></iframe>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/main.js?v=202612191400"></script>
+<script>
+// Données : data/boutique.json (modifiable dans l'admin, rubrique Boutique)
+const echap = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const SCHEMA = `<svg width="170" height="130" viewBox="0 0 170 130" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+  <path d="M60 8 22 24l12 26 14-6v78h74V44l14 6 12-26-38-16c-2 10-12 16-25 16S62 18 60 8z"/>
+  <g stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><path d="M50 56h70M50 52v8M120 52v8M134 22v100M130 22h8M130 122h8"/></g>
+  <text x="85" y="72" fill="var(--accent)" stroke="none" font-size="13" font-weight="700" text-anchor="middle">A</text>
+  <text x="146" y="76" fill="var(--accent)" stroke="none" font-size="13" font-weight="700">B</text></svg>`;
+
+fetch("data/boutique.json", { cache: "no-cache" }).then(r => r.json()).then(B => {
+  const produits = (B.produits || []).filter(p => p.cle && (p.photos || []).length);
+  const $ = id => document.getElementById(id);
+  let produit = null, taille = null;
+
+  if (B.message && !B.ouvert_public) {
+    $("shop-message").hidden = false;
+    $("shop-message").innerHTML = ico("info", 20) + `<span>${echap(B.message)}</span>`;
+  }
+
+  // Formulaire HelloAsso intégré (sa hauteur suit son contenu)
+  const lien = B.lien_commande || "";
+  if (lien) {
+    $("haWidget").src = lien.replace(/\/$/, "") + "/widget";
+    $("lien-helloasso").href = lien;
+    window.addEventListener("message", e => {
+      const f = $("haWidget");
+      if (e.source !== f.contentWindow || !e.data || !e.data.height) return;
+      f.style.height = e.data.height + "px";
+    });
+  } else {
+    $("commande").hidden = true;
+    $("commander").removeAttribute("href");
+    $("commander").classList.add("btn-ghost");
+    $("commander").classList.remove("btn-primary");
+    $("commander").textContent = "Bientôt disponible";
+  }
+
+  $("choix-produit").innerHTML = produits.map(p =>
+    `<button role="tab" data-cle="${p.cle}"><span class="pastille-couleur" style="background:${p.teinte || "#888"}"></span>${echap(p.nom)}</button>`).join("");
+  $("choix-produit").addEventListener("click", e => { const b = e.target.closest("[data-cle]"); if (b) choisir(b.dataset.cle, true); });
+  $("ouvrir-guide").innerHTML = ico("regle", 16) + "Guide des tailles";
+  $("ouvrir-guide").addEventListener("click", ouvrirGuide);
+
+  // Galerie : glisser sur téléphone, miniatures sur ordinateur
+  const vue = $("vue");
+  let rafale = 0;
+  vue.addEventListener("scroll", () => { cancelAnimationFrame(rafale); rafale = requestAnimationFrame(() => marquer(Math.round(vue.scrollLeft / vue.clientWidth))); }, { passive: true });
+  $("minis").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) vue.scrollTo({ left: b.dataset.i * vue.clientWidth, behavior: "smooth" }); });
+  function marquer(i) {
+    [...$("minis").children].forEach((b, j) => b.setAttribute("aria-current", j === i));
+    [...$("points").children].forEach((d, j) => d.classList.toggle("on", j === i));
+  }
+
+  $("tailles").addEventListener("click", e => {
+    const b = e.target.closest("[data-t]"); if (!b) return;
+    taille = taille === b.dataset.t ? null : b.dataset.t;
+    majTaille();
+  });
+  function majTaille() {
+    [...$("tailles").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.t === taille));
+    const t = produit.tailles.find(x => x.taille === taille);
+    $("mesure").innerHTML = t
+      ? `Taille <b>${echap(t.taille)}</b> : <b>${t.largeur} cm</b> de large, <b>${t.longueur} cm</b> de long.`
+      : echap(produit.conseil || "");
+  }
+
+  function choisir(cle, depuisClic) {
+    produit = produits.find(p => p.cle === cle) || produits[0];
+    taille = null;
+    [...$("choix-produit").children].forEach(b => b.setAttribute("aria-selected", b.dataset.cle === produit.cle));
+    $("p-nom").textContent = "T-shirt " + produit.nom;
+    $("p-prix").textContent = produit.prix + " €";
+    $("commander").textContent = lien ? `Commander · ${produit.prix} €` : "Bientôt disponible";
+    $("p-infos").innerHTML = [
+      `<span class="chip-info"><span class="pastille-couleur" style="background:${produit.teinte}"></span>${echap(produit.couleur)}</span>`,
+      `<span class="chip-info">100 % coton</span>`,
+      `<span class="chip-info">${echap(produit.coupe)}</span>`].join("");
+    const alt = i => `T-shirt Prism Up ${produit.nom.toLowerCase()}, photo ${i + 1}`;
+    vue.querySelectorAll("img").forEach(i => i.remove());
+    vue.insertAdjacentHTML("beforeend", produit.photos.map((src, i) => `<img src="${src}" alt="${alt(i)}"${i ? ' loading="lazy"' : ""}>`).join(""));
+    vue.scrollLeft = 0;
+    $("minis").innerHTML = produit.photos.map((src, i) => `<button data-i="${i}" aria-label="Photo ${i + 1}"><img src="${src}" alt=""></button>`).join("");
+    $("points").innerHTML = produit.photos.map(() => "<i></i>").join("");
+    marquer(0);
+    $("tailles").innerHTML = produit.tailles.map(t => `<button type="button" data-t="${echap(t.taille)}">${echap(t.taille).replace(" ans", "")}</button>`).join("");
+    majTaille();
+    if (depuisClic) history.replaceState(null, "", "#" + produit.cle);
+  }
+
+  function ouvrirGuide() {
+    ouvrirFenetre(`<div class="sheet-body">
+      <h2>Guide des tailles · ${echap(produit.nom)}</h2>
+      <p class="muted">${echap(produit.coupe)}. Mesures du t-shirt posé à plat, en centimètres.</p>
+      <div class="guide-schema">${SCHEMA}</div>
+      <table class="guide-table">
+        <thead><tr><th>Taille</th><th>A · Largeur</th><th>B · Longueur</th></tr></thead>
+        <tbody>${produit.tailles.map(t => `<tr${t.taille === taille ? ' class="choisie"' : ""}><td>${echap(t.taille)}</td><td>${t.largeur}</td><td>${t.longueur}</td></tr>`).join("")}</tbody>
+      </table>
+      ${produit.conseil ? `<p class="muted" style="margin-top:14px">${echap(produit.conseil)}</p>` : ""}
+    </div>`);
+  }
+
+  choisir(location.hash.slice(1));
+  addEventListener("hashchange", () => { if (produits.some(p => p.cle === location.hash.slice(1))) choisir(location.hash.slice(1)); });
+});
+</script>
+</body>
+</html>

@@ -120,6 +120,8 @@ const PAGES = [
     icon: '<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/>' },
   { id: "association", href: "association.html", label: "L'association", court: "Asso",
     icon: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/>' },
+  { id: "boutique", href: "boutique.html", label: "Boutique", court: "Boutique", horsBarre: true,
+    icon: '<path d="M8.5 3 3 6l2 4.5 2-.8V21h10V9.7l2 .8L21 6l-5.5-3a3.5 3.5 0 0 1-7 0z"/>' },
   { id: "rejoindre", href: "rejoindre.html", label: "Nous rejoindre", court: "Rejoindre",
     icon: '<path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.7 0 5.9 3.9 4.6 7.3C19.5 16.4 12 21 12 21z"/>' }
 ];
@@ -288,6 +290,11 @@ const ICONES = {
   entreprise: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4.5h6V7M3 12.5h18"/>',
   alerte: '<path d="M12 3.5l9 16.5H3z"/><path d="M12 10v4.5M12 17.2v.1"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.1"/>',
+  tshirt: '<path d="M8.5 3 3 6l2 4.5 2-.8V21h10V9.7l2 .8L21 6l-5.5-3a3.5 3.5 0 0 1-7 0z"/>',
+  regle: '<rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3M10 8v2M13.5 8v3M17 8v2"/>',
+  numero: '<path d="M9 3.5 7 20.5M17 3.5l-2 17M4 9h16.5M3.5 15H20"/>',
+  usine: '<path d="M3 21V10l5 3V10l5 3V6h3l1 15zM3 21h18"/>',
+  etoile: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/>',
   partager: '<path d="M12 3.5v11M8 7l4-3.5L16 7"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'
 };
 const ico = (nom, taille = 18) => svg(ICONES[nom] || "", taille);
@@ -323,7 +330,7 @@ function construireMiseEnPage() {
   const tabbar = document.createElement("nav");
   tabbar.className = "tabbar";
   tabbar.setAttribute("aria-label", "Navigation");
-  tabbar.innerHTML = PAGES.map(p => `<a href="${p.href}"${actif(p.id)}>${svg(p.icon)}<span>${p.court}</span></a>`).join("");
+  tabbar.innerHTML = PAGES.filter(p => !p.horsBarre).map(p => `<a href="${p.href}"${actif(p.id)}>${svg(p.icon)}<span>${p.court}</span></a>`).join("");
   document.body.append(tabbar);
 
   const footer = document.createElement("footer");
