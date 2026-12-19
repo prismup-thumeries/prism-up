@@ -93,10 +93,21 @@ function afficherSurprise(zone) {
       .map(([v, u], i) => i === 0 && v === 0 ? "" : `<span><b>${i === 0 ? v : deux(v)}</b><small>${u}</small></span>`).join("");
   }
 
+  // Une fois révélée : toucher le cadeau ou la carte mène au lien de la surprise
+  function allerAuLien() {
+    if (!s.apres_lien) { if (!reduit) confettis(); return; }
+    if (/^https?:/.test(s.apres_lien)) window.open(s.apres_lien, "_blank", "noopener");
+    else location.href = s.apres_lien;
+  }
+  carte.addEventListener("click", e => {
+    if (!carte.classList.contains("revelee") || e.target.closest("a, button")) return;
+    allerAuLien();
+  });
+
   // Toucher le cadeau avant l'heure : il tremble, « Pas encore ! »
   let cache;
   bouton.addEventListener("click", () => {
-    if (carte.classList.contains("revelee")) { if (!reduit) confettis(); return; }
+    if (carte.classList.contains("revelee")) { allerAuLien(); return; }
     bouton.classList.remove("secoue"); void bouton.offsetWidth; bouton.classList.add("secoue");
     const reste = revelation - Date.now();
     const jours = Math.floor(reste / 864e5);

@@ -564,6 +564,7 @@ a.chip-info span { text-decoration: underline; text-decoration-color: var(--line
 .surprise.revelee .surprise-cadeau { animation: none; }
 .surprise.revelee .kdo-couvercle { transform: translate(14px, -26px) rotate(18deg); }
 .surprise.revelee .kdo-halo { opacity: 1; }
+.surprise.revelee { cursor: pointer; }
 @keyframes attente { 0%, 86%, 100% { transform: rotate(0); } 89% { transform: rotate(-4deg); } 92% { transform: rotate(4deg); } 95% { transform: rotate(-2deg); } }
 @keyframes secoue { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-9deg); } 40% { transform: rotate(8deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(4deg); } }
 @keyframes souleve { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-8px) rotate(-4deg); } }
