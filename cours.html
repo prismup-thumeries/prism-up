@@ -34,9 +34,14 @@
 <main class="wrap">
 
   <header class="page-head">
-    <h1>Planning des cours</h1>
-    <p>Saison <span id="saison"></span> · Touchez un cours pour voir la salle et l'essai gratuit.</p>
+    <h1>Nos cours</h1>
+    <p>Saison <span id="saison"></span> · Nos groupes et leurs horaires.</p>
   </header>
+
+  <section class="groupes" id="groupes" aria-label="Nos groupes"></section>
+
+  <details class="planning-replie" id="planning-replie">
+    <summary><span>Voir le planning jour par jour</span><span class="chev" aria-hidden="true">›</span></summary>
 
   <div class="planning-tools">
     <div class="chips" id="filtres" role="group" aria-label="Filtrer par public">
@@ -51,6 +56,7 @@
   </div>
 
   <div class="week by-day" id="planning"></div>
+  </details>
 
   <button class="list-row agenda-row" id="agenda-complet" type="button">
     <span class="ico" data-ico="calendrier"></span>
@@ -207,6 +213,36 @@ chargerDonnees().then(() => {
       onClose: () => history.replaceState(null, "", location.pathname)
     });
   }
+
+  // Nos groupes : une carte par groupe, avec sa photo et ses créneaux
+  const indexCours = Object.fromEntries(COURS.map((c, i) => [c.id, i]));
+  const zoneGroupes = document.getElementById("groupes");
+  zoneGroupes.innerHTML = GROUPES.map(g => {
+    const cs = (g.cours || []).map(id => indexCours[id]).filter(i => i !== undefined);
+    if (!cs.length) return "";
+    const premier = COURS[cs[0]];
+    const sousTitre = cs.length === 1 ? (premier.detail || "") : "";
+    const visuel = g.photo
+      ? `<div class="groupe-photo"><img src="${g.photo}" alt="Le groupe ${g.nom} de Prism Up" loading="lazy"></div>`
+      : `<div class="groupe-photo groupe-sans-photo" aria-hidden="true">${ico("etoile", 34)}<span>${g.nom}</span></div>`;
+    return `
+      <article class="groupe">
+        ${visuel}
+        <div class="groupe-corps">
+          <h3>${g.nom}</h3>
+          ${sousTitre ? `<p class="groupe-sous">${sousTitre}</p>` : ""}
+          <div class="groupe-creneaux">
+            ${cs.map(i => { const c = COURS[i]; return `
+              <button class="creneau" data-i="${i}" type="button">
+                <span class="creneau-quand"><b>${cap(c.jour)}</b> ${c.debut} – ${c.fin}</span>
+                <span class="creneau-quoi">${cs.length > 1 ? (c.titre !== g.nom ? c.titre + " · " : "") + (c.detail || "") : (SALLES[c.salle]?.nom || "")}</span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>`; }).join("")}
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+  zoneGroupes.querySelectorAll(".creneau").forEach(b => b.addEventListener("click", () => ouvrirCours(+b.dataset.i, b)));
 
   document.getElementById("agenda-complet").addEventListener("click", () =>
     ouvrirAgenda("tout", "Agenda complet Prism Up", "Tous les cours de la semaine et tous les événements. Pratique pour les familles avec plusieurs danseurs !"));

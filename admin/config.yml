@@ -280,6 +280,25 @@ collections:
             fields:
               - { name: principal, label: "Cours principal (€)", widget: number, value_type: int }
               - { name: option, label: "Option approfondissement (€)", widget: number, value_type: int }
+          - name: groupes
+            label: "Nos groupes (photos)"
+            label_singular: groupe
+            widget: list
+            collapsed: true
+            summary: "{{fields.nom}}"
+            hint: "Les cartes avec photo en haut de la page Cours, dans cet ordre."
+            fields:
+              - { name: nom, label: "Nom du groupe", widget: string, hint: "Ex : CP - CE1" }
+              - { name: photo, label: "Photo du groupe", widget: image, required: false, media_folder: /images/groupes, hint: "Paysage 1600 × 1200 (4:3). Sans photo, une carte violette s'affiche." }
+              - name: cours
+                label: "Cours du groupe"
+                widget: relation
+                collection: cours
+                file: planning
+                value_field: "cours.*.id"
+                search_fields: ["cours.*.titre"]
+                display_fields: ["cours.*.titre", "cours.*.jour", "cours.*.debut"]
+                multiple: true
           - name: cours
             label: Cours
             label_singular: cours
