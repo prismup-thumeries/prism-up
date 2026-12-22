@@ -38,7 +38,11 @@
     <p>Saison <span id="saison"></span> · Nos groupes et leurs horaires.</p>
   </header>
 
-  <section class="groupes" id="groupes" aria-label="Nos groupes"></section>
+  <section class="groupes" aria-label="Nos groupes">
+    <div class="groupes-piste" id="groupes-piste"></div>
+    <button class="groupes-fleche prec" id="groupes-prec" type="button" aria-label="Groupes précédents">‹</button>
+    <button class="groupes-fleche suiv" id="groupes-suiv" type="button" aria-label="Groupes suivants">›</button>
+  </section>
 
   <details class="planning-replie" id="planning-replie">
     <summary><span>Voir le planning jour par jour</span><span class="chev" aria-hidden="true">›</span></summary>
@@ -181,14 +185,14 @@ chargerDonnees().then(() => {
     appliquerFiltres();
   }));
 
-  function ouvrirCours(i, origine = null) {
+  function ouvrirCours(i, origine = null, media = "") {
     const c = COURS[i];
     const salle = SALLES[c.salle] || {};
     if (c.id) history.replaceState(null, "", "#" + c.id);
     const agenda = () => ouvrirAgenda(c.id, `${c.titre} · ${cap(c.jour)} ${c.debut}`,
       "Ton cours chaque semaine (sauf vacances) et les événements Prism Up, directement dans ton agenda.");
     ouvrirDetail({
-      origine,
+      origine, media,
       surtitre: c.public === "option" ? "Option approfondissement" : "Cours",
       titre: c.titre,
       pastilles: [
@@ -214,35 +218,63 @@ chargerDonnees().then(() => {
     });
   }
 
-  // Nos groupes : une carte par groupe, avec sa photo et ses créneaux
+  // Nos groupes : carrousel de cartes photo, une fiche s'ouvre au toucher
   const indexCours = Object.fromEntries(COURS.map((c, i) => [c.id, i]));
-  const zoneGroupes = document.getElementById("groupes");
-  zoneGroupes.innerHTML = GROUPES.map(g => {
-    const cs = (g.cours || []).map(id => indexCours[id]).filter(i => i !== undefined);
-    if (!cs.length) return "";
-    const premier = COURS[cs[0]];
-    const sousTitre = cs.length === 1 ? (premier.detail || "") : "";
-    const visuel = g.photo
-      ? `<div class="groupe-photo"><img src="${g.photo}" alt="Le groupe ${g.nom} de Prism Up" loading="lazy"></div>`
-      : `<div class="groupe-photo groupe-sans-photo" aria-hidden="true">${ico("etoile", 34)}<span>${g.nom}</span></div>`;
-    return `
-      <article class="groupe">
-        ${visuel}
-        <div class="groupe-corps">
-          <h3>${g.nom}</h3>
-          ${sousTitre ? `<p class="groupe-sous">${sousTitre}</p>` : ""}
-          <div class="groupe-creneaux">
-            ${cs.map(i => { const c = COURS[i]; return `
-              <button class="creneau" data-i="${i}" type="button">
-                <span class="creneau-quand"><b>${cap(c.jour)}</b> ${c.debut} – ${c.fin}</span>
-                <span class="creneau-quoi">${cs.length > 1 ? (c.titre !== g.nom ? c.titre + " · " : "") + (c.detail || "") : (SALLES[c.salle]?.nom || "")}</span>
-                <span class="chev" aria-hidden="true">›</span>
-              </button>`; }).join("")}
-          </div>
-        </div>
-      </article>`;
-  }).join("");
-  zoneGroupes.querySelectorAll(".creneau").forEach(b => b.addEventListener("click", () => ouvrirCours(+b.dataset.i, b)));
+  const groupes = GROUPES.map(g => ({ ...g, cs: (g.cours || []).map(id => indexCours[id]).filter(i => i !== undefined) })).filter(g => g.cs.length);
+  const court = c => `${cap(c.jour)} ${c.debut.replace(/h00$/, "h")}`;
+  const photoGroupe = g => g.photo
+    ? `<img src="${g.photo}" alt="Le groupe ${g.nom} de Prism Up" loading="lazy">`
+    : `<span class="gc-vide" aria-hidden="true">${ico("etoile", 40)}</span>`;
+  const piste = document.getElementById("groupes-piste");
+  piste.innerHTML = groupes.map((g, k) => `
+    <button class="gc${g.photo ? "" : " gc-sans-photo"}" type="button" data-g="${k}">
+      ${photoGroupe(g)}
+      <span class="gc-texte">
+        <span class="gc-nom">${g.nom}</span>
+        <span class="gc-quand">${g.cs.length > 1 ? g.cs.length + " créneaux" : court(COURS[g.cs[0]])}</span>
+      </span>
+    </button>`).join("");
+
+  function ouvrirGroupe(k, origine) {
+    const g = groupes[k];
+    const media = g.photo ? `<div class="frame groupe-media"><img src="${g.photo}" alt="Le groupe ${g.nom} de Prism Up"></div>` : "";
+    if (g.cs.length === 1) return ouvrirCours(g.cs[0], origine, media);
+    ouvrirDetail({
+      origine, media,
+      surtitre: "Groupe",
+      titre: g.nom,
+      resume: "Choisis un créneau pour voir la salle et l'essai gratuit.",
+      programme: `<div class="groupe-creneaux">${g.cs.map(i => { const c = COURS[i]; return `
+        <button class="creneau" data-i="${i}" type="button">
+          <span class="creneau-quand"><b>${cap(c.jour)}</b> ${c.debut} – ${c.fin}</span>
+          <span class="creneau-quoi">${c.titre !== g.nom ? c.titre + " · " : ""}${c.detail || ""}</span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>`; }).join("")}</div>`,
+      apresOuverture: panneau => panneau.querySelectorAll(".creneau").forEach(b =>
+        b.addEventListener("click", () => ouvrirCours(+b.dataset.i, null, media)))
+    });
+  }
+  piste.querySelectorAll(".gc").forEach(b => b.addEventListener("click", () => ouvrirGroupe(+b.dataset.g, b)));
+
+  // Effet : la carte au centre est mise en avant pendant le défilement
+  const cartes = [...piste.children];
+  let rafG;
+  const effetCentre = () => {
+    const r = piste.getBoundingClientRect(), centre = r.left + r.width / 2;
+    cartes.forEach(c => {
+      const b = c.getBoundingClientRect();
+      const d = Math.min(1, Math.abs(b.left + b.width / 2 - centre) / b.width);
+      c.style.setProperty("--d", d.toFixed(3));
+    });
+    document.getElementById("groupes-prec").hidden = piste.scrollLeft < 10;
+    document.getElementById("groupes-suiv").hidden = piste.scrollLeft + piste.clientWidth > piste.scrollWidth - 10;
+  };
+  piste.addEventListener("scroll", () => { cancelAnimationFrame(rafG); rafG = requestAnimationFrame(effetCentre); }, { passive: true });
+  addEventListener("resize", effetCentre);
+  effetCentre();
+  const pas = dir => piste.scrollBy({ left: dir * (cartes[0].getBoundingClientRect().width + 14), behavior: "smooth" });
+  document.getElementById("groupes-prec").addEventListener("click", () => pas(-1));
+  document.getElementById("groupes-suiv").addEventListener("click", () => pas(1));
 
   document.getElementById("agenda-complet").addEventListener("click", () =>
     ouvrirAgenda("tout", "Agenda complet Prism Up", "Tous les cours de la semaine et tous les événements. Pratique pour les familles avec plusieurs danseurs !"));
