@@ -15,7 +15,7 @@
 
 // ─── Données ───
 let EVENEMENTS = [], NOMS_SAISONS = {}, MEMBRES = [], PROFS = [];
-let COURS = [], SALLES = {}, FAQ_COURS = [], TARIFS_COURS = { principal: 0, option: 0 };
+let COURS = [], GROUPES = [], SALLES = {}, FAQ_COURS = [], TARIFS_COURS = { principal: 0, option: 0 };
 let SAISON_COURS = "", LIEN_ADHESION = "rejoindre.html", ALERTE = null, SURPRISE = null, SITE = {};
 let promesseDonnees = null;
 
@@ -37,6 +37,7 @@ function chargerDonnees() {
     NOMS_SAISONS = Object.fromEntries([...(ev.saisons || []), ...(saisons.saisons || [])].filter(s => s.cle).map(s => [s.cle, s.nom]));
     SITE = site || {};
     COURS = co.cours || [];
+    GROUPES = co.groupes || [];
     SALLES = Object.fromEntries((co.salles || []).map(s => [s.id, s]));
     FAQ_COURS = (co.faq || []).map(f => ({ q: f.question, r: f.reponse }));
     TARIFS_COURS = co.tarifs || TARIFS_COURS;

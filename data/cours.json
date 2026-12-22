@@ -7,6 +7,67 @@
     "principal": 65,
     "option": 30
   },
+  "groupes": [
+    {
+      "nom": "Maternelle",
+      "photo": "/images/groupes/maternelle.webp",
+      "cours": [
+        "samedi-maternelle"
+      ]
+    },
+    {
+      "nom": "CP - CE1",
+      "photo": "/images/groupes/cp-ce1.webp",
+      "cours": [
+        "mardi-cp-ce1"
+      ]
+    },
+    {
+      "nom": "CE2 - CM1",
+      "photo": "/images/groupes/ce2-cm1.webp",
+      "cours": [
+        "lundi-ce2-cm1"
+      ]
+    },
+    {
+      "nom": "CM1 - CM2",
+      "photo": "/images/groupes/cm1-cm2.webp",
+      "cours": [
+        "jeudi-cm1-cm2"
+      ]
+    },
+    {
+      "nom": "Collégiens",
+      "photo": "/images/groupes/collegiens.webp",
+      "cours": [
+        "samedi-collegiens"
+      ]
+    },
+    {
+      "nom": "Lycéens",
+      "photo": "/images/groupes/lyceens.webp",
+      "cours": [
+        "lundi-lyceens"
+      ]
+    },
+    {
+      "nom": "Adultes",
+      "photo": "/images/groupes/adultes.webp",
+      "cours": [
+        "jeudi-adultes-1",
+        "samedi-adultes-2",
+        "mardi-adultes-3"
+      ]
+    },
+    {
+      "nom": "Approfondissement",
+      "photo": "",
+      "cours": [
+        "lundi-approfondissement-8",
+        "mardi-approfondissement-14"
+      ]
+    }
+  ],
   "cours": [
     {
       "id": "lundi-ce2-cm1",
