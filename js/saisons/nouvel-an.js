@@ -208,35 +208,52 @@ function pellicule(zone, reduit) {
         <p class="pel-surtitre">Rembobinons 2026</p>
         <h2>Notre toute première année</h2>
       </div>
-      <div class="pel-piste"><div class="pel-bande">${bande}${reduit ? "" : bande}</div></div>
+      <div class="pel-piste"><div class="pel-glisse"><div class="pel-bande">${bande}${reduit ? "" : bande}</div></div></div>
     </section>`;
   const section = zone.querySelector(".pellicule");
   requestAnimationFrame(() => section.classList.add("visible"));
   const piste = section.querySelector(".pel-piste");
 
-  // Défilement continu ; on peut la faire glisser, elle repart toute seule
+  // Défilement continu : une animation CSS (fluide, gérée par la carte graphique).
+  // On peut la faire glisser du doigt ; elle repart de là où on l'a lâchée.
   if (!reduit) {
-    let pos = 0, pause = 0, avant = 0;
-    const VITESSE = matchMedia("(max-width: 760px)").matches ? 26 : 34;   // px par seconde
-    const moitie = () => piste.querySelector(".pel-bande").scrollWidth / 2;
-    const reprendre = (delai = 2500) => { pause = performance.now() + delai; };
-    ["pointerdown", "touchstart", "wheel"].forEach(ev => piste.addEventListener(ev, () => reprendre(4000), { passive: true }));
-    piste.addEventListener("scroll", () => { if (performance.now() < pause) pos = piste.scrollLeft; }, { passive: true });
-    piste.addEventListener("mouseenter", () => { pause = Infinity; });
-    piste.addEventListener("mouseleave", () => { pos = piste.scrollLeft; reprendre(600); });
-    let visible = true;
-    new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(piste);
-    const image = t => {
-      const dt = Math.min(0.05, (t - (avant || t)) / 1000); avant = t;
-      if (visible && t > pause && !document.hidden) {
-        pos += VITESSE * dt;
-        const m = moitie();
-        if (pos >= m) pos -= m;
-        piste.scrollLeft = Math.round(pos);
-      } else if (t > pause && pos > moitie()) pos -= moitie();
-      requestAnimationFrame(image);
+    const bandeEl = piste.querySelector(".pel-bande");
+    const glisse = piste.querySelector(".pel-glisse");
+    const VITESSE = matchMedia("(max-width: 760px)").matches ? 28 : 36;   // px par seconde
+    let moitie = 0, duree = 0, decalage = 0;
+    const regler = (depart = 0) => {         // depart : position voulue, entre -moitie et 0
+      moitie = bandeEl.scrollWidth / 2;
+      duree = moitie / VITESSE;
+      bandeEl.style.animation = "none"; void bandeEl.offsetWidth;
+      bandeEl.style.animation = `pel-defile ${duree.toFixed(2)}s linear ${(-(-depart / moitie) * duree).toFixed(2)}s infinite`;
+      decalage = 0; glisse.style.transform = "";
     };
-    requestAnimationFrame(image);
+    const positionAnim = () => new DOMMatrixReadOnly(getComputedStyle(bandeEl).transform).m41;
+    const ramener = t => { t = t % moitie; return t > 0 ? t - moitie : t; };
+    regler();
+    let attente; addEventListener("resize", () => { clearTimeout(attente); attente = setTimeout(() => regler(ramener(positionAnim() + decalage)), 200); });
+
+    let tenu = false, x0 = 0, base = 0, bouge = 0, anim0 = 0;
+    piste.addEventListener("pointerdown", e => {
+      tenu = true; bouge = 0; x0 = e.clientX;
+      piste.classList.add("tenu");
+      anim0 = positionAnim(); base = decalage;
+    });
+    addEventListener("pointermove", e => {
+      if (!tenu) return;
+      const dx = e.clientX - x0; bouge = Math.max(bouge, Math.abs(dx));
+      decalage = ramener(anim0 + base + dx) - anim0;
+      glisse.style.transform = `translate3d(${decalage}px,0,0)`;
+    }, { passive: true });
+    const lacher = () => {
+      if (!tenu) return;
+      tenu = false; piste.classList.remove("tenu");
+      if (bouge > 3) regler(ramener(anim0 + decalage));
+    };
+    addEventListener("pointerup", lacher); addEventListener("pointercancel", lacher);
+    // Un glisser n'ouvre pas la photo
+    piste.addEventListener("click", e => { if (bouge > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+    piste.addEventListener("dragstart", e => e.preventDefault());
   }
 
   // Les cases vivantes ne tournent que quand on les voit
