@@ -1,8 +1,18 @@
 {
+  "nouvel_an": {
+    "actif": true,
+    "du": "27/12",
+    "au": "15/01",
+    "bandeau": true,
+    "boule": true,
+    "texte_avant": "Merci pour cette belle année à danser ensemble !",
+    "texte_voeux": "Toute l'équipe Prism Up vous souhaite une belle année en rythme. Reprise des cours le lundi 4 janvier.",
+    "lien": "cours.html"
+  },
   "noel": {
     "actif": true,
     "du": "20/11",
-    "au": "02/01",
+    "au": "26/12",
     "bandeau": true,
     "neige": true,
     "lutin": true,

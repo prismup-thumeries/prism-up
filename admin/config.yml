@@ -460,6 +460,19 @@ collections:
         file: data/themes.json
         preview_path: "index.html"
         fields:
+          - name: nouvel_an
+            label: "Nouvel An"
+            widget: object
+            hint: "Boule à facettes, reflets de lumière, et l'année qui change sur l'accueil. Aperçu à tout moment : prism-up.fr/?theme=nouvel_an"
+            fields:
+              - { name: actif, label: "Activer le thème du Nouvel An", widget: boolean, default: true }
+              - { name: du, label: "Du (JJ/MM)", widget: string, default: "27/12", pattern: ["^(0?[1-9]|[12]\\d|3[01])/(0?[1-9]|1[0-2])$", "Format JJ/MM, ex : 27/12"] }
+              - { name: au, label: "Au (JJ/MM, inclus)", widget: string, default: "15/01", pattern: ["^(0?[1-9]|[12]\\d|3[01])/(0?[1-9]|1[0-2])$", "Format JJ/MM, ex : 15/01"] }
+              - { name: bandeau, label: "Compteur de l'année sur l'accueil", widget: boolean, default: true }
+              - { name: texte_avant, label: "Texte avant minuit", widget: string, required: false, hint: "Sous le compte à rebours." }
+              - { name: texte_voeux, label: "Texte des vœux (après minuit)", widget: string, required: false, hint: "Sous « Bonne année ! »" }
+              - { name: lien, label: "Lien du bandeau", widget: string, required: false, default: cours.html }
+              - { name: boule, label: "Boule à facettes et reflets", widget: boolean, default: true }
           - name: noel
             label: "Noël"
             widget: object
