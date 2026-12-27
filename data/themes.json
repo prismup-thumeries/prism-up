@@ -7,7 +7,8 @@
     "boule": true,
     "texte_avant": "Merci pour cette belle année à danser ensemble !",
     "texte_voeux": "Toute l'équipe Prism Up vous souhaite une belle année en rythme. Reprise des cours le lundi 4 janvier.",
-    "lien": "cours.html"
+    "lien": "cours.html",
+    "pellicule": true
   },
   "noel": {
     "actif": true,

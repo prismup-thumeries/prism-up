@@ -102,6 +102,14 @@ function nouvelAn(R) {
     }
   }
 
+  // ─── 4. La pellicule de l'année (accueil), chargée une fois la page affichée ───
+  const zonePellicule = document.getElementById("pellicule-annee");
+  if (zonePellicule && R.pellicule !== false) {
+    const lancer = () => pellicule(zonePellicule, reduit);
+    if (document.readyState === "complete") setTimeout(lancer, 200);
+    else addEventListener("load", () => setTimeout(lancer, 200), { once: true });
+  }
+
   // ─── 3. Le compteur de l'année (accueil) ───
   const zone = document.getElementById("bandeau-saison");
   if (!zone || R.bandeau === false) return;
@@ -153,5 +161,140 @@ function nouvelAn(R) {
   let minuterie = null;
   if (Date.now() >= minuit) voeux(false);
   else { compte(); minuterie = setInterval(compte, 1000); }
+}
+
+// ============================================================
+// La pellicule de l'année : une bande de film qui défile toute seule,
+// avec la date imprimée sur chaque photo comme un appareil jetable,
+// quelques cases vivantes (mini-vidéos) et un feu d'artifice à la fin.
+// ============================================================
+const MOMENTS_2026 = [
+  { date: "19 04 '26", titre: "Workshop #1 avec Paul", img: "workshop.webp", lien: "evenements.html#passes" },
+  { date: "24 05 '26", titre: "Sortie AGT Basket", img: "agt.webp", lien: "evenements.html#passes" },
+  { date: "13 06 '26", titre: "Gala #0", img: "gala.webp", lien: "evenements.html#passes" },
+  { date: "31 10 '26", titre: "Workshop breakdance", img: "workshop-paul.webp", lien: "evenements.html#passes" },
+  { date: "31 10 '26", titre: "Workshop hip-hop", img: "workshop-jow.webp", lien: "evenements.html#passes" },
+  { date: "05 12 '26", titre: "Téléthon", img: "telethon.webp", lien: "evenements.html#passes" },
+  { date: "19 12 '26", titre: "Spectacle de Noël", img: "noel-danse.webp", video: "noel-danse.mp4", lien: "evenements.html#passes" },
+  { date: "19 12 '26", titre: "Fête de Noël", img: "noel-groupe.webp", lien: "evenements.html#passes" },
+  { date: "19 12 '26", titre: "Fête de Noël", img: "noel-scene.webp", lien: "evenements.html#passes" },
+  { date: "19 12 '26", titre: "Notre t-shirt", img: "tshirt-presse.webp", video: "tshirt-presse.mp4", lien: "boutique.html" },
+  { date: "19 12 '26", titre: "Notre t-shirt", img: "tshirt.webp", lien: "boutique.html" }
+];
+
+function pellicule(zone, reduit) {
+  const D = "images/retro-2026/";
+  const caseHtml = (m, i) => `
+    <a class="pel-case" href="${m.lien}" tabindex="-1">
+      ${m.video && !reduit
+        ? `<video src="${D + m.video}" poster="${D + m.img}" muted playsinline loop preload="none" aria-hidden="true"></video>`
+        : `<img src="${D + m.img}" alt="" loading="lazy" decoding="async">`}
+      <span class="pel-date">${m.date}</span>
+      <span class="pel-legende"><b>${String(i + 1).padStart(2, "0")}A</b> ${m.titre}</span>
+    </a>`;
+  const fin = `
+    <div class="pel-case pel-fin">
+      <canvas aria-hidden="true"></canvas>
+      <span class="pel-fin-texte">
+        <span class="pel-merci">Merci d'avoir vécu cette première année avec nous.</span>
+        <span class="pel-suite">L'histoire de Prism Up ne fait que commencer.</span>
+      </span>
+      <span class="pel-legende"><b>${String(MOMENTS_2026.length + 1).padStart(2, "0")}A</b> À suivre…</span>
+    </div>`;
+  const bande = MOMENTS_2026.map(caseHtml).join("") + fin;
+  zone.innerHTML = `
+    <section class="pellicule" aria-label="Notre année 2026 en photos">
+      <div class="pel-tete">
+        <p class="pel-surtitre">Rembobinons 2026</p>
+        <h2>Notre toute première année</h2>
+      </div>
+      <div class="pel-piste"><div class="pel-bande">${bande}${reduit ? "" : bande}</div></div>
+    </section>`;
+  const section = zone.querySelector(".pellicule");
+  requestAnimationFrame(() => section.classList.add("visible"));
+  const piste = section.querySelector(".pel-piste");
+
+  // Défilement continu ; on peut la faire glisser, elle repart toute seule
+  if (!reduit) {
+    let pos = 0, pause = 0, avant = 0;
+    const VITESSE = matchMedia("(max-width: 760px)").matches ? 26 : 34;   // px par seconde
+    const moitie = () => piste.querySelector(".pel-bande").scrollWidth / 2;
+    const reprendre = (delai = 2500) => { pause = performance.now() + delai; };
+    ["pointerdown", "touchstart", "wheel"].forEach(ev => piste.addEventListener(ev, () => reprendre(4000), { passive: true }));
+    piste.addEventListener("scroll", () => { if (performance.now() < pause) pos = piste.scrollLeft; }, { passive: true });
+    piste.addEventListener("mouseenter", () => { pause = Infinity; });
+    piste.addEventListener("mouseleave", () => { pos = piste.scrollLeft; reprendre(600); });
+    let visible = true;
+    new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(piste);
+    const image = t => {
+      const dt = Math.min(0.05, (t - (avant || t)) / 1000); avant = t;
+      if (visible && t > pause && !document.hidden) {
+        pos += VITESSE * dt;
+        const m = moitie();
+        if (pos >= m) pos -= m;
+        piste.scrollLeft = Math.round(pos);
+      } else if (t > pause && pos > moitie()) pos -= moitie();
+      requestAnimationFrame(image);
+    };
+    requestAnimationFrame(image);
+  }
+
+  // Les cases vivantes ne tournent que quand on les voit
+  const obs = new IntersectionObserver(entrees => entrees.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: 0.2 });
+  section.querySelectorAll("video").forEach(v => obs.observe(v));
+
+  // Le feu d'artifice de la dernière case
+  section.querySelectorAll(".pel-fin canvas").forEach(c => feuArtifice(c, reduit));
+}
+
+function feuArtifice(canvas, reduit) {
+  const g = canvas.getContext("2d");
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  let L = 0, H = 0;
+  const taille = () => { L = canvas.clientWidth; H = canvas.clientHeight; canvas.width = L * dpr; canvas.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  taille(); addEventListener("resize", taille);
+  const teintes = [[243, 220, 166], [198, 187, 255], [255, 255, 255], [231, 163, 198], [233, 207, 154]];
+  const fusees = [], etincelles = [];
+  const tirer = () => fusees.push({ x: L * (0.15 + Math.random() * 0.7), y: H + 4, vy: -(H / 34) * (0.9 + Math.random() * 0.3), cible: H * (0.1 + Math.random() * 0.22), c: teintes[Math.floor(Math.random() * teintes.length)] });
+  const eclater = f => {
+    const flash = g.createRadialGradient(f.x, f.y, 0, f.x, f.y, H * 0.22);
+    flash.addColorStop(0, `rgba(${f.c},.35)`); flash.addColorStop(1, `rgba(${f.c},0)`);
+    g.fillStyle = flash; g.fillRect(f.x - H * 0.22, f.y - H * 0.22, H * 0.44, H * 0.44);
+    const n = 40 + Math.floor(Math.random() * 20), v = H / 55 * (0.8 + Math.random() * 0.5);
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.2, s = v * (0.6 + Math.random() * 0.5);
+      etincelles.push({ x: f.x, y: f.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, vie: 1, c: Math.random() < 0.2 ? [255, 255, 255] : f.c });
+    }
+  };
+  if (reduit) {   // une seule gerbe, figée
+    tirer(); const f = fusees.pop(); f.y = H * 0.32; eclater(f);
+    etincelles.forEach(e => { g.fillStyle = `rgba(${e.c},.85)`; g.fillRect(e.x + e.vx * 12, e.y + e.vy * 12, 2, 2); });
+    return;
+  }
+  let visible = false, prochain = 0, tourne = false;
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; if (visible && !tourne) { tourne = true; requestAnimationFrame(image); } }).observe(canvas);
+  function image(t) {
+    g.globalCompositeOperation = "destination-out";
+    g.fillStyle = "rgba(0,0,0,0.16)"; g.fillRect(0, 0, L, H);           // traînées qui s'effacent
+    g.globalCompositeOperation = "lighter";
+    if (t > prochain && fusees.length < 3) { tirer(); prochain = t + 500 + Math.random() * 700; }
+    for (let i = fusees.length - 1; i >= 0; i--) {
+      const f = fusees[i]; f.y += f.vy; f.vy *= 0.985;
+      g.fillStyle = `rgba(${f.c},.9)`; g.fillRect(f.x - 1, f.y, 2, 5);
+      if (f.y <= f.cible || f.vy > -1) { eclater(f); fusees.splice(i, 1); }
+    }
+    for (let i = etincelles.length - 1; i >= 0; i--) {
+      const e = etincelles[i]; e.x += e.vx; e.y += e.vy; e.vx *= 0.96; e.vy = e.vy * 0.96 + 0.05; e.vie -= 0.012;
+      if (e.vie <= 0) { etincelles.splice(i, 1); continue; }
+      const a = (e.vie * 0.95).toFixed(2);
+      g.strokeStyle = `rgba(${e.c},${a})`; g.lineWidth = 1.6;
+      g.beginPath(); g.moveTo(e.x - e.vx * 2.2, e.y - e.vy * 2.2); g.lineTo(e.x, e.y); g.stroke();   // petite traînée
+      g.fillStyle = `rgba(${e.c},${a})`; g.beginPath(); g.arc(e.x, e.y, 1.5, 0, 6.29); g.fill();
+    }
+    if (visible || etincelles.length) requestAnimationFrame(image); else tourne = false;
+  }
 }
 })();

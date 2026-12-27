@@ -1065,3 +1065,40 @@ a.card.boutique-carte { display: grid; grid-template-columns: 150px 1fr; gap: 18
   .na-boule, .na-sphere, .na-eclat, .theme-nouvel_an .hero h1 span { animation: none; }
   .na-piste { transition: none; }
 }
+
+/* La pellicule de l'année (accueil, thème Nouvel An) */
+.pellicule { margin: 10px 0 18px; opacity: 0; transform: translateY(8px); transition: opacity .8s ease, transform .8s ease; }
+.pellicule.visible { opacity: 1; transform: none; }
+.pel-tete { margin-bottom: 10px; }
+.pel-surtitre { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--warm); }
+.pel-tete h2 { margin: 2px 0 0; font-size: 1.2rem; }
+.pel-piste { margin: 0 -20px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.pel-piste::-webkit-scrollbar { display: none; }
+.pel-bande { position: relative; display: flex; width: max-content; gap: 10px; padding: 20px 10px 30px; background: #121016; }
+/* perforations en haut et en bas */
+.pel-bande::before, .pel-bande::after { content: ""; position: absolute; left: 0; right: 0; height: 7px;
+  background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(250, 246, 255, .85) 9px 19px, transparent 19px 26px); border-radius: 2px; opacity: .9; }
+:root[data-theme="light"] .pel-bande::before, :root[data-theme="light"] .pel-bande::after { background: repeating-linear-gradient(90deg, transparent 0 9px, #f7f4ff 9px 19px, transparent 19px 26px); }
+.pel-bande::before { top: 6px; }
+.pel-bande::after { bottom: 6px; }
+.pel-case { position: relative; flex: none; display: block; width: 208px; aspect-ratio: 4 / 3; border-radius: 3px; background: #000; text-decoration: none; }
+.pel-case img, .pel-case video { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 3px; filter: saturate(.88) contrast(1.06) sepia(.12) brightness(1.02); }
+/* grain et léger vignettage de film */
+.pel-case::after { content: ""; position: absolute; inset: 0; border-radius: 3px; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .38) 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
+.pel-date { position: absolute; right: 9px; bottom: 7px; z-index: 1; font-family: "Courier New", ui-monospace, monospace; font-weight: 700; font-size: 12px; letter-spacing: .06em; color: #ff9330; text-shadow: 0 0 4px rgba(255, 120, 20, .9), 0 0 10px rgba(255, 120, 20, .45); }
+.pel-legende { position: absolute; left: 2px; right: 2px; top: calc(100% + 5px); font-family: "Courier New", ui-monospace, monospace; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: rgba(233, 207, 154, .62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pel-legende b { color: rgba(255, 147, 48, .75); margin-right: 4px; }
+.pel-case:hover img, .pel-case:hover video { filter: none; }
+/* la dernière case : un feu d'artifice */
+.pel-fin { width: 360px; aspect-ratio: auto; height: auto; background: radial-gradient(120% 90% at 50% 100%, #2c2156 0%, #15112a 55%, #08060f 100%); }
+.pel-fin canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pel-fin-texte { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: grid; gap: 2px; padding: 22px 14px 11px; text-align: center; border-radius: 0 0 3px 3px; background: linear-gradient(transparent, rgba(8, 6, 15, .82) 45%); }
+.pel-merci { color: rgba(255, 255, 255, .7); font-size: 0.72rem; }
+.pel-suite { font-family: var(--font-title); font-weight: 800; font-size: 1.02rem; line-height: 1.2; color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+.pel-fin .pel-legende { top: auto; bottom: -21px; }
+@media (max-width: 760px) {
+  .pel-case { width: 172px; }
+  .pel-fin { width: 290px; }
+  .pel-suite { font-size: 0.9rem; }
+  .pel-merci { font-size: 0.66rem; }
+}

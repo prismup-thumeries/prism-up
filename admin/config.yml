@@ -473,6 +473,7 @@ collections:
               - { name: texte_voeux, label: "Texte des vœux (après minuit)", widget: string, required: false, hint: "Sous « Bonne année ! »" }
               - { name: lien, label: "Lien du bandeau", widget: string, required: false, default: cours.html }
               - { name: boule, label: "Boule à facettes et reflets", widget: boolean, default: true }
+              - { name: pellicule, label: "Pellicule de l'année sur l'accueil", widget: boolean, default: true, hint: "Les moments de 2026 qui défilent, avec le feu d'artifice à la fin." }
           - name: noel
             label: "Noël"
             widget: object
