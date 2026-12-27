@@ -176,6 +176,13 @@ const THEMES_SAISON = [
     nom: "noel", du: "11-20", au: "01-02",
     deco: [],
     script: "js/saisons/noel.js"
+  },
+  {
+    // Boule à facettes dans le coin, ses reflets sur le fond, et l'année en compteur
+    // mécanique sur l'accueil (le dernier chiffre tourne à minuit). js/saisons/nouvel-an.js
+    nom: "nouvel_an", du: "12-27", au: "01-15",
+    deco: [],
+    script: "js/saisons/nouvel-an.js"
   }
 ];
 const VERSION_JS = new URL(document.currentScript?.src || location.href).searchParams.get("v") || "1";

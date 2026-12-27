@@ -1002,3 +1002,111 @@ a.card.boutique-carte { display: grid; grid-template-columns: 150px 1fr; gap: 18
 .planning-replie[open] > summary { margin-bottom: 16px; }
 .planning-replie[open] > summary .chev { transform: rotate(90deg); }
 @media (max-width: 760px) { .groupes { grid-template-columns: 1fr; gap: 14px; } }
+
+/* ─── NOUVEL AN (js/saisons/nouvel-an.js) : nuit violette, champagne et argent ─── */
+.theme-nouvel_an { --warm: #e9cf9a; --warm-soft: rgba(233, 207, 154, 0.14); --glow-2: rgba(233, 207, 154, 0.10); }
+:root[data-theme="light"].theme-nouvel_an { --warm: #9a7428; --warm-soft: rgba(180, 140, 60, 0.12); }
+.theme-nouvel_an .hero h1 span { background: linear-gradient(100deg, #c6bbff 0%, #f3dca6 35%, #ffffff 50%, #e9cf9a 65%, #c6bbff 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; animation: na-reflet-texte 7s ease-in-out infinite; }
+:root[data-theme="light"].theme-nouvel_an .hero h1 span { background-image: linear-gradient(100deg, #5b2bb5 0%, #b08a3a 35%, #e3c27a 50%, #b08a3a 65%, #5b2bb5 100%); }
+@keyframes na-reflet-texte { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+
+/* La boule à facettes : accrochée sous l'en-tête, dans le coin */
+.na-boule { position: absolute; top: 60px; right: 22px; z-index: 30; width: 58px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 0; animation: na-balance 7s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
+.na-fil { display: block; width: 1px; height: 26px; margin: 0 auto; background: linear-gradient(var(--line-strong), rgba(233, 207, 154, 0.7)); }
+.na-sphere { position: relative; display: block; width: 58px; height: 58px; border-radius: 50%; overflow: hidden;
+  background: var(--motif) 0 0 / 186px 58px repeat-x; animation: na-tourne 16s linear infinite;
+  box-shadow: 0 0 22px rgba(233, 207, 154, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.na-sphere::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.7) 0, rgba(255, 255, 255, 0) 26%),
+              radial-gradient(circle at 50% 50%, rgba(10, 8, 25, 0) 40%, rgba(10, 8, 25, 0.72) 78%); }
+.na-eclat { position: absolute; z-index: 1; left: 24%; top: 20%; width: 9px; height: 9px; background: radial-gradient(circle, #fff 0 1.5px, transparent 2.5px), linear-gradient(transparent 45%, #fff 45% 55%, transparent 55%), linear-gradient(90deg, transparent 45%, #fff 45% 55%, transparent 55%); animation: na-scintille 3.2s ease-in-out infinite; }
+.na-eclat.e2 { left: 62%; top: 58%; width: 7px; height: 7px; animation-delay: -1.6s; }
+@keyframes na-tourne { to { background-position: -186px 0; } }
+@keyframes na-balance { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes na-scintille { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 45% { opacity: .8; transform: scale(1) rotate(45deg); } 60% { opacity: 0; } }
+.na-boule.vite { animation: na-pendule 1.6s cubic-bezier(.3, .6, .4, 1); }
+@keyframes na-pendule { 0% { transform: rotate(0); } 15% { transform: rotate(16deg); } 35% { transform: rotate(-11deg); } 55% { transform: rotate(6deg); } 75% { transform: rotate(-3deg); } 100% { transform: rotate(0); } }
+@media (max-width: 760px) {
+  .na-boule { top: 52px; right: 16px; width: 40px; }
+  .na-fil { height: 18px; }
+  .na-sphere { width: 40px; height: 40px; background-size: 128px 40px; }
+  @keyframes na-tourne { to { background-position: -128px 0; } }
+}
+
+/* Ses reflets : quelques taches de lumière qui glissent sur le fond, derrière le contenu */
+.na-reflets { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.na-reflets span { position: absolute; left: 0; border-radius: 50%; background: rgba(var(--c), 0.9); box-shadow: 0 0 10px 3px rgba(var(--c), 0.45); opacity: 0; animation: na-glisse 22s linear infinite; }
+:root[data-theme="light"] .na-reflets span { background: rgba(176, 138, 58, 0.55); box-shadow: 0 0 8px 2px rgba(176, 138, 58, 0.25); }
+@keyframes na-glisse { 0% { transform: translateX(-5vw); opacity: 0; } 12% { opacity: .55; } 50% { opacity: .2; } 88% { opacity: .5; } 100% { transform: translateX(105vw); opacity: 0; } }
+.theme-nouvel_an main, .theme-nouvel_an .site-footer { position: relative; z-index: 1; }
+
+/* Paillettes */
+.na-paillettes { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 90; pointer-events: none; }
+
+/* Le compteur de l'année (accueil) */
+.na-bandeau { gap: 16px; padding: 14px 18px; background: linear-gradient(100deg, #1d1838, #2a2150) !important; border: 1px solid rgba(233, 207, 154, 0.32) !important; color: #fff; }
+.na-bandeau .muted { color: rgba(255, 255, 255, 0.75); }
+.na-bandeau .chev { color: #e9cf9a; }
+.na-texte { flex: 1; min-width: 0; }
+.na-texte strong { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.na-annee { display: inline-flex; flex: none; gap: 2px; font-family: var(--font-title); font-weight: 800; font-size: 1.9rem; line-height: 1; }
+.na-chiffre { display: inline-block; width: 0.72em; height: 1.25em; line-height: 1.25em; text-align: center; border-radius: 6px; background: linear-gradient(#2f2858, #191433); box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.08); color: #f3dca6; overflow: hidden; }
+.na-roue { position: relative; box-shadow: inset 0 0 0 1px rgba(233, 207, 154, 0.45); }
+.na-roue::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10, 8, 25, .55), transparent 30%, transparent 70%, rgba(10, 8, 25, .55)); pointer-events: none; }
+.na-piste { display: flex; flex-direction: column; transition: transform 1s cubic-bezier(.5, -0.35, .3, 1.45); }
+.na-bandeau.tourne .na-piste { transform: translateY(-50%); }
+.na-bandeau.sans-transition .na-piste { transition: none; }
+.na-bandeau.fremit:not(.tourne) .na-piste { animation: na-fremit .5s ease-in-out; }
+@keyframes na-fremit { 30% { transform: translateY(-9%); } 60% { transform: translateY(-3%); } }
+.na-bandeau.passee .na-chiffre { color: #fff; }
+.na-bandeau.passee .na-roue { color: #f3dca6; }
+@media (max-width: 480px) { .na-annee { font-size: 1.5rem; } .na-bandeau { gap: 12px; padding: 12px 14px; } }
+@media (prefers-reduced-motion: reduce) {
+  .na-boule, .na-sphere, .na-eclat, .theme-nouvel_an .hero h1 span { animation: none; }
+  .na-piste { transition: none; }
+}
+
+/* La pellicule de l'année (accueil, thème Nouvel An) */
+.pellicule { margin: 10px 0 18px; opacity: 0; transform: translateY(8px); transition: opacity .8s ease, transform .8s ease; }
+.pellicule.visible { opacity: 1; transform: none; }
+.pel-tete { margin-bottom: 10px; }
+.pel-surtitre { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--warm); }
+.pel-tete h2 { margin: 2px 0 0; font-size: 1.2rem; }
+.pel-piste { margin: 0 -20px; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.pel-piste::-webkit-scrollbar { display: none; }
+.pel-piste.tenu { cursor: grabbing; }
+.pel-glisse { will-change: transform; }
+.pel-bande { will-change: transform; backface-visibility: hidden; }
+.pel-piste.tenu .pel-bande { animation-play-state: paused !important; }
+@media (hover: hover) { .pel-piste:hover .pel-bande { animation-play-state: paused !important; } }
+.pel-case img, .pel-case video { -webkit-user-drag: none; pointer-events: none; }
+@keyframes pel-defile { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .pel-piste { overflow-x: auto; touch-action: auto; cursor: auto; } }
+.pel-bande { position: relative; display: flex; width: max-content; padding: 20px 0 30px; background: #121016; }
+/* perforations en haut et en bas */
+.pel-bande::before, .pel-bande::after { content: ""; position: absolute; left: 0; right: 0; height: 7px;
+  background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(250, 246, 255, .85) 9px 19px, transparent 19px 26px); border-radius: 2px; opacity: .9; }
+:root[data-theme="light"] .pel-bande::before, :root[data-theme="light"] .pel-bande::after { background: repeating-linear-gradient(90deg, transparent 0 9px, #f7f4ff 9px 19px, transparent 19px 26px); }
+.pel-bande::before { top: 6px; }
+.pel-bande::after { bottom: 6px; }
+.pel-case { position: relative; flex: none; display: block; margin-right: 10px; width: 208px; aspect-ratio: 4 / 3; border-radius: 3px; background: #000; text-decoration: none; }
+.pel-case img, .pel-case video { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 3px; filter: saturate(.88) contrast(1.06) sepia(.12) brightness(1.02); }
+/* grain et léger vignettage de film */
+.pel-case::after { content: ""; position: absolute; inset: 0; border-radius: 3px; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .38) 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
+.pel-date { position: absolute; right: 9px; bottom: 7px; z-index: 1; font-family: "Courier New", ui-monospace, monospace; font-weight: 700; font-size: 12px; letter-spacing: .06em; color: #ff9330; text-shadow: 0 0 4px rgba(255, 120, 20, .9), 0 0 10px rgba(255, 120, 20, .45); }
+.pel-legende { position: absolute; left: 2px; right: 2px; top: calc(100% + 5px); font-family: "Courier New", ui-monospace, monospace; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: rgba(233, 207, 154, .62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pel-legende b { color: rgba(255, 147, 48, .75); margin-right: 4px; }
+.pel-case:hover img, .pel-case:hover video { filter: none; }
+/* la dernière case : un feu d'artifice */
+.pel-fin { width: 360px; aspect-ratio: auto; height: auto; background: radial-gradient(120% 90% at 50% 100%, #2c2156 0%, #15112a 55%, #08060f 100%); }
+.pel-fin canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pel-fin-texte { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: grid; gap: 2px; padding: 22px 14px 11px; text-align: center; border-radius: 0 0 3px 3px; background: linear-gradient(transparent, rgba(8, 6, 15, .82) 45%); }
+.pel-merci { color: rgba(255, 255, 255, .7); font-size: 0.72rem; }
+.pel-suite { font-family: var(--font-title); font-weight: 800; font-size: 1.02rem; line-height: 1.2; color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+.pel-fin .pel-legende { top: auto; bottom: -21px; }
+@media (max-width: 760px) {
+  .pel-case { width: 172px; }
+  .pel-fin { width: 290px; }
+  .pel-suite { font-size: 0.9rem; }
+  .pel-merci { font-size: 0.66rem; }
+}
