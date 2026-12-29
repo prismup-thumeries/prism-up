@@ -1120,4 +1120,46 @@ a.card.boutique-carte { display: grid; grid-template-columns: 150px 1fr; gap: 18
   .hero-visual { width: min(400px, 70%); }
   .gc { flex-basis: 320px; }
 }
-@media (min-width: 1200px) { .spotlight.solo { max-width: 1040px; } }
+
+/* ─── GRANDS ÉCRANS : mise en page en colonnes ───
+   Sur téléphone et petit écran, chaque .duo reste une simple pile.
+   À partir de 1100 px, ses blocs se placent côte à côte au lieu de s'étirer. */
+@media (min-width: 1100px) {
+  .duo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0 clamp(28px, 3vw, 56px); align-items: start; }
+
+  .duo-accueil { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .duo-accueil .grid-3 { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+
+  .duo-planning { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 22px; align-items: stretch; }
+  .duo-planning > .planning-replie, .duo-planning > .agenda-row { margin-top: 0; }
+  .duo-planning:has(.planning-replie[open]) { grid-template-columns: minmax(0, 1fr); }
+  .duo-cours { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  .duo-cours .info-strip { grid-template-columns: minmax(0, 1fr); }
+
+  .duo-intro .facts-row { grid-template-columns: minmax(0, 1fr); margin-top: 0 !important; }
+  .duo-equipe { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; }
+  .duo-equipe .team-photo { aspect-ratio: 4 / 3; }
+  .duo-equipe .team { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .duo-fin { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+  .duo-ev { grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; }
+  .duo-ev:has(#vue-avenir[hidden]) { display: block; }
+  .duo-ev > .agenda-row { margin-top: 0; flex-direction: column; align-items: flex-start; padding: 22px; gap: 12px; }
+  .duo-ev > .agenda-row .chev { display: none; }
+
+  .list-choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .list-choix .list-row { border-top: 1px solid var(--line); padding: 18px 20px; }
+  .list-choix .list-row:nth-child(-n+2) { border-top: 0; }
+  .list-choix .list-row:nth-child(even) { border-left: 1px solid var(--line); }
+
+  .produit { grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: clamp(36px, 4vw, 72px); }
+
+  .page-head { padding: 52px 0 26px; }
+  .page-head h1 { font-size: 2.7rem; }
+}
+.fiche .atouts { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 22px; }
+.fiche .atouts > div { padding: 12px 14px; }
+@media (min-width: 1100px) {
+  .duo-planning > .planning-replie:not([open]) > summary { height: 100%; box-sizing: border-box; }
+  .commande-cadre { max-width: 1000px; margin: 0 auto; }
+}
