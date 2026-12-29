@@ -20,7 +20,10 @@
   });
 
 function nouvelAn(R) {
-  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Les animations restent actives même si l'appareil demande d'en réduire
+  // (Chrome sur Windows/Android coupe souvent ce réglage par défaut) : elles sont lentes,
+  // et la pellicule s'arrête dès qu'on la touche ou la survole.
+  const reduit = false;
   const hasard = (a, b) => a + Math.random() * (b - a);
 
   // L'année qu'on fête : en décembre, celle d'après
