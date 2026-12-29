@@ -457,7 +457,12 @@ function visuel(ev, { classe = "ratio-45", entier = false } = {}) {
       <span class="auto-acc">${ev.accroche}</span>
       <span class="auto-titre">${ev.titre}</span></div></div>`;
   }
-  if (!src) return `<div class="frame ${classe}"><div class="placeholder"><span>${typeDe(ev).label}</span></div></div>`;
+  if (!src) {
+    // Pas d'image : la date en grand, plus lisible qu'un cadre vide
+    const d = ev.date ? dateLocale(ev.date) : null;
+    const date = d ? `<b class="ph-jour">${d.getDate()}</b><i class="ph-mois">${d.toLocaleDateString("fr-FR", { month: "long" })}</i>` : "";
+    return `<div class="frame ${classe}"><div class="placeholder">${date}<span>${typeDe(ev).label}</span></div></div>`;
+  }
   const pos = ev.cadrage ? ` style="object-position:${ev.cadrage}"` : "";
   if (entier) {
     return `<div class="frame poster ${classe}"><img class="blur" src="${src}" alt="" loading="lazy"><img class="main" src="${src}" alt="${ev.titre}" loading="lazy"></div>`;

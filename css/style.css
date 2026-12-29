@@ -1163,3 +1163,93 @@ a.card.boutique-carte { display: grid; grid-template-columns: 150px 1fr; gap: 18
   .duo-planning > .planning-replie:not([open]) > summary { height: 100%; box-sizing: border-box; }
   .commande-cadre { max-width: 1000px; margin: 0 auto; }
 }
+
+/* ─── Cadre sans image : la date en grand ─── */
+.frame .placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; }
+.frame .placeholder .ph-jour { font-family: var(--font-title); font-size: 2.6rem; line-height: 1; color: var(--text); letter-spacing: -0.02em; text-transform: none; }
+.frame .placeholder .ph-mois { font-style: normal; font-size: 0.85rem; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 10px; }
+.frame .placeholder span { font-size: 0.66rem; opacity: .7; }
+
+/* Éléments réservés aux grands écrans */
+.hero-chiffres, .hero-mosaique { display: none; }
+
+/* ═══════════ GRANDS ÉCRANS (≥ 1100 px) : une vraie mise en page d'ordinateur ═══════════ */
+@media (min-width: 1100px) {
+  body { font-size: 17px; }
+  .section { padding: 48px 0; }
+  .section-title { font-size: 1.55rem; margin-bottom: 20px; letter-spacing: -0.01em; }
+  .section-title a { font-size: 0.92rem; }
+  .card { padding: 24px; border-radius: 22px; }
+
+  /* Héros : le texte à gauche, une mosaïque de photos de l'asso à droite */
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(40px, 5vw, 96px); min-height: min(calc(100vh - 140px), 720px); padding: 40px 0 56px; }
+  .hero h1 { font-size: clamp(4.6rem, 7.2vw, 7.6rem); line-height: .95; letter-spacing: -0.035em; margin-top: 14px !important; }
+  .hero .eyebrow { font-size: 0.85rem; letter-spacing: 0.14em; }
+  .hero p.lead { font-size: 1.3rem; line-height: 1.5; margin: 22px 0 30px; max-width: 30ch; }
+  .hero .btn { padding: 14px 26px; font-size: 1rem; }
+  .hero-visual { display: none; }
+  .hero-chiffres { display: flex; gap: 0; list-style: none; margin: 44px 0 0; padding: 0; }
+  .hero-chiffres li { padding: 0 28px; border-left: 1px solid var(--line-strong); }
+  .hero-chiffres li:first-child { padding-left: 0; border-left: 0; }
+  .hero-chiffres b { display: block; font-family: var(--font-title); font-size: 1.45rem; font-weight: 800; letter-spacing: -0.01em; }
+  .hero-chiffres span { color: var(--muted); font-size: 0.88rem; }
+
+  .hero-mosaique { display: grid; position: relative; grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr 1fr 1fr; gap: 14px; height: min(calc(100vh - 200px), 600px); min-height: 480px; }
+  .hero-mosaique img { width: 100%; height: 100%; object-fit: cover; border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .hero-mosaique img:hover { transform: scale(1.02); }
+  .hero-mosaique .m1 { grid-column: 1; grid-row: 1 / 3; object-position: center 60%; }
+  .hero-mosaique .m2 { grid-column: 2; grid-row: 1; object-position: center 35%; }
+  .hero-mosaique .m3 { grid-column: 2; grid-row: 2 / 4; }
+  .hero-mosaique .m4 { grid-column: 1; grid-row: 3; object-position: center 45%; }
+
+  /* Vitrine t-shirt : plus grande, plus « affiche » */
+  .vitrine { min-height: 380px; padding: 48px 56px; border-radius: 28px; }
+  .vitrine h2 { font-size: 2.6rem; }
+  .vitrine-detail { font-size: 1.05rem; }
+
+  /* À venir + en bref */
+  .duo-accueil { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: stretch; }
+  .duo-accueil > .section { display: flex; flex-direction: column; }
+  .duo-accueil #a-venir { flex: 1; display: flex; flex-direction: column; }
+  .duo-accueil #a-venir .spotlight { flex: 1; }
+  .duo-accueil .grid-3 { grid-template-columns: minmax(0, 1fr); gap: 12px; flex: 1; grid-auto-rows: 1fr; }
+  .duo-accueil .grid-3 .card { display: flex; flex-direction: column; justify-content: center; }
+  .spotlight.solo .poster-card { grid-template-columns: 300px 1fr; min-height: 340px; height: 100%; }
+  .spotlight.solo .poster-card .body { padding: 32px; }
+  .spotlight.solo .poster-card h4 { font-size: 2rem; letter-spacing: -0.01em; }
+  .spotlight.solo .poster-card .meta { font-size: 1rem; }
+  .frame .placeholder .ph-jour { font-size: 5rem; }
+  .frame .placeholder .ph-mois { font-size: 1.05rem; }
+
+  /* Partenaires : une bande centrée */
+  .partners { gap: 18px; }
+  .partners img { height: 64px; padding: 6px; }
+
+  /* En-têtes des autres pages */
+  .page-head { padding: 64px 0 32px; }
+  .page-head h1 { font-size: clamp(2.8rem, 4vw, 3.8rem); letter-spacing: -0.025em; }
+  .page-head p { font-size: 1.15rem; margin-top: 10px; }
+
+  /* Pied de page */
+  .site-footer { padding: 40px 0; }
+}
+@media (min-width: 1600px) {
+  body { font-size: 18px; }
+}
+@media (min-width: 1100px) {
+  .vitrine-photos { height: 320px; }
+  .pel-tete { margin-bottom: 16px; }
+  .pel-surtitre { font-size: 0.82rem; }
+  .pel-tete h2 { font-size: 1.55rem; letter-spacing: -0.01em; }
+  .gc { flex-basis: 300px; }
+  .groupes .gc h3, .gc-nom { font-size: 1.35rem; }
+}
+@media (min-width: 1100px) {
+  .duo-intro .prose p:first-child { font-family: var(--font-title); font-size: 1.55rem; line-height: 1.4; letter-spacing: -0.01em; font-weight: 600; max-width: 34ch; }
+  .duo-intro .prose p { font-size: 1.05rem; }
+  .facts-row > div { padding: 18px 20px; }
+  .facts-row b { font-size: 1.15rem; }
+  .duo-cours .info-strip > div { padding: 18px 20px; }
+  .duo-cours .info-strip b { font-family: var(--font-title); font-size: 1.9rem; letter-spacing: -0.02em; }
+  .duo-cours .info-strip span { font-size: 0.92rem; }
+}
