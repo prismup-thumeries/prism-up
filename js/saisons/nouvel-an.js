@@ -221,8 +221,7 @@ function pellicule(zone, reduit) {
         <p class="pel-surtitre">Rembobinons 2026</p>
         <h2>Notre toute première année</h2>
         <button class="mini-cas" type="button" data-recap aria-label="Voir le film de l'année" title="Le film de l'année">
-          <span class="mini-etiquette">2026</span>
-          <span class="mini-bobines"><i></i><i></i></span>
+          ${cassetteSVG("2026", true)}
         </button>
       </div>
       <div class="pel-piste"><div class="pel-glisse"><div class="pel-bande">${bande}${reduit ? "" : bande}</div></div></div>
@@ -341,6 +340,45 @@ function feuArtifice(canvas, reduit) {
 }
 })();
 
+// Une vraie cassette VHS dessinée (SVG) : étiquette écrite à la main, fenêtre et bobines qui tournent
+let casId = 0;
+function cassetteSVG(texte, petite) {
+  const id = "cas" + (++casId);
+  const dents = c => [0, 60, 120, 180, 240, 300].map(a =>
+    `<rect x="${c - 1.1}" y="${69 - 5.6}" width="2.2" height="2.6" rx=".5" fill="#9a958f" transform="rotate(${a} ${c} 69)"/>`).join("");
+  const bobine = (c, r) => `
+    <g class="cas-bob">
+      <circle cx="${c}" cy="69" r="${r}" fill="url(#${id}-bande)"/>
+      <circle cx="${c}" cy="69" r="${r}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".6"/>
+      <circle cx="${c}" cy="69" r="6.4" fill="#e9e5dd"/>
+      <circle cx="${c}" cy="69" r="2.3" fill="#1a191c"/>
+      ${dents(c)}
+    </g>`;
+  return `
+  <svg class="cas-svg" viewBox="0 0 188 104" aria-hidden="true">
+    <defs>
+      <linearGradient id="${id}-corps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a282e"/><stop offset=".5" stop-color="#18171b"/><stop offset="1" stop-color="#0d0c0f"/></linearGradient>
+      <radialGradient id="${id}-bande"><stop offset=".35" stop-color="#3a2a20"/><stop offset=".8" stop-color="#5a4130"/><stop offset="1" stop-color="#2a1d16"/></radialGradient>
+      <linearGradient id="${id}-vitre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.18)"/><stop offset=".4" stop-color="rgba(255,255,255,0)"/></linearGradient>
+      <linearGradient id="${id}-papier" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f2e8"/><stop offset="1" stop-color="#e6dfcf"/></linearGradient>
+    </defs>
+    <rect x="1" y="1" width="186" height="102" rx="6" fill="url(#${id}-corps)" stroke="#3a3840" stroke-width="1"/>
+    <rect x="5" y="5" width="178" height="94" rx="4" fill="none" stroke="rgba(255,255,255,.05)"/>
+    ${[[9, 9], [179, 9], [9, 95], [179, 95]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="#0b0a0d" stroke="#45424b" stroke-width=".6"/><path d="M${x - 1.4} ${y}h2.8" stroke="#45424b" stroke-width=".6"/>`).join("")}
+    <rect x="16" y="9" width="156" height="34" rx="2.5" fill="url(#${id}-papier)"/>
+    <rect x="16" y="9" width="156" height="5" rx="2" fill="#c7463c"/>
+    ${petite ? "" : [24, 31, 38].map(y => `<path d="M22 ${y}h144" stroke="#a9c0d6" stroke-width=".5"/>`).join("")}
+    <text x="94" y="${petite ? 36 : 34}" text-anchor="middle" class="cas-texte" font-size="${petite ? 21 : 15}">${texte}</text>
+    <rect x="44" y="50" width="100" height="38" rx="5" fill="#060607" stroke="#2f2d34"/>
+    ${bobine(68, 15)}${bobine(120, 10)}
+    <path d="M53 84 L135 84" stroke="#3a2a20" stroke-width="1.4"/>
+    <rect x="44" y="50" width="100" height="38" rx="5" fill="url(#${id}-vitre)"/>
+    <rect x="20" y="56" width="14" height="10" rx="1.5" fill="#0a090c" stroke="#34323a" stroke-width=".6"/>
+    <rect x="154" y="56" width="14" height="10" rx="1.5" fill="#0a090c" stroke="#34323a" stroke-width=".6"/>
+    ${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${24 + i * 2.4} 92v5" stroke="#2d2b32" stroke-width=".9"/><path d="M${150 + i * 2.4} 92v5" stroke="#2d2b32" stroke-width=".9"/>`).join("")}
+  </svg>`;
+}
+
 // ─── Le film de l'année : on glisse la cassette dans le magnétoscope ───
 function lecteurRecap(origine) {
   const D = "images/retro-2026/";
@@ -370,14 +408,20 @@ function lecteurRecap(origine) {
         </div>
         <div class="tv-bas">
           <span class="tv-marque">PRISM UP</span>
+          <span class="tv-grille"></span>
           <span class="tv-boutons"><i></i><i></i></span>
           <span class="tv-led"></span>
         </div>
       </div>
       <div class="magneto">
-        <div class="mag-fente"><span class="cassette"><span class="cas-etiquette">2026 MOMENTS</span><span class="cas-bobines"><i></i><i></i></span></span></div>
-        <div class="mag-afficheur">--:--</div>
-        <span class="mag-led"></span>
+        <div class="mag-gauche">
+          <span class="mag-marque">PRISM UP <b>VHS</b> HQ</span>
+          <div class="mag-fente"><span class="cassette">${cassetteSVG("2026 MOMENTS")}</span></div>
+        </div>
+        <div class="mag-droite">
+          <div class="mag-afficheur">--:--</div>
+          <div class="mag-touches"><i></i><i></i><i></i><i></i><span class="mag-led"></span></div>
+        </div>
       </div>
     </div>
     <div class="vhs-commandes">
