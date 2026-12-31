@@ -204,12 +204,25 @@ function pellicule(zone, reduit) {
       </span>
       <span class="pel-legende"><b>${String(MOMENTS_2026.length + 1).padStart(2, "0")}A</b> À suivre…</span>
     </div>`;
-  const bande = MOMENTS_2026.map(caseHtml).join("") + fin;
+  // Case 00 : la cassette du film de l'année (ouvre le lecteur)
+  const vhs = `
+    <button class="pel-case pel-vhs" type="button" tabindex="-1" data-recap>
+      ${reduit
+        ? `<img src="${D}recap-vhs.webp" alt="" loading="lazy">`
+        : `<video src="${D}recap-vhs.mp4" poster="${D}recap-vhs.webp" muted playsinline loop preload="none" aria-hidden="true"></video>`}
+      <span class="pel-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+      <span class="pel-date">▶ PLAY</span>
+      <span class="pel-legende"><b>00A</b> Le film de l'année · 30 s</span>
+    </button>`;
+  const bande = vhs + MOMENTS_2026.map(caseHtml).join("") + fin;
   zone.innerHTML = `
     <section class="pellicule" aria-label="Notre année 2026 en photos">
       <div class="pel-tete">
         <p class="pel-surtitre">Rembobinons 2026</p>
         <h2>Notre toute première année</h2>
+        <button class="mini-cas" type="button" data-recap aria-label="Voir le film de l'année" title="Le film de l'année">
+          ${cassetteSVG("2026", true)}
+        </button>
       </div>
       <div class="pel-piste"><div class="pel-glisse"><div class="pel-bande">${bande}${reduit ? "" : bande}</div></div></div>
     </section>`;
@@ -266,6 +279,14 @@ function pellicule(zone, reduit) {
   }), { threshold: 0.2 });
   section.querySelectorAll("video").forEach(v => obs.observe(v));
 
+  // Le film de l'année : un lecteur plein écran, façon « story »
+  section.addEventListener("click", e => {
+    const b = e.target.closest("[data-recap]");
+    if (!b) return;
+    e.preventDefault();
+    lecteurRecap(b);
+  });
+
   // Le feu d'artifice de la dernière case
   section.querySelectorAll(".pel-fin canvas").forEach(c => feuArtifice(c, reduit));
 }
@@ -318,3 +339,203 @@ function feuArtifice(canvas, reduit) {
   }
 }
 })();
+
+// Une vraie cassette VHS dessinée (SVG) : étiquette écrite à la main, fenêtre et bobines qui tournent
+let casId = 0;
+function cassetteSVG(texte, petite) {
+  const id = "cas" + (++casId);
+  const dents = c => [0, 60, 120, 180, 240, 300].map(a =>
+    `<rect x="${c - 1.1}" y="${69 - 5.6}" width="2.2" height="2.6" rx=".5" fill="#9a958f" transform="rotate(${a} ${c} 69)"/>`).join("");
+  const bobine = (c, r) => `
+    <g class="cas-bob">
+      <circle cx="${c}" cy="69" r="${r}" fill="url(#${id}-bande)"/>
+      <circle cx="${c}" cy="69" r="${r}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".6"/>
+      <circle cx="${c}" cy="69" r="6.4" fill="#e9e5dd"/>
+      <circle cx="${c}" cy="69" r="2.3" fill="#1a191c"/>
+      ${dents(c)}
+    </g>`;
+  return `
+  <svg class="cas-svg" viewBox="0 0 188 104" aria-hidden="true">
+    <defs>
+      <linearGradient id="${id}-corps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a282e"/><stop offset=".5" stop-color="#18171b"/><stop offset="1" stop-color="#0d0c0f"/></linearGradient>
+      <radialGradient id="${id}-bande"><stop offset=".35" stop-color="#3a2a20"/><stop offset=".8" stop-color="#5a4130"/><stop offset="1" stop-color="#2a1d16"/></radialGradient>
+      <linearGradient id="${id}-vitre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.18)"/><stop offset=".4" stop-color="rgba(255,255,255,0)"/></linearGradient>
+      <linearGradient id="${id}-papier" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f2e8"/><stop offset="1" stop-color="#e6dfcf"/></linearGradient>
+    </defs>
+    <rect x="1" y="1" width="186" height="102" rx="6" fill="url(#${id}-corps)" stroke="#3a3840" stroke-width="1"/>
+    <rect x="5" y="5" width="178" height="94" rx="4" fill="none" stroke="rgba(255,255,255,.05)"/>
+    ${[[9, 9], [179, 9], [9, 95], [179, 95]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="#0b0a0d" stroke="#45424b" stroke-width=".6"/><path d="M${x - 1.4} ${y}h2.8" stroke="#45424b" stroke-width=".6"/>`).join("")}
+    <rect x="16" y="9" width="156" height="34" rx="2.5" fill="url(#${id}-papier)"/>
+    <rect x="16" y="9" width="156" height="5" rx="2" fill="#c7463c"/>
+    ${petite ? "" : [24, 31, 38].map(y => `<path d="M22 ${y}h144" stroke="#a9c0d6" stroke-width=".5"/>`).join("")}
+    <text x="94" y="${petite ? 36 : 34}" text-anchor="middle" class="cas-texte" font-size="${petite ? 21 : 15}">${texte}</text>
+    <rect x="44" y="50" width="100" height="38" rx="5" fill="#060607" stroke="#2f2d34"/>
+    ${bobine(68, 15)}${bobine(120, 10)}
+    <path d="M53 84 L135 84" stroke="#3a2a20" stroke-width="1.4"/>
+    <rect x="44" y="50" width="100" height="38" rx="5" fill="url(#${id}-vitre)"/>
+    <rect x="20" y="56" width="14" height="10" rx="1.5" fill="#0a090c" stroke="#34323a" stroke-width=".6"/>
+    <rect x="154" y="56" width="14" height="10" rx="1.5" fill="#0a090c" stroke="#34323a" stroke-width=".6"/>
+    ${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${24 + i * 2.4} 92v5" stroke="#2d2b32" stroke-width=".9"/><path d="M${150 + i * 2.4} 92v5" stroke="#2d2b32" stroke-width=".9"/>`).join("")}
+  </svg>`;
+}
+
+// ─── Le film de l'année : on glisse la cassette dans le magnétoscope ───
+function lecteurRecap(origine) {
+  const D = "images/retro-2026/";
+  const mobile = matchMedia("(max-width: 760px)").matches;
+  const salon = document.createElement("div");
+  salon.className = "vhs-salon";
+  salon.setAttribute("role", "dialog");
+  salon.setAttribute("aria-modal", "true");
+  salon.setAttribute("aria-label", "Le film de l'année 2026");
+  salon.tabIndex = -1;
+  salon.innerHTML = `
+    <button class="vhs-fermer" type="button" aria-label="Fermer">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="vhs-scene">
+      <div class="tv">
+        <div class="tv-ecran">
+          <video class="tv-fond" src="${D}recap-2026.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          <video class="tv-video" src="${D}recap-2026.mp4" poster="${D}recap-2026.webp" playsinline preload="auto"></video>
+          <div class="tv-lignes" aria-hidden="true"></div>
+          <div class="tv-osd" aria-hidden="true"><span class="osd-etat">▶ PLAY</span><span class="osd-temps">SP 0:00:00</span></div>
+          <div class="tv-neige" aria-hidden="true"></div>
+          <div class="tv-fin">
+            <p>Merci pour cette première année</p>
+            <div><button class="btn btn-primary vhs-revoir" type="button">Revoir</button><button class="btn vhs-quitter" type="button">Fermer</button></div>
+          </div>
+        </div>
+        <div class="tv-bas">
+          <span class="tv-marque">PRISM UP</span>
+          <span class="tv-grille"></span>
+          <span class="tv-boutons"><i></i><i></i></span>
+          <span class="tv-led"></span>
+        </div>
+      </div>
+      <div class="magneto">
+        <div class="mag-gauche">
+          <span class="mag-marque">PRISM UP <b>VHS</b> HQ</span>
+          <div class="mag-fente"><span class="cassette">${cassetteSVG("2026 MOMENTS")}</span></div>
+        </div>
+        <div class="mag-droite">
+          <div class="mag-afficheur">--:--</div>
+          <div class="mag-touches"><i></i><i></i><i></i><i></i><span class="mag-led"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="vhs-commandes">
+      <button class="vhs-btn vhs-lecture" type="button" aria-label="Pause"></button>
+      <button class="vhs-btn vhs-son" type="button" aria-label="Couper le son"></button>
+      <span class="vhs-aide">Touchez l'écran pour mettre en pause</span>
+    </div>`;
+  document.body.appendChild(salon);
+
+  const v = salon.querySelector(".tv-video");
+  const fondV = salon.querySelector(".tv-fond");
+  const ecran = salon.querySelector(".tv-ecran");
+  const etat = salon.querySelector(".osd-etat");
+  const temps = salon.querySelector(".osd-temps");
+  const afficheur = salon.querySelector(".mag-afficheur");
+  const btnLecture = salon.querySelector(".vhs-lecture");
+  const btnSon = salon.querySelector(".vhs-son");
+  const I = {
+    pause: '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>',
+    lecture: '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
+    son: '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+    muet: '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+  };
+  const majBoutons = () => {
+    btnLecture.innerHTML = v.paused ? I.lecture : I.pause;
+    btnLecture.setAttribute("aria-label", v.paused ? "Lecture" : "Pause");
+    btnSon.innerHTML = v.muted ? I.muet : I.son;
+    btnSon.setAttribute("aria-label", v.muted ? "Activer le son" : "Couper le son");
+  };
+
+  // Débloque la lecture avec le son tant qu'on est encore dans le geste de l'utilisateur (iPhone)
+  v.muted = false;
+  v.play().then(() => { v.pause(); v.currentTime = 0; }).catch(() => {});
+  let audio = null;
+  try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+  const clac = () => {           // le « clac » du magnétoscope, fabriqué à la volée
+    if (!audio) return;
+    const t = audio.currentTime, n = audio.sampleRate * 0.09;
+    const buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 6);
+    const src = audio.createBufferSource(), filtre = audio.createBiquadFilter(), g = audio.createGain();
+    filtre.type = "bandpass"; filtre.frequency.value = 1400; filtre.Q.value = 0.8; g.gain.value = 0.5;
+    src.buffer = buf; src.connect(filtre).connect(g).connect(audio.destination); src.start(t);
+  };
+
+  const avant = document.documentElement.style.overflow;
+  document.documentElement.style.overflow = "hidden";
+  document.querySelectorAll(".pellicule").forEach(p => p.classList.add("en-pause"));
+  requestAnimationFrame(() => salon.classList.add("ouvert"));
+  salon.focus({ preventScroll: true });
+
+  const minuteurs = [];
+  const apres = (ms, f) => minuteurs.push(setTimeout(f, ms));
+  const tc = s => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(Math.floor(s) % 60).padStart(2, "0")}`;
+  let osdTimer;
+  const osd = (texte, garder) => {
+    etat.textContent = texte;
+    salon.classList.add("osd-visible");
+    clearTimeout(osdTimer);
+    if (!garder) osdTimer = setTimeout(() => salon.classList.remove("osd-visible"), 2600);
+  };
+
+  const lancer = () => {
+    salon.classList.remove("termine");
+    v.play().catch(() => { v.muted = true; majBoutons(); v.play().catch(() => {}); });
+  };
+
+  // La séquence : la cassette entre, « clac », la télé s'allume, le film démarre
+  apres(350, () => salon.classList.add("insere"));
+  apres(1150, () => { clac(); salon.classList.add("charge"); afficheur.textContent = "PLAY"; });
+  apres(1500, () => salon.classList.add("allume"));
+  apres(2050, () => {
+    salon.classList.add("lecture");
+    if (mobile) salon.classList.add("plein");
+    osd("▶ PLAY");
+    lancer();
+  });
+
+  let raf;
+  const boucle = () => {
+    temps.textContent = "SP " + tc(v.currentTime);
+    if (!v.paused && Math.abs(fondV.currentTime - v.currentTime) > 0.3) fondV.currentTime = v.currentTime;
+    raf = requestAnimationFrame(boucle);
+  };
+  boucle();
+  v.addEventListener("play", () => { if (!salon.classList.contains("lecture")) return; fondV.play().catch(() => {}); majBoutons(); if (salon.classList.contains("lecture")) osd("▶ PLAY"); afficheur.textContent = "PLAY"; });
+  v.addEventListener("pause", () => { if (!salon.classList.contains("lecture")) return; fondV.pause(); majBoutons(); if (!v.ended) { osd("❚❚ PAUSE", true); afficheur.textContent = "PAUS"; } });
+  v.addEventListener("ended", () => { salon.classList.add("termine"); osd("■ STOP", true); afficheur.textContent = "STOP"; });
+  v.addEventListener("volumechange", majBoutons);
+  majBoutons();
+
+  const basculer = () => { if (!salon.classList.contains("lecture")) return; v.paused ? lancer() : v.pause(); };
+  v.addEventListener("click", basculer);
+  btnLecture.addEventListener("click", basculer);
+  btnSon.addEventListener("click", () => { v.muted = !v.muted; });
+  salon.querySelector(".vhs-revoir").addEventListener("click", () => { v.currentTime = 0; fondV.currentTime = 0; lancer(); });
+
+  const fermer = () => {
+    minuteurs.forEach(clearTimeout); cancelAnimationFrame(raf); clearTimeout(osdTimer);
+    v.pause(); fondV.pause();
+    salon.classList.remove("ouvert");
+    document.documentElement.style.overflow = avant;
+    document.querySelectorAll(".pellicule").forEach(p => p.classList.remove("en-pause"));
+    removeEventListener("keydown", clavier);
+    if (audio) audio.close().catch(() => {});
+    setTimeout(() => salon.remove(), 350);
+    if (origine && origine.focus) origine.focus({ preventScroll: true });
+  };
+  const clavier = e => {
+    if (e.key === "Escape") fermer();
+    if (e.key === " ") { e.preventDefault(); basculer(); }
+  };
+  addEventListener("keydown", clavier);
+  salon.querySelector(".vhs-fermer").addEventListener("click", fermer);
+  salon.querySelector(".vhs-quitter").addEventListener("click", fermer);
+  salon.addEventListener("click", e => { if (e.target === salon || e.target.classList.contains("vhs-scene")) fermer(); });
+}

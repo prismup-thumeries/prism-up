@@ -1093,3 +1093,153 @@ a.card.boutique-carte { display: grid; grid-template-columns: 150px 1fr; gap: 18
   .pel-suite { font-size: 0.9rem; }
   .pel-merci { font-size: 0.66rem; }
 }
+
+/* ─── LE FILM DE L'ANNÉE (pellicule + lecteur plein écran) ─── */
+.pel-tete { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 16px; }
+.pel-tete .pel-surtitre { flex-basis: 100%; }
+.pel-film { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px 7px 11px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--warm) 45%, transparent); background: color-mix(in srgb, var(--warm) 12%, transparent); color: var(--text); font-size: 0.82rem; font-weight: 600; white-space: nowrap; transition: background .2s; }
+.pel-film svg { color: var(--warm); }
+.pel-film:hover { background: color-mix(in srgb, var(--warm) 22%, transparent); }
+.pel-vhs { padding: 0; border: 0; cursor: pointer; font: inherit; color: inherit; text-align: left; }
+.pel-play { position: absolute; left: 50%; top: 46%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; display: grid; place-items: center; padding-left: 3px; background: rgba(255, 255, 255, .92); color: #1c1329; box-shadow: 0 6px 20px rgba(0, 0, 0, .45); transition: transform .25s; z-index: 2; }
+.pel-vhs:hover .pel-play { transform: scale(1.1); }
+.pellicule.en-pause .pel-bande { animation-play-state: paused !important; }
+
+@media (max-width: 760px) {
+  .pel-film { padding: 6px 12px 6px 10px; font-size: 0.78rem; }
+}
+@media (max-width: 760px) { .pel-film { margin: 10px 0 2px; } }
+
+/* ─── LE MAGNÉTOSCOPE (film de l'année) ─── */
+.vhs-salon { --tvw: min(540px, 88vw, calc((84vh - 150px) * .75)); position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 20px;
+  background: radial-gradient(70% 60% at 50% 45%, rgba(90, 60, 140, .35), transparent 70%), rgba(9, 7, 15, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; opacity: 0; transition: opacity .3s ease; }
+.vhs-salon.ouvert { opacity: 1; }
+.vhs-salon:focus { outline: none; }
+.vhs-fermer { position: fixed; top: calc(14px + env(safe-area-inset-top)); right: 14px; z-index: 10; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(255, 255, 255, .1); }
+.vhs-fermer:hover { background: rgba(255, 255, 255, .2); }
+.vhs-scene { display: flex; flex-direction: column; align-items: center; transform: translateY(14px) scale(.96); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.vhs-salon.ouvert .vhs-scene { transform: none; }
+
+/* La télé */
+.tv { position: relative; width: var(--tvw); padding: 16px 16px 0; border-radius: 26px; background: linear-gradient(160deg, #3d3546, #231e2a 60%, #1a161f); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 -3px 0 rgba(0, 0, 0, .4), 0 30px 70px rgba(0, 0, 0, .55); }
+.tv-ecran { position: relative; aspect-ratio: 3 / 4; border-radius: 20px / 24px; overflow: hidden; background: radial-gradient(80% 70% at 50% 45%, #1d2224, #08090a); box-shadow: inset 0 0 0 3px #0c0b0e, inset 0 0 40px rgba(0, 0, 0, .9); }
+.tv-ecran::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, .55)), linear-gradient(150deg, rgba(255, 255, 255, .10), transparent 32%); }
+.tv-ecran video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .4s ease; }
+.tv-fond { object-fit: cover; filter: blur(18px) brightness(.55) saturate(1.2); transform: scale(1.2); }
+.tv-video { object-fit: contain; cursor: pointer; z-index: 1; }
+.vhs-salon.lecture .tv-ecran video { opacity: 1; }
+.tv-lignes { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: repeating-linear-gradient(rgba(0, 0, 0, .16) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+.vhs-salon.lecture .tv-lignes { opacity: 1; }
+.tv-neige { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #fff; opacity: 0; }
+.vhs-salon.allume .tv-neige { animation: tv-allumage .6s ease-out forwards; }
+@keyframes tv-allumage {
+  0% { opacity: 1; transform: scale(0, .004); }
+  35% { opacity: 1; transform: scale(1, .004); }
+  70% { opacity: .85; transform: scale(1, 1); }
+  100% { opacity: 0; transform: scale(1, 1); }
+}
+.tv-osd { position: absolute; top: 16px; left: 18px; right: 18px; z-index: 3; display: flex; justify-content: space-between; pointer-events: none;
+  font: 700 clamp(0.8rem, 2.6vw, 1.05rem)/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .06em; color: #c8ffb8; text-shadow: 0 0 6px rgba(140, 255, 120, .7), 2px 2px 0 rgba(0, 0, 0, .6); }
+.osd-etat { opacity: 0; transition: opacity .25s; }
+.vhs-salon.osd-visible .osd-etat { opacity: 1; }
+.osd-temps { opacity: 0; transition: opacity .4s; }
+.vhs-salon.lecture .osd-temps { opacity: .85; }
+.tv-fin { position: absolute; inset: auto 0 0 0; z-index: 5; padding: 70px 16px 22px; text-align: center; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .35s; pointer-events: none; }
+.tv-fin p { margin: 0 0 14px; font-weight: 600; }
+.tv-fin div { display: flex; gap: 10px; justify-content: center; }
+.tv-fin .vhs-quitter { background: rgba(255, 255, 255, .15); color: #fff; }
+.vhs-salon.termine .tv-fin { opacity: 1; transform: none; pointer-events: auto; }
+.tv-bas { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 6px; }
+.tv-marque { font: 800 0.7rem/1 var(--font-title, sans-serif); letter-spacing: .28em; color: rgba(255, 255, 255, .45); }
+.tv-boutons { margin-left: auto; display: flex; gap: 8px; }
+.tv-boutons i { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #5a5163, #1b1720); box-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+.tv-led { width: 7px; height: 7px; border-radius: 50%; background: #5a1d1d; transition: background .3s, box-shadow .3s; }
+.vhs-salon.allume .tv-led { background: #ff5a4e; box-shadow: 0 0 8px #ff5a4e; }
+
+/* Le magnétoscope et la cassette */
+.magneto { position: relative; width: calc(var(--tvw) * 1.06); height: 58px; margin-top: 12px; border-radius: 10px; display: flex; align-items: center; padding: 0 18px;
+  background: linear-gradient(#2e2934, #19161e); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 18px 40px rgba(0, 0, 0, .5); }
+.mag-fente { position: relative; width: 48%; height: 12px; border-radius: 3px; background: #050506; box-shadow: inset 0 2px 4px rgba(0, 0, 0, .9), 0 1px 0 rgba(255, 255, 255, .08); }
+.mag-afficheur { margin-left: auto; min-width: 74px; padding: 6px 10px; border-radius: 5px; background: #07130a; text-align: center;
+  font: 700 0.9rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .12em; color: #2f6b3a; transition: color .3s, text-shadow .3s; }
+.vhs-salon.charge .mag-afficheur { color: #8dff9e; text-shadow: 0 0 8px rgba(120, 255, 140, .8); }
+.mag-led { margin-left: 12px; width: 7px; height: 7px; border-radius: 50%; background: #3c1717; }
+.vhs-salon.charge .mag-led { background: #63ff7d; box-shadow: 0 0 8px #63ff7d; }
+.cassette { position: absolute; left: 50%; bottom: 0; transform-origin: 50% 100%; width: 92%; aspect-ratio: 188 / 104; z-index: 3; filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .55));
+  transform: translate(-50%, 120%) scale(1.2) rotate(-3deg); animation: cas-flotte 2.4s ease-in-out infinite; }
+@keyframes cas-flotte { 50% { transform: translate(-50%, 112%) scale(1.2) rotate(-1.5deg); } }
+.vhs-salon.insere .cassette { animation: cas-insere .8s cubic-bezier(.5, 0, .3, 1) forwards; }
+@keyframes cas-insere {
+  0% { transform: translate(-50%, 120%) scale(1.2) rotate(-3deg); opacity: 1; }
+  55% { transform: translate(-50%, 46%) scale(1) rotate(0); opacity: 1; }
+  100% { transform: translate(-50%, 46%) scale(.9, .06); opacity: 0; }
+}
+
+/* Commandes */
+.vhs-commandes { display: flex; align-items: center; gap: 10px; opacity: 0; transition: opacity .4s; }
+.vhs-salon.lecture .vhs-commandes { opacity: 1; }
+.vhs-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(255, 255, 255, .1); }
+.vhs-btn:hover { background: rgba(255, 255, 255, .2); }
+.vhs-aide { font-size: 0.8rem; color: rgba(255, 255, 255, .5); margin-left: 4px; }
+
+/* Téléphone : une fois la télé allumée, l'écran passe en plein écran */
+@media (max-width: 760px) {
+  .vhs-salon { --tvw: min(78vw, calc((76vh - 150px) * .75)); }
+  .vhs-aide { display: none; }
+  .vhs-salon.plein .tv-ecran { position: fixed; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; z-index: 6; border-radius: 0; box-shadow: none; animation: tv-zoom .45s cubic-bezier(.2, .8, .2, 1); }
+  .vhs-salon.plein .tv-video { object-fit: cover; }
+  .vhs-salon.plein .tv-fond { display: none; }
+  .vhs-salon.plein .tv-osd { top: calc(22px + env(safe-area-inset-top)); right: 70px; }
+  .vhs-salon.plein .vhs-commandes { position: fixed; z-index: 7; left: 0; right: 0; bottom: calc(18px + env(safe-area-inset-bottom)); justify-content: center; }
+  .vhs-salon.plein .vhs-btn { background: rgba(0, 0, 0, .4); }
+  .vhs-salon.plein .tv-fin { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+@keyframes tv-zoom { from { transform: scale(.55); border-radius: 24px; opacity: .6; } to { transform: none; opacity: 1; } }
+
+/* Petite cassette animée à côté du titre de la pellicule : elle lance le film */
+.mini-cas { position: relative; margin-left: auto; flex: none; width: 76px; padding: 0; cursor: pointer; border-radius: 5px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); animation: mini-hop 3.2s ease-in-out infinite; transition: filter .2s, transform .2s; }
+.mini-cas:hover { animation-play-state: paused; transform: translateY(-3px) rotate(-3deg); filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .45)); }
+@media (max-width: 760px) { .mini-cas { margin: 0 0 2px auto; width: 66px; } }
+@keyframes mini-tourne { to { transform: rotate(360deg); } }
+@keyframes mini-hop {
+  0%, 62%, 100% { transform: none; }
+  70% { transform: translateY(-5px) rotate(-6deg); }
+  78% { transform: translateY(0) rotate(3deg); }
+  86% { transform: translateY(-2px) rotate(-2deg); }
+}
+.cas-svg { display: block; width: 100%; height: auto; }
+.cas-texte { font-family: "Bradley Hand", "Segoe Print", "Marker Felt", "Comic Sans MS", cursive; font-weight: 700; fill: #1f1b1a; letter-spacing: .5px; }
+.cas-bob { transform-box: fill-box; transform-origin: center; animation: mini-tourne 2.2s linear infinite; }
+.vhs-salon.insere .cas-bob { animation-duration: .5s; }
+
+@font-face { font-family: "Marqueur 2026"; src: url("../fonts/marker-2026.woff2") format("woff2"); font-display: swap; }
+.cas-texte { font-family: "Marqueur 2026", "Bradley Hand", "Segoe Print", cursive; font-weight: 400; letter-spacing: 1px; }
+
+/* Télé : cadre d'écran en relief, haut-parleur, boutons crantés */
+.tv { background: linear-gradient(160deg, #433a4c, #2a2431 45%, #1b1720); }
+.tv::before { content: ""; position: absolute; inset: 7px; border-radius: 20px; pointer-events: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), inset 0 -1px 0 rgba(0, 0, 0, .5); }
+.tv-ecran { box-shadow: 0 0 0 5px #111015, 0 0 0 6px rgba(255, 255, 255, .07), inset 0 0 0 2px #0c0b0e, inset 0 0 50px rgba(0, 0, 0, .9); }
+.tv-bas { height: 48px; gap: 14px; }
+.tv-grille { flex: 1; max-width: 120px; height: 14px; border-radius: 3px; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .55) 0 2px, transparent 2px 5px); opacity: .9; }
+.tv-boutons { margin-left: auto; }
+.tv-boutons i { width: 18px; height: 18px; background: repeating-conic-gradient(from 0deg, #5c5466 0 10deg, #2c2732 10deg 20deg); box-shadow: 0 0 0 2px #1a171e, 0 2px 3px rgba(0, 0, 0, .6); position: relative; }
+.tv-boutons i::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #6a6274, #26222b); }
+
+/* Magnétoscope : façade complète */
+.magneto { height: 66px; padding: 0 16px; gap: 16px; align-items: stretch; background: linear-gradient(#34303a, #1d1a21 55%, #141217); }
+.magneto::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; border-radius: 10px 10px 0 0; background: rgba(255, 255, 255, .14); }
+.magneto::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: -5px; height: 5px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg, #0c0b0e 0 8%, transparent 8% 92%, #0c0b0e 92%); }
+.mag-gauche { flex: 1.1; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+.mag-marque { font: 700 0.56rem/1 var(--font-title, sans-serif); letter-spacing: .22em; color: rgba(255, 255, 255, .42); }
+.mag-marque b { color: #f2c46d; font-weight: 800; }
+.mag-fente { width: 100%; height: 14px; border-radius: 3px; background: linear-gradient(#1c1a20, #050506 40%); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .9), 0 1px 0 rgba(255, 255, 255, .08); }
+.mag-fente::after { content: ""; position: absolute; left: 4px; right: 4px; top: 3px; height: 1px; background: rgba(255, 255, 255, .08); }
+.mag-droite { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 7px; }
+.mag-afficheur { margin-left: 0; min-width: 84px; padding: 6px 10px; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .9); }
+.mag-touches { display: flex; align-items: center; gap: 5px; }
+.mag-touches i { width: 16px; height: 6px; border-radius: 2px; background: linear-gradient(#4a4452, #2a2630); box-shadow: 0 1px 0 rgba(0, 0, 0, .6); }
+.mag-touches .mag-led { margin-left: 6px; }
+.cassette { width: 78%; }
