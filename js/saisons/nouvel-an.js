@@ -341,81 +341,157 @@ function feuArtifice(canvas, reduit) {
 }
 })();
 
+// ─── Le film de l'année : on glisse la cassette dans le magnétoscope ───
 function lecteurRecap(origine) {
   const D = "images/retro-2026/";
-  const fond = document.createElement("div");
-  fond.className = "recap-lecteur";
-  fond.setAttribute("role", "dialog");
-  fond.setAttribute("aria-modal", "true");
-  fond.setAttribute("aria-label", "Le film de l'année 2026");
-  fond.innerHTML = `
-    <div class="recap-cadre" tabindex="-1">
-      <video src="${D}recap-2026.mp4" poster="${D}recap-2026.webp" playsinline preload="auto"></video>
-      <div class="recap-barre"><i></i></div>
-      <div class="recap-haut">
-        <span class="recap-titre"><b>Prism Up</b> · Le film de 2026</span>
-        <button class="recap-btn recap-son" type="button" aria-label="Couper le son"></button>
-        <button class="recap-btn recap-fermer" type="button" aria-label="Fermer">
-          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <div class="recap-pause" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></div>
-      <div class="recap-fin">
-        <p>Merci pour cette première année ✦</p>
-        <div>
-          <button class="btn btn-primary recap-revoir" type="button">Revoir</button>
-          <button class="btn recap-quitter" type="button">Fermer</button>
+  const mobile = matchMedia("(max-width: 760px)").matches;
+  const salon = document.createElement("div");
+  salon.className = "vhs-salon";
+  salon.setAttribute("role", "dialog");
+  salon.setAttribute("aria-modal", "true");
+  salon.setAttribute("aria-label", "Le film de l'année 2026");
+  salon.tabIndex = -1;
+  salon.innerHTML = `
+    <button class="vhs-fermer" type="button" aria-label="Fermer">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="vhs-scene">
+      <div class="tv">
+        <div class="tv-ecran">
+          <video class="tv-fond" src="${D}recap-2026.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          <video class="tv-video" src="${D}recap-2026.mp4" poster="${D}recap-2026.webp" playsinline preload="auto"></video>
+          <div class="tv-lignes" aria-hidden="true"></div>
+          <div class="tv-osd" aria-hidden="true"><span class="osd-etat">▶ PLAY</span><span class="osd-temps">SP 0:00:00</span></div>
+          <div class="tv-neige" aria-hidden="true"></div>
+          <div class="tv-fin">
+            <p>Merci pour cette première année</p>
+            <div><button class="btn btn-primary vhs-revoir" type="button">Revoir</button><button class="btn vhs-quitter" type="button">Fermer</button></div>
+          </div>
+        </div>
+        <div class="tv-bas">
+          <span class="tv-marque">PRISM UP</span>
+          <span class="tv-boutons"><i></i><i></i></span>
+          <span class="tv-led"></span>
         </div>
       </div>
+      <div class="magneto">
+        <div class="mag-fente"><span class="cassette"><span class="cas-etiquette">2026 MOMENTS</span><span class="cas-bobines"><i></i><i></i></span></span></div>
+        <div class="mag-afficheur">--:--</div>
+        <span class="mag-led"></span>
+      </div>
+    </div>
+    <div class="vhs-commandes">
+      <button class="vhs-btn vhs-lecture" type="button" aria-label="Pause"></button>
+      <button class="vhs-btn vhs-son" type="button" aria-label="Couper le son"></button>
+      <span class="vhs-aide">Touchez l'écran pour mettre en pause</span>
     </div>`;
-  document.body.appendChild(fond);
-  const v = fond.querySelector("video");
-  const barre = fond.querySelector(".recap-barre i");
-  const son = fond.querySelector(".recap-son");
-  const ICONE_SON = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
-  const ICONE_MUET = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-  const majSon = () => { son.innerHTML = v.muted ? ICONE_MUET : ICONE_SON; son.setAttribute("aria-label", v.muted ? "Activer le son" : "Couper le son"); };
+  document.body.appendChild(salon);
+
+  const v = salon.querySelector(".tv-video");
+  const fondV = salon.querySelector(".tv-fond");
+  const ecran = salon.querySelector(".tv-ecran");
+  const etat = salon.querySelector(".osd-etat");
+  const temps = salon.querySelector(".osd-temps");
+  const afficheur = salon.querySelector(".mag-afficheur");
+  const btnLecture = salon.querySelector(".vhs-lecture");
+  const btnSon = salon.querySelector(".vhs-son");
+  const I = {
+    pause: '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>',
+    lecture: '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
+    son: '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+    muet: '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+  };
+  const majBoutons = () => {
+    btnLecture.innerHTML = v.paused ? I.lecture : I.pause;
+    btnLecture.setAttribute("aria-label", v.paused ? "Lecture" : "Pause");
+    btnSon.innerHTML = v.muted ? I.muet : I.son;
+    btnSon.setAttribute("aria-label", v.muted ? "Activer le son" : "Couper le son");
+  };
+
+  // Débloque la lecture avec le son tant qu'on est encore dans le geste de l'utilisateur (iPhone)
+  v.muted = false;
+  v.play().then(() => { v.pause(); v.currentTime = 0; }).catch(() => {});
+  let audio = null;
+  try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+  const clac = () => {           // le « clac » du magnétoscope, fabriqué à la volée
+    if (!audio) return;
+    const t = audio.currentTime, n = audio.sampleRate * 0.09;
+    const buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 6);
+    const src = audio.createBufferSource(), filtre = audio.createBiquadFilter(), g = audio.createGain();
+    filtre.type = "bandpass"; filtre.frequency.value = 1400; filtre.Q.value = 0.8; g.gain.value = 0.5;
+    src.buffer = buf; src.connect(filtre).connect(g).connect(audio.destination); src.start(t);
+  };
 
   const avant = document.documentElement.style.overflow;
   document.documentElement.style.overflow = "hidden";
   document.querySelectorAll(".pellicule").forEach(p => p.classList.add("en-pause"));
-  requestAnimationFrame(() => fond.classList.add("ouvert"));
+  requestAnimationFrame(() => salon.classList.add("ouvert"));
+  salon.focus({ preventScroll: true });
+
+  const minuteurs = [];
+  const apres = (ms, f) => minuteurs.push(setTimeout(f, ms));
+  const tc = s => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(Math.floor(s) % 60).padStart(2, "0")}`;
+  let osdTimer;
+  const osd = (texte, garder) => {
+    etat.textContent = texte;
+    salon.classList.add("osd-visible");
+    clearTimeout(osdTimer);
+    if (!garder) osdTimer = setTimeout(() => salon.classList.remove("osd-visible"), 2600);
+  };
 
   const lancer = () => {
-    fond.classList.remove("termine", "arrete");
-    v.play().catch(() => { v.muted = true; majSon(); v.play().catch(() => fond.classList.add("arrete")); });
+    salon.classList.remove("termine");
+    v.play().catch(() => { v.muted = true; majBoutons(); v.play().catch(() => {}); });
   };
-  majSon(); lancer();
+
+  // La séquence : la cassette entre, « clac », la télé s'allume, le film démarre
+  apres(350, () => salon.classList.add("insere"));
+  apres(1150, () => { clac(); salon.classList.add("charge"); afficheur.textContent = "PLAY"; });
+  apres(1500, () => salon.classList.add("allume"));
+  apres(2050, () => {
+    salon.classList.add("lecture");
+    if (mobile) salon.classList.add("plein");
+    osd("▶ PLAY");
+    lancer();
+  });
 
   let raf;
-  const avance = () => { if (v.duration) barre.style.transform = `scaleX(${v.currentTime / v.duration})`; raf = requestAnimationFrame(avance); };
-  avance();
-  v.addEventListener("ended", () => fond.classList.add("termine"));
-  v.addEventListener("pause", () => { if (!v.ended) fond.classList.add("arrete"); });
-  v.addEventListener("play", () => fond.classList.remove("arrete"));
+  const boucle = () => {
+    temps.textContent = "SP " + tc(v.currentTime);
+    if (!v.paused && Math.abs(fondV.currentTime - v.currentTime) > 0.3) fondV.currentTime = v.currentTime;
+    raf = requestAnimationFrame(boucle);
+  };
+  boucle();
+  v.addEventListener("play", () => { if (!salon.classList.contains("lecture")) return; fondV.play().catch(() => {}); majBoutons(); if (salon.classList.contains("lecture")) osd("▶ PLAY"); afficheur.textContent = "PLAY"; });
+  v.addEventListener("pause", () => { if (!salon.classList.contains("lecture")) return; fondV.pause(); majBoutons(); if (!v.ended) { osd("❚❚ PAUSE", true); afficheur.textContent = "PAUS"; } });
+  v.addEventListener("ended", () => { salon.classList.add("termine"); osd("■ STOP", true); afficheur.textContent = "STOP"; });
+  v.addEventListener("volumechange", majBoutons);
+  majBoutons();
 
-  // Toucher la vidéo : pause / lecture
-  v.addEventListener("click", () => { v.paused ? lancer() : v.pause(); });
-  fond.querySelector(".recap-pause").addEventListener("click", lancer);
-  son.addEventListener("click", () => { v.muted = !v.muted; majSon(); });
-  fond.querySelector(".recap-revoir").addEventListener("click", () => { v.currentTime = 0; lancer(); });
+  const basculer = () => { if (!salon.classList.contains("lecture")) return; v.paused ? lancer() : v.pause(); };
+  v.addEventListener("click", basculer);
+  btnLecture.addEventListener("click", basculer);
+  btnSon.addEventListener("click", () => { v.muted = !v.muted; });
+  salon.querySelector(".vhs-revoir").addEventListener("click", () => { v.currentTime = 0; fondV.currentTime = 0; lancer(); });
 
   const fermer = () => {
-    cancelAnimationFrame(raf); v.pause();
-    fond.classList.remove("ouvert");
+    minuteurs.forEach(clearTimeout); cancelAnimationFrame(raf); clearTimeout(osdTimer);
+    v.pause(); fondV.pause();
+    salon.classList.remove("ouvert");
     document.documentElement.style.overflow = avant;
     document.querySelectorAll(".pellicule").forEach(p => p.classList.remove("en-pause"));
     removeEventListener("keydown", clavier);
-    setTimeout(() => fond.remove(), 300);
+    if (audio) audio.close().catch(() => {});
+    setTimeout(() => salon.remove(), 350);
     if (origine && origine.focus) origine.focus({ preventScroll: true });
   };
   const clavier = e => {
     if (e.key === "Escape") fermer();
-    if (e.key === " ") { e.preventDefault(); v.paused ? lancer() : v.pause(); }
+    if (e.key === " ") { e.preventDefault(); basculer(); }
   };
   addEventListener("keydown", clavier);
-  fond.querySelector(".recap-fermer").addEventListener("click", fermer);
-  fond.querySelector(".recap-quitter").addEventListener("click", fermer);
-  fond.addEventListener("click", e => { if (e.target === fond) fermer(); });
-  fond.querySelector(".recap-cadre").focus({ preventScroll: true });
+  salon.querySelector(".vhs-fermer").addEventListener("click", fermer);
+  salon.querySelector(".vhs-quitter").addEventListener("click", fermer);
+  salon.addEventListener("click", e => { if (e.target === salon || e.target.classList.contains("vhs-scene")) fermer(); });
 }

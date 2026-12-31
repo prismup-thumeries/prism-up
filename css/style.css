@@ -1105,34 +1105,100 @@ a.card.boutique-carte { display: grid; grid-template-columns: 150px 1fr; gap: 18
 .pel-vhs:hover .pel-play { transform: scale(1.1); }
 .pellicule.en-pause .pel-bande { animation-play-state: paused !important; }
 
-.recap-lecteur { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: rgba(10, 7, 18, .82); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); opacity: 0; transition: opacity .28s ease; }
-.recap-lecteur.ouvert { opacity: 1; }
-.recap-cadre { position: relative; height: min(88vh, 880px); aspect-ratio: 9 / 16; max-width: 92vw; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 30px 90px rgba(0, 0, 0, .6); transform: scale(.94); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
-.recap-lecteur.ouvert .recap-cadre { transform: none; }
-.recap-cadre video { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
-.recap-barre { position: absolute; top: 12px; left: 12px; right: 12px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .3); overflow: hidden; }
-.recap-barre i { display: block; height: 100%; background: #fff; transform-origin: left; transform: scaleX(0); }
-.recap-haut { position: absolute; top: 22px; left: 14px; right: 8px; display: flex; align-items: center; gap: 4px; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .5); pointer-events: none; }
-.recap-titre { margin-right: auto; font-size: 0.84rem; opacity: .95; }
-.recap-btn { pointer-events: auto; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(0, 0, 0, .25); }
-.recap-btn:hover { background: rgba(0, 0, 0, .45); }
-.recap-pause { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; display: grid; place-items: center; padding-left: 4px; background: rgba(255, 255, 255, .9); color: #1c1329; opacity: 0; transform: scale(.8); transition: opacity .2s, transform .2s; pointer-events: none; cursor: pointer; }
-.recap-lecteur.arrete:not(.termine) .recap-pause { opacity: 1; transform: none; pointer-events: auto; }
-.recap-fin { position: absolute; inset: auto 0 0 0; padding: 60px 20px calc(26px + env(safe-area-inset-bottom)); text-align: center; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); opacity: 0; transform: translateY(12px); transition: opacity .3s, transform .3s; pointer-events: none; }
-.recap-fin p { margin: 0 0 14px; font-weight: 600; }
-.recap-fin div { display: flex; gap: 10px; justify-content: center; }
-.recap-fin .recap-quitter { background: rgba(255, 255, 255, .15); color: #fff; }
-.recap-lecteur.termine .recap-fin { opacity: 1; transform: none; pointer-events: auto; }
 @media (max-width: 760px) {
-  .recap-lecteur { background: #000; }
-  .recap-cadre { width: 100vw; height: 100dvh; max-width: none; aspect-ratio: auto; border-radius: 0; }
-  .recap-barre { top: calc(10px + env(safe-area-inset-top)); }
-  .recap-haut { top: calc(20px + env(safe-area-inset-top)); }
   .pel-film { padding: 6px 12px 6px 10px; font-size: 0.78rem; }
 }
 @media (max-width: 760px) { .pel-film { margin: 10px 0 2px; } }
-.recap-cadre::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 120px; background: linear-gradient(rgba(0, 0, 0, .5), transparent); pointer-events: none; z-index: 1; }
-.recap-barre, .recap-haut { z-index: 2; }
-.recap-btn { background: rgba(0, 0, 0, .35); }
-.recap-cadre:focus { outline: none; }
-.recap-pause { box-shadow: 0 8px 30px rgba(0, 0, 0, .35); }
+
+/* ─── LE MAGNÉTOSCOPE (film de l'année) ─── */
+.vhs-salon { --tvw: min(540px, 88vw, calc((84vh - 150px) * .75)); position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 20px;
+  background: radial-gradient(70% 60% at 50% 45%, rgba(90, 60, 140, .35), transparent 70%), rgba(9, 7, 15, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; opacity: 0; transition: opacity .3s ease; }
+.vhs-salon.ouvert { opacity: 1; }
+.vhs-salon:focus { outline: none; }
+.vhs-fermer { position: fixed; top: calc(14px + env(safe-area-inset-top)); right: 14px; z-index: 10; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(255, 255, 255, .1); }
+.vhs-fermer:hover { background: rgba(255, 255, 255, .2); }
+.vhs-scene { display: flex; flex-direction: column; align-items: center; transform: translateY(14px) scale(.96); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.vhs-salon.ouvert .vhs-scene { transform: none; }
+
+/* La télé */
+.tv { position: relative; width: var(--tvw); padding: 16px 16px 0; border-radius: 26px; background: linear-gradient(160deg, #3d3546, #231e2a 60%, #1a161f); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 -3px 0 rgba(0, 0, 0, .4), 0 30px 70px rgba(0, 0, 0, .55); }
+.tv-ecran { position: relative; aspect-ratio: 3 / 4; border-radius: 20px / 24px; overflow: hidden; background: radial-gradient(80% 70% at 50% 45%, #1d2224, #08090a); box-shadow: inset 0 0 0 3px #0c0b0e, inset 0 0 40px rgba(0, 0, 0, .9); }
+.tv-ecran::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, .55)), linear-gradient(150deg, rgba(255, 255, 255, .10), transparent 32%); }
+.tv-ecran video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .4s ease; }
+.tv-fond { object-fit: cover; filter: blur(18px) brightness(.55) saturate(1.2); transform: scale(1.2); }
+.tv-video { object-fit: contain; cursor: pointer; z-index: 1; }
+.vhs-salon.lecture .tv-ecran video { opacity: 1; }
+.tv-lignes { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: repeating-linear-gradient(rgba(0, 0, 0, .16) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+.vhs-salon.lecture .tv-lignes { opacity: 1; }
+.tv-neige { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #fff; opacity: 0; }
+.vhs-salon.allume .tv-neige { animation: tv-allumage .6s ease-out forwards; }
+@keyframes tv-allumage {
+  0% { opacity: 1; transform: scale(0, .004); }
+  35% { opacity: 1; transform: scale(1, .004); }
+  70% { opacity: .85; transform: scale(1, 1); }
+  100% { opacity: 0; transform: scale(1, 1); }
+}
+.tv-osd { position: absolute; top: 16px; left: 18px; right: 18px; z-index: 3; display: flex; justify-content: space-between; pointer-events: none;
+  font: 700 clamp(0.8rem, 2.6vw, 1.05rem)/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .06em; color: #c8ffb8; text-shadow: 0 0 6px rgba(140, 255, 120, .7), 2px 2px 0 rgba(0, 0, 0, .6); }
+.osd-etat { opacity: 0; transition: opacity .25s; }
+.vhs-salon.osd-visible .osd-etat { opacity: 1; }
+.osd-temps { opacity: 0; transition: opacity .4s; }
+.vhs-salon.lecture .osd-temps { opacity: .85; }
+.tv-fin { position: absolute; inset: auto 0 0 0; z-index: 5; padding: 70px 16px 22px; text-align: center; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .35s; pointer-events: none; }
+.tv-fin p { margin: 0 0 14px; font-weight: 600; }
+.tv-fin div { display: flex; gap: 10px; justify-content: center; }
+.tv-fin .vhs-quitter { background: rgba(255, 255, 255, .15); color: #fff; }
+.vhs-salon.termine .tv-fin { opacity: 1; transform: none; pointer-events: auto; }
+.tv-bas { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 6px; }
+.tv-marque { font: 800 0.7rem/1 var(--font-title, sans-serif); letter-spacing: .28em; color: rgba(255, 255, 255, .45); }
+.tv-boutons { margin-left: auto; display: flex; gap: 8px; }
+.tv-boutons i { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #5a5163, #1b1720); box-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+.tv-led { width: 7px; height: 7px; border-radius: 50%; background: #5a1d1d; transition: background .3s, box-shadow .3s; }
+.vhs-salon.allume .tv-led { background: #ff5a4e; box-shadow: 0 0 8px #ff5a4e; }
+
+/* Le magnétoscope et la cassette */
+.magneto { position: relative; width: calc(var(--tvw) * 1.06); height: 58px; margin-top: 12px; border-radius: 10px; display: flex; align-items: center; padding: 0 18px;
+  background: linear-gradient(#2e2934, #19161e); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 18px 40px rgba(0, 0, 0, .5); }
+.mag-fente { position: relative; width: 48%; height: 12px; border-radius: 3px; background: #050506; box-shadow: inset 0 2px 4px rgba(0, 0, 0, .9), 0 1px 0 rgba(255, 255, 255, .08); }
+.mag-afficheur { margin-left: auto; min-width: 74px; padding: 6px 10px; border-radius: 5px; background: #07130a; text-align: center;
+  font: 700 0.9rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .12em; color: #2f6b3a; transition: color .3s, text-shadow .3s; }
+.vhs-salon.charge .mag-afficheur { color: #8dff9e; text-shadow: 0 0 8px rgba(120, 255, 140, .8); }
+.mag-led { margin-left: 12px; width: 7px; height: 7px; border-radius: 50%; background: #3c1717; }
+.vhs-salon.charge .mag-led { background: #63ff7d; box-shadow: 0 0 8px #63ff7d; }
+.cassette { position: absolute; left: 50%; bottom: 0; transform-origin: 50% 100%; width: 92%; aspect-ratio: 188 / 104; border-radius: 6px; z-index: 3;
+  background: linear-gradient(#26232a, #121014); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 16px 30px rgba(0, 0, 0, .55);
+  transform: translate(-50%, 120%) scale(1.2) rotate(-3deg); animation: cas-flotte 2.4s ease-in-out infinite; }
+.cas-etiquette { position: absolute; left: 7%; right: 7%; top: 12%; height: 34%; border-radius: 3px; display: grid; place-items: center; background: #f3eee2; color: #1e1a1a;
+  font: 600 clamp(0.7rem, 2.6vw, 1rem)/1 "Bradley Hand", "Segoe Print", "Marker Felt", "Comic Sans MS", cursive; letter-spacing: .04em; }
+.cas-bobines { position: absolute; left: 22%; right: 22%; bottom: 14%; height: 30%; display: flex; justify-content: space-between; align-items: center; padding: 0 6%; border-radius: 4px; background: #0a090b; }
+.cas-bobines i { height: 70%; aspect-ratio: 1; border-radius: 50%; background: repeating-conic-gradient(#fff 0 20deg, #ccc 20deg 60deg); opacity: .8; }
+@keyframes cas-flotte { 50% { transform: translate(-50%, 112%) scale(1.2) rotate(-1.5deg); } }
+.vhs-salon.insere .cassette { animation: cas-insere .8s cubic-bezier(.5, 0, .3, 1) forwards; }
+@keyframes cas-insere {
+  0% { transform: translate(-50%, 120%) scale(1.2) rotate(-3deg); opacity: 1; }
+  55% { transform: translate(-50%, 46%) scale(1) rotate(0); opacity: 1; }
+  100% { transform: translate(-50%, 46%) scale(.9, .06); opacity: 0; }
+}
+
+/* Commandes */
+.vhs-commandes { display: flex; align-items: center; gap: 10px; opacity: 0; transition: opacity .4s; }
+.vhs-salon.lecture .vhs-commandes { opacity: 1; }
+.vhs-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(255, 255, 255, .1); }
+.vhs-btn:hover { background: rgba(255, 255, 255, .2); }
+.vhs-aide { font-size: 0.8rem; color: rgba(255, 255, 255, .5); margin-left: 4px; }
+
+/* Téléphone : une fois la télé allumée, l'écran passe en plein écran */
+@media (max-width: 760px) {
+  .vhs-salon { --tvw: min(78vw, calc((76vh - 150px) * .75)); }
+  .vhs-aide { display: none; }
+  .vhs-salon.plein .tv-ecran { position: fixed; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; z-index: 6; border-radius: 0; box-shadow: none; animation: tv-zoom .45s cubic-bezier(.2, .8, .2, 1); }
+  .vhs-salon.plein .tv-video { object-fit: cover; }
+  .vhs-salon.plein .tv-fond { display: none; }
+  .vhs-salon.plein .tv-osd { top: calc(22px + env(safe-area-inset-top)); right: 70px; }
+  .vhs-salon.plein .vhs-commandes { position: fixed; z-index: 7; left: 0; right: 0; bottom: calc(18px + env(safe-area-inset-bottom)); justify-content: center; }
+  .vhs-salon.plein .vhs-btn { background: rgba(0, 0, 0, .4); }
+  .vhs-salon.plein .tv-fin { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+@keyframes tv-zoom { from { transform: scale(.55); border-radius: 24px; opacity: .6; } to { transform: none; opacity: 1; } }
