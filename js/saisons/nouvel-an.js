@@ -204,12 +204,26 @@ function pellicule(zone, reduit) {
       </span>
       <span class="pel-legende"><b>${String(MOMENTS_2026.length + 1).padStart(2, "0")}A</b> À suivre…</span>
     </div>`;
-  const bande = MOMENTS_2026.map(caseHtml).join("") + fin;
+  // Case 00 : la cassette du film de l'année (ouvre le lecteur)
+  const vhs = `
+    <button class="pel-case pel-vhs" type="button" tabindex="-1" data-recap>
+      ${reduit
+        ? `<img src="${D}recap-vhs.webp" alt="" loading="lazy">`
+        : `<video src="${D}recap-vhs.mp4" poster="${D}recap-vhs.webp" muted playsinline loop preload="none" aria-hidden="true"></video>`}
+      <span class="pel-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+      <span class="pel-date">▶ PLAY</span>
+      <span class="pel-legende"><b>00A</b> Le film de l'année · 30 s</span>
+    </button>`;
+  const bande = vhs + MOMENTS_2026.map(caseHtml).join("") + fin;
   zone.innerHTML = `
     <section class="pellicule" aria-label="Notre année 2026 en photos">
       <div class="pel-tete">
         <p class="pel-surtitre">Rembobinons 2026</p>
         <h2>Notre toute première année</h2>
+        <button class="pel-film" type="button" data-recap>
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          Voir le film de l'année
+        </button>
       </div>
       <div class="pel-piste"><div class="pel-glisse"><div class="pel-bande">${bande}${reduit ? "" : bande}</div></div></div>
     </section>`;
@@ -266,6 +280,14 @@ function pellicule(zone, reduit) {
   }), { threshold: 0.2 });
   section.querySelectorAll("video").forEach(v => obs.observe(v));
 
+  // Le film de l'année : un lecteur plein écran, façon « story »
+  section.addEventListener("click", e => {
+    const b = e.target.closest("[data-recap]");
+    if (!b) return;
+    e.preventDefault();
+    lecteurRecap(b);
+  });
+
   // Le feu d'artifice de la dernière case
   section.querySelectorAll(".pel-fin canvas").forEach(c => feuArtifice(c, reduit));
 }
@@ -318,3 +340,82 @@ function feuArtifice(canvas, reduit) {
   }
 }
 })();
+
+function lecteurRecap(origine) {
+  const D = "images/retro-2026/";
+  const fond = document.createElement("div");
+  fond.className = "recap-lecteur";
+  fond.setAttribute("role", "dialog");
+  fond.setAttribute("aria-modal", "true");
+  fond.setAttribute("aria-label", "Le film de l'année 2026");
+  fond.innerHTML = `
+    <div class="recap-cadre" tabindex="-1">
+      <video src="${D}recap-2026.mp4" poster="${D}recap-2026.webp" playsinline preload="auto"></video>
+      <div class="recap-barre"><i></i></div>
+      <div class="recap-haut">
+        <span class="recap-titre"><b>Prism Up</b> · Le film de 2026</span>
+        <button class="recap-btn recap-son" type="button" aria-label="Couper le son"></button>
+        <button class="recap-btn recap-fermer" type="button" aria-label="Fermer">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="recap-pause" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></div>
+      <div class="recap-fin">
+        <p>Merci pour cette première année ✦</p>
+        <div>
+          <button class="btn btn-primary recap-revoir" type="button">Revoir</button>
+          <button class="btn recap-quitter" type="button">Fermer</button>
+        </div>
+      </div>
+    </div>`;
+  document.body.appendChild(fond);
+  const v = fond.querySelector("video");
+  const barre = fond.querySelector(".recap-barre i");
+  const son = fond.querySelector(".recap-son");
+  const ICONE_SON = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+  const ICONE_MUET = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  const majSon = () => { son.innerHTML = v.muted ? ICONE_MUET : ICONE_SON; son.setAttribute("aria-label", v.muted ? "Activer le son" : "Couper le son"); };
+
+  const avant = document.documentElement.style.overflow;
+  document.documentElement.style.overflow = "hidden";
+  document.querySelectorAll(".pellicule").forEach(p => p.classList.add("en-pause"));
+  requestAnimationFrame(() => fond.classList.add("ouvert"));
+
+  const lancer = () => {
+    fond.classList.remove("termine", "arrete");
+    v.play().catch(() => { v.muted = true; majSon(); v.play().catch(() => fond.classList.add("arrete")); });
+  };
+  majSon(); lancer();
+
+  let raf;
+  const avance = () => { if (v.duration) barre.style.transform = `scaleX(${v.currentTime / v.duration})`; raf = requestAnimationFrame(avance); };
+  avance();
+  v.addEventListener("ended", () => fond.classList.add("termine"));
+  v.addEventListener("pause", () => { if (!v.ended) fond.classList.add("arrete"); });
+  v.addEventListener("play", () => fond.classList.remove("arrete"));
+
+  // Toucher la vidéo : pause / lecture
+  v.addEventListener("click", () => { v.paused ? lancer() : v.pause(); });
+  fond.querySelector(".recap-pause").addEventListener("click", lancer);
+  son.addEventListener("click", () => { v.muted = !v.muted; majSon(); });
+  fond.querySelector(".recap-revoir").addEventListener("click", () => { v.currentTime = 0; lancer(); });
+
+  const fermer = () => {
+    cancelAnimationFrame(raf); v.pause();
+    fond.classList.remove("ouvert");
+    document.documentElement.style.overflow = avant;
+    document.querySelectorAll(".pellicule").forEach(p => p.classList.remove("en-pause"));
+    removeEventListener("keydown", clavier);
+    setTimeout(() => fond.remove(), 300);
+    if (origine && origine.focus) origine.focus({ preventScroll: true });
+  };
+  const clavier = e => {
+    if (e.key === "Escape") fermer();
+    if (e.key === " ") { e.preventDefault(); v.paused ? lancer() : v.pause(); }
+  };
+  addEventListener("keydown", clavier);
+  fond.querySelector(".recap-fermer").addEventListener("click", fermer);
+  fond.querySelector(".recap-quitter").addEventListener("click", fermer);
+  fond.addEventListener("click", e => { if (e.target === fond) fermer(); });
+  fond.querySelector(".recap-cadre").focus({ preventScroll: true });
+}
