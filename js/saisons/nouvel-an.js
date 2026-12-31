@@ -220,9 +220,9 @@ function pellicule(zone, reduit) {
       <div class="pel-tete">
         <p class="pel-surtitre">Rembobinons 2026</p>
         <h2>Notre toute première année</h2>
-        <button class="pel-film" type="button" data-recap>
-          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
-          Voir le film de l'année
+        <button class="mini-cas" type="button" data-recap aria-label="Voir le film de l'année" title="Le film de l'année">
+          <span class="mini-etiquette">2026</span>
+          <span class="mini-bobines"><i></i><i></i></span>
         </button>
       </div>
       <div class="pel-piste"><div class="pel-glisse"><div class="pel-bande">${bande}${reduit ? "" : bande}</div></div></div>
