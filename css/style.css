@@ -1243,3 +1243,44 @@ a.card.boutique-carte { display: grid; grid-template-columns: 150px 1fr; gap: 18
 .mag-touches i { width: 16px; height: 6px; border-radius: 2px; background: linear-gradient(#4a4452, #2a2630); box-shadow: 0 1px 0 rgba(0, 0, 0, .6); }
 .mag-touches .mag-led { margin-left: 6px; }
 .cassette { width: 78%; }
+
+/* ═══════════ EFFETS D'INTERFACE (js/effets.js) ═══════════ */
+
+/* 5. Menu du haut : se rétrécit et devient « verre dépoli » au défilement */
+.site-header { transition: background .3s, box-shadow .3s, border-color .3s; }
+.site-header .wrap { transition: height .3s cubic-bezier(.2, .8, .2, 1); }
+.site-header .brand img { transition: width .3s, height .3s; }
+.site-header.reduit { background: color-mix(in srgb, var(--bg) 62%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); box-shadow: 0 8px 30px rgba(0, 0, 0, .18); }
+.site-header.reduit .wrap { height: 50px; }
+.site-header.reduit .brand img { width: 26px; height: 26px; }
+@media (max-width: 760px) { .site-header.reduit .wrap { height: 46px; } }
+
+/* 4. Apparition au défilement */
+.reveal:not(.vu) { opacity: 0; transform: translateY(28px); }
+.reveal.vu:not(.fini) { transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1); }
+.reveal:not(.vu) :is(.grid, .ev-grid, .spotlight, .info-strip, .facts-row, .team, .atouts, .insta-row) > * { opacity: 0; transform: translateY(16px); }
+.reveal.vu:not(.fini) :is(.grid, .ev-grid, .spotlight, .info-strip, .facts-row, .team, .atouts, .insta-row) > * { transition: opacity .6s ease calc(var(--i, 0) * 70ms + 120ms), transform .6s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 70ms + 120ms); }
+
+/* 2. Halo qui suit la souris */
+.curseur-halo { position: fixed; left: 0; top: 0; z-index: 0; width: 640px; height: 640px; margin: -320px 0 0 -320px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(198, 187, 255, .085), rgba(198, 187, 255, .03) 40%, transparent 68%); transition: opacity .4s; will-change: transform; }
+:root[data-theme="light"] .curseur-halo { background: radial-gradient(circle, rgba(107, 87, 168, .07), rgba(107, 87, 168, .02) 40%, transparent 68%); }
+/* … et les contours des éléments proches s'éclairent */
+.lueur { position: relative; }
+.lueur::before { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(214, 205, 255, .75), rgba(214, 205, 255, .12) 45%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.lueur.eclaire::before { opacity: 1; }
+:root[data-theme="light"] .lueur::before { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(107, 87, 168, .6), rgba(107, 87, 168, .1) 45%, transparent 70%); }
+
+/* 3. Cartes inclinées en 3D */
+.inclinee { transition: transform .12s ease-out, border-color .2s, box-shadow .3s !important; will-change: transform; box-shadow: 0 18px 40px rgba(0, 0, 0, .22); }
+@media (hover: hover) and (pointer: fine) {
+  :is(.card, .poster-card, .ev-card, .gc, .atouts > div, .facts-row > div, .info-strip > div) { transition: transform .45s cubic-bezier(.2, .8, .2, 1), border-color .2s, box-shadow .3s; }
+}
+
+/* 1. Boutons aimantés */
+@media (hover: hover) and (pointer: fine) {
+  .btn, .header-cta, .theme-toggle { transition: transform .45s cubic-bezier(.2, .8, .2, 1), background .2s, border-color .2s, color .2s; }
+  .aimante { transition: transform .15s ease-out, background .2s, border-color .2s, color .2s !important; }
+}
